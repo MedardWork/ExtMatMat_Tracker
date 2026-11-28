@@ -97,6 +97,12 @@ THEORY.a34 = {
      [R`Polovica tetivy, $r$ a $R$ tvoria pravouhlý trojuholník (dotyčnica je kolmá na $r$).`, R`R^2 - r^2 = 4^2 = 16`],
      ["Dosaď.", R`S = 16\pi`]
    ],
+   opts:[
+     R`$16\pi$`,
+     R`$8\pi$`,
+     R`$64\pi$`,
+     "Nedá sa určiť bez $R$ a $r$"
+   ],
    res:R`$16\pi$, a nemusíme poznať ani $R$, ani $r$.`},
   {tool:"graf", kind:"uloha", ask:R`Vonkajší polomer je 5. Nastav vnútorný polomer $\vb{r}$ tak, aby malo medzikružie obsah $9\pi$.`,
    hint:R`$25 - r^2 = 9$.`,

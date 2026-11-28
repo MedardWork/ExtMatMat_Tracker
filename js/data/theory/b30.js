@@ -23,6 +23,7 @@ THEORY.b30 = {
      [R`$B = [4;\ 0;\ 0]$, $F = [4;\ 0;\ 4]$.`, R`S_{BF} = [4;\ 0;\ 2]`],
      ["Horná stena je vo výške 4.", R`S_{EFGH} = [2;\ 2;\ 4]`]
    ],
+   ans:[4, 4, 4, 4, 0, 2, 2, 2, 4], ord:true,
    res:R`$[4;\ 4;\ 4]$, $[4;\ 0;\ 2]$, $[2;\ 2;\ 4]$.`},
   {warn:R`Poradie súradníc musí sedieť s osami: ak je $AB$ na osi $x$ a $AD$ na osi $y$, potom $D = [0;\ a;\ 0]$, nie $[a;\ 0;\ 0]$.`}
 ],
@@ -63,6 +64,7 @@ THEORY.b30 = {
      ["Priemery.", R`S = [2;\ 0{,}5;\ 2]`],
      [R`Uhlopriečka $AG$: $[0;\ 0;\ 0]$ a $[4;\ 4;\ 4]$.`, R`S = [2;\ 2;\ 2]`]
    ],
+   ans:[2, 0.5, 2, 2, 2, 2], ord:true,
    res:R`$[2;\ 0{,}5;\ 2]$ a stred kocky $[2;\ 2;\ 2]$.`},
   {warn:R`Stred je priemer, nie rozdiel. Pre $A\,[1;\ 2;\ -1]$ a $B\,[3;\ -1;\ 5]$ je $z$-ová súradnica stredu $\frac{-1 + 5}{2} = 2$, nie $3$.`}
 ]

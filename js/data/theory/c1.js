@@ -59,6 +59,7 @@ THEORY.c1 = {
      [R`Divide by $x^2$.`, R`\frac{3 - \frac{1}{x}}{1 + \frac{5}{x^2}} \to \frac{3 - 0}{1 + 0} = 3`],
      [R`Divide by $x^2$.`, R`\frac{\frac{2}{x} + \frac{1}{x^2}}{1 + \frac{1}{x^2}} \to \frac{0}{1} = 0`]
    ],
+   ans:[3, 0], ord:true,
    res:R`3 and 0. Same degree: ratio of the leading coefficients. Denominator of higher degree: 0.`},
   {tool:"graf", kind:"uloha", ask:R`$f(x) = \frac{ax + 1}{x + 2}$. Set $a$ so that the graph has the horizontal asymptote $y = 3$ (dashed).`,
    hint:"Divide by x: (a + 1/x)/(1 + 2/x) → a.",

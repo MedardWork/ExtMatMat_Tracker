@@ -30,6 +30,12 @@ THEORY.a10 = {
      ["b) Rozdiel štvorcov.", R`(3a)^2 - (2b)^2 = 9a^2 - 4b^2`],
      ["c) Každý s každým.", R`x^2 - 5x + 2x - 10 = x^2 - 3x - 10`]
    ],
+   opts:[
+     "$4x^2 - 12x + 9$; $9a^2 - 4b^2$; $x^2 - 3x - 10$",
+     "$4x^2 - 9$; $9a^2 - 4b^2$; $x^2 - 3x - 10$",
+     "$4x^2 - 6x + 9$; $9a^2 + 4b^2$; $x^2 - 3x - 10$",
+     "$4x^2 - 12x + 9$; $9a^2 - 12ab - 4b^2$; $x^2 + 3x - 10$"
+   ],
    res:R`$4x^2 - 12x + 9$; $9a^2 - 4b^2$; $x^2 - 3x - 10$.`},
   {ex:R`Vypočítaj spamäti $51^2$ a $49 \cdot 51$.`,
    steps:[
@@ -60,11 +66,23 @@ THEORY.a10 = {
      [R`a) $D(6, 9) = 3$, $x$ najmenej raz, $y$ najmenej raz.`, R`6x^2y - 9xy^2 = 3xy(2x - 3y)`],
      [R`b) $2^{11} = 2^{10} \cdot 2$.`, R`2^{10} + 2^{11} = 2^{10}(1 + 2) = 3 \cdot 2^{10}`]
    ],
+   opts:[
+     R`$3xy(2x - 3y)$ a $3 \cdot 2^{10}$`,
+     "$3xy(2x - 3y)$ a $2^{21}$",
+     R`$3x(2xy - 3y)$ a $2 \cdot 2^{10}$`,
+     R`$xy(6x - 9y)$ a $2^{10} \cdot 2^{11}$`
+   ],
    res:R`$3xy(2x - 3y)$ a $3 \cdot 2^{10}$.`},
   {ex:R`Uprav na súčin: $x(a - b) + y(b - a)$.`,
    steps:[
      [R`$b - a = -(a - b)$.`, R`x(a - b) - y(a - b)`],
      [R`Spoločná zátvorka $(a - b)$.`, R`(a - b)(x - y)`]
+   ],
+   opts:[
+     "$(a - b)(x - y)$",
+     "$(a - b)(x + y)$",
+     "$(a + b)(x - y)$",
+     "$(b - a)(x + y)$"
    ],
    res:R`$(a - b)(x - y)$`},
   {warn:R`Keď vyberieš celý člen, v zátvorke zostane 1, nie nula: $3x + 3 = 3(x + 1)$, nie $3(x)$. Skúška roznásobením to vždy odhalí.`}
@@ -87,12 +105,24 @@ THEORY.a10 = {
      [R`b) Dve čísla so súčinom 6 a súčtom 5: 2 a 3.`, R`(x - 2)(x - 3)`],
      [R`c) $4x^2 = (2x)^2$, $9 = 3^2$, $12x = 2 \cdot 2x \cdot 3$.`, R`(2x + 3)^2`]
    ],
+   opts:[
+     "$x(x - 2)(x + 2)$; $(x - 2)(x - 3)$; $(2x + 3)^2$",
+     "$x(x - 2)^2$; $(x - 2)(x - 3)$; $(2x + 3)^2$",
+     "$x(x - 2)(x + 2)$; $(x + 2)(x + 3)$; $(2x + 3)^2$",
+     "$x(x^2 - 4)$; $(x - 1)(x - 6)$; $(4x + 3)^2$"
+   ],
    res:R`$x(x - 2)(x + 2)$; $(x - 2)(x - 3)$; $(2x + 3)^2$.`},
   {ex:R`Rozlož zoskupením: $x^3 + 2x^2 - x - 2$.`,
    steps:[
      ["Dvojice.", R`x^2(x + 2) - (x + 2)`],
      ["Spoločná zátvorka.", R`(x + 2)(x^2 - 1)`],
      ["Rozdiel štvorcov.", R`(x + 2)(x - 1)(x + 1)`]
+   ],
+   opts:[
+     "$(x + 2)(x - 1)(x + 1)$",
+     "$(x + 2)(x^2 + 1)$",
+     "$(x - 2)(x - 1)(x + 1)$",
+     "$(x + 2)(x - 1)^2$"
    ],
    res:R`$(x + 2)(x - 1)(x + 1)$`},
   {tool:"plochy", kind:"uloha", ask:R`Nastav $\va{a}$ a $\vb{b}$ tak, aby mal obdĺžnik šírku $a - b = 2$ a obsah 24.`,
@@ -114,12 +144,24 @@ THEORY.a10 = {
      ["Zbaľ do štvorca.", R`(x + 3)^2 - 4`],
      [R`Štvorec je najmenej 0, pre $x = -3$.`, R`\min = -4`]
    ],
+   opts:[
+     "$(x + 3)^2 - 4$, najmenšia hodnota $-4$",
+     "$(x + 3)^2 + 5$, najmenšia hodnota $5$",
+     "$(x - 3)^2 - 4$, najmenšia hodnota $-4$",
+     "$(x + 6)^2 - 31$, najmenšia hodnota $-31$"
+   ],
    res:R`$(x + 3)^2 - 4$, najmenšia hodnota $-4$ pre $x = -3$. To je vrchol paraboly z [[a22]].`},
   {ex:R`Uprav $2x^2 - 8x + 3$ a $x^2 - 3x$.`,
    steps:[
      [R`Pri $a \neq 1$ najprv vyber $a$ z prvých dvoch členov.`, R`2(x^2 - 4x) + 3 = 2\big((x - 2)^2 - 4\big) + 3`],
      ["Roznásob a sčítaj.", R`2(x - 2)^2 - 8 + 3 = 2(x - 2)^2 - 5`],
      [R`$\frac{p}{2} = -\frac{3}{2}$.`, R`x^2 - 3x = \left(x - \tfrac{3}{2}\right)^2 - \tfrac{9}{4}`]
+   ],
+   opts:[
+     R`$2(x - 2)^2 - 5$ a $\left(x - \frac{3}{2}\right)^2 - \frac{9}{4}$`,
+     R`$2(x - 2)^2 + 3$ a $\left(x - \frac{3}{2}\right)^2 - \frac{9}{4}$`,
+     "$2(x - 4)^2 - 29$ a $(x - 3)^2 - 9$",
+     R`$2(x - 2)^2 - 5$ a $\left(x - \frac{3}{2}\right)^2 + \frac{9}{4}$`
    ],
    res:R`$2(x - 2)^2 - 5$ a $\left(x - \frac{3}{2}\right)^2 - \frac{9}{4}$.`},
   {tool:"plochy", kind:"uloha", ask:R`Nastav $\vb{p}$ tak, aby výraz $x^2 + px$ doplnil štvorec so stranou $x + 4$.`,

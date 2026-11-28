@@ -31,6 +31,12 @@ THEORY.a23 = {
      [R`Pre čísla medzi 0 a 1 každé ďalšie násobenie výsledok zmenší.`, R`0{,}9^4 < 0{,}9^2`],
      [R`Pre čísla väčšie ako 1 ho zväčší.`, R`1{,}5^4 > 1{,}5^2`]
    ],
+   opts:[
+     "$0{,}9^4 < 0{,}9^2$ a $1{,}5^4 > 1{,}5^2$",
+     "$0{,}9^4 > 0{,}9^2$ a $1{,}5^4 > 1{,}5^2$",
+     "$0{,}9^4 < 0{,}9^2$ a $1{,}5^4 < 1{,}5^2$",
+     "$0{,}9^4 > 0{,}9^2$ a $1{,}5^4 < 1{,}5^2$"
+   ],
    res:R`$0{,}9^4 < 0{,}9^2$, ale $1{,}5^4 > 1{,}5^2$. Grafy sa v bode $[1;\ 1]$ pretínajú a vymenia si poradie.`}
 ],
 
@@ -52,6 +58,12 @@ THEORY.a23 = {
      [R`Nepárna mocnina je prostá a nadobúda všetky hodnoty: práve jedno riešenie.`, R`x^3 = -8 \;\Rightarrow\; x = -2`],
      [R`Párna mocnina nie je nikdy záporná: žiadne riešenie.`, R`x^2 = -8 \;\Rightarrow\; \text{nemá riešenie}`],
      [R`Párna mocnina kladného čísla: dve riešenia, kladné a záporné.`, R`x^4 = 16 \;\Rightarrow\; x = 2 \ \text{alebo}\ x = -2`]
+   ],
+   opts:[
+     R`$x = -2$; žiadne riešenie; $x = \pm 2$`,
+     R`$x = -2$; $x = \pm 2\sqrt{2}$; $x = 2$`,
+     R`$x = 2$; žiadne riešenie; $x = \pm 2$`,
+     R`žiadne riešenie; žiadne riešenie; $x = \pm 4$`
    ],
    res:R`$x = -2$; žiadne riešenie; $x = \pm 2$.`},
   {warn:R`Pri párnej mocnine nezabudni na záporné riešenie. $x^2 = 9$ má riešenia $3$ aj $-3$.`}
@@ -83,6 +95,11 @@ THEORY.a23 = {
    steps:[
      [R`Dve vetvy a asymptoty znamenajú záporný exponent. $y = x^2$ odpadá.`, R`n < 0`],
      [R`Obe vetvy nad osou $x$ a súmernosť podľa osi $y$ znamenajú párny exponent.`, R`n \text{ párne}`]
+   ],
+   opts:[
+     "$y = x^{-2}$",
+     "$y = x^2$",
+     "$y = x^{-1}$"
    ],
    res:R`$y = x^{-2}$`},
   {warn:R`Záporný exponent nerobí hodnotu zápornou. $2^{-2} = \dfrac{1}{4}$, nie $-4$.`}

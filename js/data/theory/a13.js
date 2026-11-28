@@ -29,6 +29,7 @@ THEORY.a13 = {
    steps:[
      [R`Čísla vzdialené od 2 presne o 5.`, R`2 + 5 = 7,\quad 2 - 5 = -3`]
    ],
+   ans:[7, -3],
    res:R`$x = 7$ alebo $x = -3$.`},
   {tool:"os", kind:"uloha", ask:R`Nastav stred $\vb{s}$ a vzdialenosť $\va{r}$ tak, aby $|x - s| \leq r$ opisovalo interval $\langle -1;\ 5 \rangle$.`,
    hint:R`Stred je v polovici medzi $-1$ a $5$, polomer je polovica dĺžky.`,
@@ -51,6 +52,12 @@ THEORY.a13 = {
      ["Nulový bod.", R`2x - 6 = 0 \;\Rightarrow\; x = 3`],
      [R`Pre $x \geq 3$ je výraz nezáporný.`, R`|2x - 6| = 2x - 6`],
      [R`Pre $x < 3$ je záporný, zmeň znamienko celého výrazu.`, R`|2x - 6| = -(2x - 6) = 6 - 2x`]
+   ],
+   opts:[
+     R`$2x - 6$ pre $x \geq 3$, $6 - 2x$ pre $x < 3$`,
+     R`$2x - 6$ pre $x \geq 6$, $6 - 2x$ pre $x < 6$`,
+     R`$2x + 6$ pre $x \geq 3$, $2x - 6$ pre $x < 3$`,
+     "$2x - 6$ pre každé $x$"
    ],
    res:R`$|2x - 6| = 2x - 6$ pre $x \geq 3$, $6 - 2x$ pre $x < 3$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vd{a}$ tak, aby platilo $|x - a| = a - x$ práve pre $x \leq 4$.`,
@@ -78,6 +85,12 @@ THEORY.a13 = {
      [R`$-2 \leq x < 1$: $x + 2 \geq 0$, $x - 1 < 0$.`, R`-(x - 1) + (x + 2) = 3`],
      [R`$x \geq 1$: obe nezáporné.`, R`(x - 1) + (x + 2) = 2x + 1`]
    ],
+   opts:[
+     "$-2x - 1$; $3$; $2x + 1$",
+     "$-2x - 1$; $-3$; $2x + 1$",
+     "$2x + 1$; $3$; $-2x - 1$",
+     "$-2x + 1$; $2x + 1$; $3$"
+   ],
    res:R`$-2x - 1$; $3$; $2x + 1$. V strednom intervale je výraz konštantný.`},
   {tool:"graf", ask:R`Graf $y = |x - 1| + |x + 2|$. Kde je vodorovný a aký sklon majú krajné časti?`,
    take:R`medzi $-2$ a $1$ je vodorovný vo výške 3, vľavo klesá so sklonom $-2$, vpravo rastie so sklonom 2. Zlomy sú v nulových bodoch.`,
@@ -89,6 +102,12 @@ THEORY.a13 = {
    steps:[
      [R`$x - 3 < 0$, $x > 0$.`, R`-(x - 3) - x`],
      ["Uprav.", R`3 - x - x = 3 - 2x`]
+   ],
+   opts:[
+     "$3 - 2x$",
+     "$-3$",
+     "$2x - 3$",
+     "$3$"
    ],
    res:R`$3 - 2x$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vd{a}$ tak, aby mal výraz $|x - a| + |x + 2|$ na intervale $\langle -2;\ a \rangle$ hodnotu 5.`,

@@ -41,6 +41,12 @@ THEORY.a14 = {
      [R`Prvá: $2x + 2 = 2x + 5$, po odčítaní $2x$.`, R`2 = 5 \text{ neplatí}`],
      [R`Druhá: $2x + 2 = 2x + 2$.`, R`2 = 2 \text{ platí vždy}`]
    ],
+   opts:[
+     "Prvá nemá riešenie, druhá platí pre každé $x$",
+     "Prvá má riešenie $x = 3$, druhá $x = 0$",
+     "Obe platia pre každé $x$",
+     "Ani jedna nemá riešenie"
+   ],
    res:R`Prvá nemá riešenie, druhá platí pre každé $x \in \mathbb{R}$.`},
   {tool:"graf", kind:"uloha", ask:R`Pri $\va{a} = 2$ nastav $\vb{b}$ tak, aby rovnica $2x + b = 0$ mala riešenie $x = 3$.`,
    hint:R`Dosaď $x = 3$: $6 + b = 0$.`,
@@ -65,17 +71,35 @@ THEORY.a14 = {
      ["Odčítaj 3.", R`-2x > 4`],
      [R`Vydeľ $-2$, otoč znak.`, R`x < -2`]
    ],
+   opts:[
+     R`$x \in (-\infty;\ -2)$`,
+     R`$x \in (-2;\ \infty)$`,
+     R`$x \in (-\infty;\ 2)$`,
+     R`$x \in (2;\ \infty)$`
+   ],
    res:R`$x \in (-\infty;\ -2)$`},
   {ex:R`Vyrieš $\dfrac{x - 1}{2} \leq \dfrac{2x + 1}{3}$.`,
    steps:[
      ["Vynásob 6 (kladné číslo, znak ostáva).", R`3x - 3 \leq 4x + 2`],
      ["Neznáme doprava.", R`-5 \leq x`]
    ],
+   opts:[
+     R`$x \in \langle -5;\ \infty)$`,
+     R`$x \in (-\infty;\ -5 \rangle$`,
+     R`$x \in \langle 5;\ \infty)$`,
+     R`$x \in \langle -1;\ \infty)$`
+   ],
    res:R`$x \in \langle -5;\ \infty)$`},
   {ex:R`Vyrieš sústavu nerovníc $2x - 1 > 3$ a $x + 4 \leq 10$.`,
    steps:[
      ["Každú zvlášť.", R`x > 2,\quad x \leq 6`],
      ["Musia platiť obe: prienik.", R`(2;\ \infty) \cap (-\infty;\ 6\rangle = (2;\ 6\rangle`]
+   ],
+   opts:[
+     R`$x \in (2;\ 6 \rangle$`,
+     R`$x \in \langle 2;\ 6)$`,
+     R`$x \in (2;\ \infty)$`,
+     R`$x \in (-\infty;\ 6 \rangle$`
    ],
    res:R`$x \in (2;\ 6 \rangle$`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi interval, ktorý je riešením nerovnice $-3x + 6 \geq 0$.`,
@@ -109,6 +133,12 @@ THEORY.a14 = {
    steps:[
      [R`Z prvej $y = 2x - 3$.`, R`4x - 2(2x - 3) = 5`],
      ["Uprav.", R`6 = 5 \text{ neplatí}`]
+   ],
+   opts:[
+     "Žiadne",
+     "Jedno",
+     "Nekonečne veľa",
+     "Dve"
    ],
    res:"Žiadne, priamky sú rovnobežné (obe majú smernicu 2)."},
   {tool:"graf", kind:"uloha", ask:R`Priamky $y = 2x - 1$ a $y = -x + \vb{q}$. Nastav $\vb{q}$ tak, aby sa pretli v bode s $x = 2$.`,
@@ -167,6 +197,7 @@ THEORY.a14 = {
      [R`Za čas $t$ prejdú spolu celú vzdialenosť.`, R`18t + 12t = 60`],
      ["Vyrieš.", R`30t = 60 \;\Rightarrow\; t = 2`]
    ],
+   ans:[2],
    res:"Stretnú sa po 2 hodinách, prvý prejde 36 km."},
   {ex:R`Koľko litrov $60\,\%$ roztoku treba pridať k 10 litrom $30\,\%$ roztoku, aby vznikol $40\,\%$ roztok?`,
    steps:[

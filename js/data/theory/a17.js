@@ -78,6 +78,12 @@ THEORY.a17 = {
      ["Podmienky.", R`x - 4 \geq 0 \;\wedge\; 2 - x \geq 0 \;\Rightarrow\; x \geq 4 \wedge x \leq 2`],
      ["Prienik je prázdny.", R`\emptyset`]
    ],
+   opts:[
+     "Rovnica nemá riešenie",
+     "$x = 3$",
+     R`$x \in \langle 2;\ 4 \rangle$`,
+     "$x = 4$"
+   ],
    res:"Rovnica nemá riešenie, netreba ani počítať."},
   {ex:R`Vyrieš $\sqrt{x + 7} = x - 5$ s podmienkami.`,
    steps:[
@@ -104,12 +110,24 @@ THEORY.a17 = {
      ["Podmienka.", R`x \geq 2`],
      ["Obe strany sú nezáporné, smieš umocniť.", R`x - 2 < 9 \;\Rightarrow\; x < 11`]
    ],
+   opts:[
+     R`$x \in \langle 2;\ 11)$`,
+     R`$x \in (-\infty;\ 11)$`,
+     R`$x \in \langle 2;\ 5)$`,
+     R`$x \in (2;\ 11 \rangle$`
+   ],
    res:R`$x \in \langle 2;\ 11)$`},
   {ex:R`Vyrieš $\sqrt{x + 3} > x + 1$.`,
    steps:[
      [R`Podmienka $x \geq -3$. Ak $x + 1 < 0$, nerovnosť platí vždy (odmocnina je nezáporná).`, R`x \in \langle -3;\ -1)`],
      [R`Ak $x + 1 \geq 0$, umocni.`, R`x + 3 > x^2 + 2x + 1 \;\Rightarrow\; x^2 + x - 2 < 0 \;\Rightarrow\; x \in (-2;\ 1)`],
      [R`S podmienkou $x \geq -1$.`, R`x \in \langle -1;\ 1)`]
+   ],
+   opts:[
+     R`$x \in \langle -3;\ 1)$`,
+     R`$x \in (-2;\ 1)$`,
+     R`$x \in \langle -3;\ \infty)$`,
+     R`$x \in (-\infty;\ 1)$`
    ],
    res:R`Zjednotenie: $x \in \langle -3;\ 1)$`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi riešenie nerovnice $\sqrt{x - 2} < 3$.`,

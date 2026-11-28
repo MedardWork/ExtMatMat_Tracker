@@ -33,6 +33,10 @@ THEORY.c30 = {
      ["Right tail (CAS).", R`P(X \geq 17) \approx 0{,}063 > 0{,}05,\quad P(X \geq 18) \approx 0{,}032 \leq 0{,}05`],
      ["Critical region and decision.", R`X \geq 18;\quad x = 18 \text{ lies in it}`]
    ],
+   opts:[
+     "Reject $H_0$: the data support more than 30 %",
+     "Do not reject $H_0$: the data do not show more than 30 %"
+   ],
    res:R`Reject $H_0$ at the 5 % level: the data support more than 30 %.`},
   {tool:"rozdelenie", kind:"uloha", ask:R`The customer test: $n = 40$, $p_0 = 0{,}3$, right-sided, $\alpha = 5\,\%$. Set the observed count $x$ to the smallest value that leads to rejection.`,
    hint:"The smallest value of the critical region: P(X ≥ x) ≤ 0,05.",
@@ -50,6 +54,10 @@ THEORY.c30 = {
      ["Two-sided: double it.", R`p\text{-value} \approx 0{,}041`],
      ["Compare.", R`0{,}041 \leq 0{,}05`]
    ],
+   opts:[
+     "Reject $H_0$ at the 5 % level",
+     "Do not reject $H_0$ at the 5 % level"
+   ],
    res:"Reject H₀ at the 5 % level: the coin is probably not fair. (At the 1 % level we would not reject it.)"},
   {tool:"rozdelenie", ask:R`The coin: $n = 20$, $x = 15$, two-sided. Change $x$ and watch the $p$-value and the decision.`,
    take:R`$x = 15$ gives $p \approx 0{,}041$ (reject); $x = 14$ gives about $0{,}115$ (do not reject). The border is the edge of the critical region.`,
@@ -59,6 +67,12 @@ THEORY.c30 = {
      ["p-value.", R`P(X \geq 18) \approx 0{,}032`],
      ["5 % level.", R`0{,}032 \leq 0{,}05:\ \text{reject}`],
      ["1 % level.", R`0{,}032 > 0{,}01:\ \text{do not reject}`]
+   ],
+   opts:[
+     "Significant at 5 %, not at 1 %",
+     "Significant at 5 % and at 1 %",
+     "Not significant at 5 %",
+     "Significant at 1 %, not at 5 %"
    ],
    res:"Significant at 5 %, not at 1 %. Always say at which level."},
   {warn:R`"Not rejected" does not mean "proved true": maybe the sample was too small to show a difference. Write the conclusion in words about the situation, e.g. "the data do not show that the coin is unfair".`}

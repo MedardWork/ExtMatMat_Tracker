@@ -34,6 +34,7 @@ THEORY.b2 = {
      [R`$\frac{1}{4} = 2^{-2}$.`, R`x^2 - 3x = -2`],
      ["Kvadratická rovnica.", R`x^2 - 3x + 2 = 0 \;\Rightarrow\; x = 1 \vee x = 2`]
    ],
+   ans:[1, 2],
    res:R`$x \in \{1;\ 2\}$`},
   {tool:"graf", kind:"uloha", ask:R`Graf $y = 4^x$. Posuň bod $\vd{x_0}$ tak, aby $4^{x_0} = 32$.`,
    hint:R`$2^{2x} = 2^5$.`,
@@ -101,6 +102,7 @@ THEORY.b2 = {
      [R`$t = 3^x$: $t^2 - 4t + 3 = 0$, $t = 1$ alebo $t = 3$.`, R`3^x = 1 \Rightarrow x = 0,\quad 3^x = 3 \Rightarrow x = 1`],
      [R`$2^{x + 1} = 2 \cdot 2^x$, vyber $2^x$.`, R`2^x(2 + 1) = 24 \;\Rightarrow\; 2^x = 8 \;\Rightarrow\; x = 3`]
    ],
+   ans:[0, 1, 3],
    res:R`$\{0;\ 1\}$ a $x = 3$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vd{q}$ tak, aby mala rovnica $9^x - 4 \cdot 3^x + q = 0$ riešenie $x = 0$.`,
    hint:R`Pre $x = 0$ je $9^0 = 3^0 = 1$.`,
@@ -126,6 +128,12 @@ THEORY.b2 = {
      [R`Základ 2 > 1, znak ostáva.`, R`2^x > 2^3 \;\Rightarrow\; x > 3`],
      [R`$4 = \left(\frac{1}{2}\right)^{-2}$, základ menší ako 1, znak sa otočí.`, R`x \leq -2`],
      [R`$27 = 3^3$.`, R`2x - 1 < 3 \;\Rightarrow\; x < 2`]
+   ],
+   opts:[
+     R`$(3;\ \infty)$, $(-\infty;\ -2 \rangle$, $(-\infty;\ 2)$`,
+     R`$(3;\ \infty)$, $\langle 2;\ \infty)$, $(-\infty;\ 2)$`,
+     R`$(4;\ \infty)$, $(-\infty;\ -2 \rangle$, $(-\infty;\ 1)$`,
+     R`$(3;\ \infty)$, $(-\infty;\ 2 \rangle$, $(2;\ \infty)$`
    ],
    res:R`$(3;\ \infty)$, $(-\infty;\ -2\rangle$, $(-\infty;\ 2)$.`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi riešenie nerovnice $\left(\dfrac{1}{2}\right)^x \geq 4$.`,

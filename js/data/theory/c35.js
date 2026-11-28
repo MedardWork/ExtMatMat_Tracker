@@ -26,6 +26,10 @@ THEORY.c35 = {
      ["Differences grow.", R`0{,}8;\ 1{,}5;\ 1{,}8;\ 3{,}1;\ 4{,}1`],
      ["Ratios are almost constant.", R`1{,}38;\ 1{,}52;\ 1{,}41;\ 1{,}50;\ 1{,}44`]
    ],
+   opts:[
+     "Exponential",
+     "Linear"
+   ],
    res:"Exponential (factor about 1,45 per step).", ans:false},
   {tool:"regresia", ask:R`The data with a **linear** model. Look at the curve and $r^2$.`,
    take:R`$r^2 \approx 0{,}93$ looks fine, but the line misses systematically: above the points at the ends, below in the middle.`,
@@ -53,6 +57,7 @@ THEORY.c35 = {
      ["Prediction.", R`2{,}055 \cdot 1{,}454^7 \approx 28{,}2`],
      ["Solve.", R`2{,}055 \cdot 1{,}454^x = 50 \Rightarrow x = \frac{\ln(50 / 2{,}055)}{\ln 1{,}454} \approx 8{,}5`]
    ],
+   ans:[28.2333669, 8.52682458], ord:true,
    res:"y ≈ 28,2 at x = 7; y = 50 at about x = 8,5 (both outside the data: extrapolation)."},
   {tool:"regresia", kind:"uloha", ask:R`Switch on the prediction and set $x = 7$ to check the example.`,
    hint:"Tick the prediction and move the slider x to 7.",

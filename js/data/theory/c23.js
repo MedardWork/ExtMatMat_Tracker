@@ -23,6 +23,12 @@ THEORY.c23 = {
      ["Equation.", R`1(x - 1) + 1(y - 1) + 2(z - 2) = 0 \iff x + y + 2z - 6 = 0`],
      ["Substitute Q.", R`2 + 0 + 4 - 6 = 0`]
    ],
+   opts:[
+     "$x + y + 2z - 6 = 0$; $Q$ lies in it",
+     "$x + y + 2z - 6 = 0$; $Q$ does not lie in it",
+     "$x + y + 2z + 6 = 0$; $Q$ does not lie in it",
+     "$x + y + 2z - 4 = 0$; $Q$ lies in it"
+   ],
    res:R`$x + y + 2z - 6 = 0$; $Q$ lies in the plane.`},
   {tool:"vektory3d", kind:"uloha", ask:R`Change the normal vector so that the plane through $P$ is horizontal (parallel to the $xy$-plane).`,
    hint:"A horizontal plane has a vertical normal: n = (0, 0, c).",
@@ -33,6 +39,12 @@ THEORY.c23 = {
      [R`Normal from the cross product (see [[c22]]).`, R`\vec n = \overrightarrow{AB} \times \overrightarrow{AC} = (6, 3, 2)`],
      ["Through A.", R`6(x - 1) + 3y + 2z = 0 \iff 6x + 3y + 2z - 6 = 0`],
      ["Check B and C.", R`0 + 6 + 0 - 6 = 0,\quad 0 + 0 + 6 - 6 = 0`]
+   ],
+   opts:[
+     "$6x + 3y + 2z - 6 = 0$",
+     "$x + 2y + 3z - 6 = 0$",
+     "$x + y + z - 1 = 0$",
+     "$3x + 2y + z - 3 = 0$"
    ],
    res:R`$6x + 3y + 2z - 6 = 0$.`},
   {warn:R`The normal vector is perpendicular to the plane, not lying in it. A vector **in** the plane (like $\overrightarrow{AB}$) has dot product 0 with $\vec n$.`}
@@ -51,11 +63,21 @@ THEORY.c23 = {
      ["Through (0, 0, 1).", R`x + y - 2(z - 1) = 0 \iff x + y - 2z + 2 = 0`],
      ["Check the point for s = 1, t = 0: (2, 0, 2).", R`2 + 0 - 4 + 2 = 0`]
    ],
+   opts:[
+     "$x + y - 2z + 2 = 0$",
+     "$x + y + 2z - 2 = 0$",
+     "$2x + 2y - z + 1 = 0$",
+     "$x - y - 2z + 2 = 0$"
+   ],
    res:R`$x + y - 2z + 2 = 0$.`},
   {ex:R`Does the point $(4, 2, 4)$ lie in the plane $X = (0, 0, 1) + s(2, 0, 1) + t(0, 2, 1)$?`,
    steps:[
      [R`From $x$: $2s = 4$, $s = 2$. From $y$: $2t = 2$, $t = 1$.`, R`z = 1 + s + t = 4`],
      ["The third coordinate fits.", R`z = 4\ \checkmark`]
+   ],
+   opts:[
+     "Yes",
+     "No"
    ],
    res:"Yes (s = 2, t = 1). Checking with the equation x + y − 2z + 2 = 4 + 2 − 8 + 2 = 0 gives the same."},
   {warn:R`Two direction vectors must not be parallel; otherwise they span only a line and $\vec u \times \vec v = \vec 0$ gives no normal.`}

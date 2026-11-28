@@ -142,7 +142,7 @@ function theoryBlock(b, key){
     <div class="th-ex-h"><div class="th-label">Riešený príklad</div><div class="md">${md(b.ex)}</div></div>
     <div class="${b.fig ? "th-ex-two" : ""}">
       <div class="th-ex-sol">
-        <p class="ex-ph"${x || hints ? " hidden" : ""}>Riešenie je skryté. Skús to vypočítať a napíš odpoveď, potom sa ukáže postup aj výsledok.</p>
+        <p class="ex-ph"${x || hints ? " hidden" : ""}>Riešenie je skryté. Najprv to vypočítaj a odpovedz, potom sa ukáže postup aj výsledok.</p>
         <ol class="th-ex-steps">${b.steps.map((s, i) => `<li${i >= hints ? " hidden" : ""}><span>${inline(s[0])}</span>${s[1] ? `<div class="th-ex-f">${tex("\\displaystyle " + s[1], false)}</div>` : ""}</li>`).join("")}</ol>
       </div>
       ${b.fig ? `<div class="th-ex-fig">${toolFigure(Object.assign({kind:"obr"}, b.fig), key, "tw-bare")}</div>` : ""}

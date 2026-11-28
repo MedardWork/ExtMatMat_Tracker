@@ -30,6 +30,7 @@ THEORY.b5 = {
      [R`$-2 \leq x < 1$.`, R`-(x - 1) + (x + 2) = 5 \;\Rightarrow\; 3 = 5 \ \text{nikdy}`],
      [R`$x \geq 1$: obe nezáporné.`, R`(x - 1) + (x + 2) = 5 \;\Rightarrow\; 2x + 1 = 5 \;\Rightarrow\; x = 2 \ \checkmark`]
    ],
+   ans:[-3, 2],
    res:R`$x \in \{-3;\ 2\}$`},
   {tool:"graf", ask:R`Graf $y = |x - 1| + |x + 2|$ a priamka $y = \vd{c}$. Koľko riešení má rovnica pre rôzne $c$?`,
    take:R`pre $c > 3$ dve, pre $c = 3$ nekonečne veľa (celý interval $\langle -2;\ 1 \rangle$), pre $c < 3$ žiadne.`,
@@ -54,6 +55,7 @@ THEORY.b5 = {
      ["Dve možnosti.", R`2x - 4 = 6 \;\vee\; 2x - 4 = -6`],
      ["Vyrieš každú.", R`x = 5 \;\vee\; x = -1`]
    ],
+   ans:[-1, 5],
    res:R`$x \in \{-1;\ 5\}$`},
   {ex:R`Vyrieš $|x - 3| = 2x$.`,
    steps:[
@@ -80,12 +82,24 @@ THEORY.b5 = {
      ["Dvojitá nerovnica.", R`-5 \leq 2x - 1 \leq 5 \;\Rightarrow\; -2 \leq x \leq 3`],
      ["Dve možnosti.", R`x + 1 < -3 \;\vee\; x + 1 > 3 \;\Rightarrow\; x < -4 \;\vee\; x > 2`]
    ],
+   opts:[
+     R`$\langle -2;\ 3 \rangle$ a $(-\infty;\ -4) \cup (2;\ \infty)$`,
+     R`$\langle -3;\ 2 \rangle$ a $(-4;\ 2)$`,
+     R`$\langle -2;\ 3 \rangle$ a $(-4;\ 2)$`,
+     R`$(-2;\ 3)$ a $(-\infty;\ -2) \cup (4;\ \infty)$`
+   ],
    res:R`$\langle -2;\ 3 \rangle$ a $(-\infty;\ -4) \cup (2;\ \infty)$.`},
   {ex:R`Vyrieš $|x - 2| < 2x - 1$.`,
    steps:[
      [R`$x \geq 2$: $x - 2 < 2x - 1 \Rightarrow x > -1$. S intervalom:`, R`x \in \langle 2;\ \infty)`],
      [R`$x < 2$: $2 - x < 2x - 1 \Rightarrow x > 1$. S intervalom:`, R`x \in (1;\ 2)`],
      ["Zjednoť.", R`(1;\ \infty)`]
+   ],
+   opts:[
+     R`$x \in (1;\ \infty)$`,
+     R`$x \in (-1;\ \infty)$`,
+     R`$x \in (1;\ 2)$`,
+     R`$x \in (-\infty;\ 1)$`
    ],
    res:R`$x \in (1;\ \infty)$`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi riešenie nerovnice $|2x - 1| \leq 5$.`,
@@ -102,6 +116,12 @@ THEORY.b5 = {
    steps:[
      [R`Bod rovnako vzdialený od $-3$ a od $1$ je v strede.`, R`x = \frac{-3 + 1}{2} = -1`],
      [R`Body od 2 vzdialené najviac 3.`, R`x \in \langle -1;\ 5 \rangle`]
+   ],
+   opts:[
+     R`$x = -1$ a $x \in \langle -1;\ 5 \rangle$`,
+     R`$x = 1$ a $x \in \langle -1;\ 5 \rangle$`,
+     R`$x = -1$ a $x \in \langle -5;\ 1 \rangle$`,
+     R`Žiadne riešenie a $x \in (-1;\ 5)$`
    ],
    res:R`$x = -1$ a $x \in \langle -1;\ 5 \rangle$.`},
   {tool:"graf", ask:R`$y = |x - 1| + |x - 5|$ je súčet vzdialeností $x$ od bodov 1 a 5. Kde je najmenší?`,

@@ -29,6 +29,12 @@ THEORY.c13 = {
    steps:[
      ["The right side depends only on x: integrate.", R`y = \int (6x^2 - 1)\,dx = 2x^3 - x + C`]
    ],
+   opts:[
+     "$y = 2x^3 - x + C$",
+     "$y = 12x + C$",
+     "$y = 2x^3 - x$",
+     "$y = 6x^3 - x + C$"
+   ],
    res:R`$y = 2x^3 - x + C$, one solution for every $C$.`},
   {warn:R`The answer to a differential equation is a function (or a family of functions), not a number. "$y = 3$" is a solution only if the constant function 3 satisfies the equation.`}
 ],
@@ -45,6 +51,10 @@ THEORY.c13 = {
    steps:[
      ["Left side.", R`y' = 6e^{2x}`],
      ["Right side.", R`2y = 2 \cdot 3e^{2x} = 6e^{2x}`]
+   ],
+   opts:[
+     "Yes",
+     "No"
    ],
    res:"Yes, both sides are 6e^(2x)."},
   {ex:R`Show that $y = x - 1 + Ce^{-x}$ solves $y' = x - y$ for every $C$.`,
@@ -78,11 +88,23 @@ THEORY.c13 = {
      [R`Below 4.`, R`y < 4 \Rightarrow y' > 0:\ \text{rising}`],
      [R`Above 4.`, R`y > 4 \Rightarrow y' < 0:\ \text{falling}`]
    ],
+   opts:[
+     "All approach $y = 4$",
+     "All approach $y = 2$",
+     "All grow without bound",
+     "All approach $y = 0$"
+   ],
    res:R`All solutions approach $y = 4$; $y = 4$ itself is a solution.`},
   {ex:R`The solution of $y' = x - y$ goes through $[0, 1]$. Find the tangent of the solution curve there.`,
    steps:[
      ["Slope from the equation.", R`y'(0) = 0 - 1 = -1`],
      ["Tangent through [0, 1].", R`y = -1 \cdot (x - 0) + 1 = -x + 1`]
+   ],
+   opts:[
+     "$y = -x + 1$",
+     "$y = x + 1$",
+     "$y = 1$",
+     "$y = -x - 1$"
    ],
    res:R`$y = -x + 1$, found without knowing the solution.`},
   {tool:"smerpole", ask:R`$y' = x - y$ through $A = [0, 1]$. The slope at $A$ is printed: compare it with the example.`,

@@ -41,6 +41,7 @@ THEORY.c36 = {
      ["Absolute.", R`|238 - 250| = 12\ \text{kg}`],
      ["Relative.", R`\frac{238 - 250}{250} = -0{,}048 = -4{,}8\,\%`]
    ],
+   ans:[12, -4.8], ord:true,
    res:"12 kg, i.e. −4,8 % (the measurement is below the model)."},
   {tool:"regresia", ask:R`The exponential model on the growth data with its residuals. Are the deviations small compared with the values?`,
    take:R`all residuals are below about 0,12, under 3 % of the values: the model describes the data well.`,
@@ -65,6 +66,11 @@ THEORY.c36 = {
    steps:[
      ["Signs.", R`+,\ -,\ -,\ -,\ -,\ +`],
      ["Pattern: the data bend upwards relative to the line.", R`\text{systematic variation}`]
+   ],
+   opts:[
+     "Not suitable: the residuals form a pattern",
+     "Suitable: the residuals are small",
+     "Suitable: the residuals add up to about 0"
    ],
    res:"The linear model is not suitable; an exponential (or other upward-bending) model should be tried."},
   {warn:R`$r^2$ can be high while the residuals still show a pattern. Always look at the residual plot before you accept a model.`}

@@ -26,6 +26,7 @@ THEORY.c25 = {
      ["Point.", R`(1 + 6,\ 3,\ 2 - 6) = (7, 3, -4)`],
      ["Check.", R`7 + 3 - 4 = 6`]
    ],
+   ans:[7, 3, -4], ord:true,
    res:R`$(7, 3, -4)$.`},
   {tool:"vektory3d", kind:"uloha", ask:R`The plane is horizontal ($\vec n = (0, 0, 1)$). Change the direction $\vec r$ so that the line is parallel to the plane.`,
    hint:"r · n = r₃ = 0, with r₁ or r₂ not zero.",
@@ -36,6 +37,12 @@ THEORY.c25 = {
      ["Direction from the normals.", R`(1, 1, 1) \times (1, -1, 0) = (0 + 1,\ 1 - 0,\ -1 - 1) = (1, 1, -2)`],
      [R`A common point: $x = y = 0$ gives $z = 6$.`, R`(0, 0, 6)`],
      ["Line.", R`X = (0, 0, 6) + t(1, 1, -2)`]
+   ],
+   opts:[
+     "$X = (0, 0, 6) + t(1, 1, -2)$",
+     "$X = (0, 0, 6) + t(1, -1, 0)$",
+     "$X = (6, 0, 0) + t(1, 1, -2)$",
+     "$X = (1, 1, 1) + t(1, 1, 1)$"
    ],
    res:R`$X = (0, 0, 6) + t(1, 1, -2)$.`},
   {warn:R`The intersection of two planes is a line, not a point: you get two equations for three unknowns, so one coordinate stays free.`}
@@ -54,6 +61,7 @@ THEORY.c25 = {
      ["Lengths.", R`|\vec r| = 3,\quad |\vec n| = \sqrt{3}`],
      ["Sine.", R`\sin v = \frac{1}{3\sqrt{3}} \approx 0{,}192 \Rightarrow v \approx 11{,}1^\circ`]
    ],
+   ans:[11.0956],
    res:R`About $11{,}1^\circ$: the line almost runs along the plane.`},
   {ex:R`Find the angle between the planes $x + y + z = 6$ and $x - y = 0$.`,
    steps:[

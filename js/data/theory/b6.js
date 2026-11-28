@@ -72,11 +72,23 @@ THEORY.b6 = {
      [R`Korene $3$ a $\frac{1}{2}$, $a = 2$.`, R`2(x - 3)\left(x - \tfrac{1}{2}\right) = (x - 3)(2x - 1)`],
      [R`Korene majú súčin $-12$ a súčet $-1$: sú to $-4$ a $3$.`, R`(x + 4)(x - 3)`]
    ],
+   opts:[
+     "$(x - 3)(2x - 1)$ a $(x + 4)(x - 3)$",
+     "$(x + 3)(2x + 1)$ a $(x - 4)(x + 3)$",
+     R`$(x - 3)\left(x - \frac{1}{2}\right)$ a $(x + 4)(x - 3)$`,
+     "$(2x - 3)(x - 1)$ a $(x + 6)(x - 2)$"
+   ],
    res:R`$(x - 3)(2x - 1)$ a $(x + 4)(x - 3)$.`},
   {ex:R`Zjednoduš $\dfrac{x^2 - 5x + 6}{x^2 - 4}$.`,
    steps:[
      ["Rozlož čitateľa aj menovateľa.", R`\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)}`],
      [R`Vykráť, podmienky $x \neq \pm 2$.`, R`\frac{x - 3}{x + 2}`]
+   ],
+   opts:[
+     R`$\dfrac{x - 3}{x + 2}$`,
+     R`$\dfrac{x + 3}{x - 2}$`,
+     R`$\dfrac{x - 3}{x - 2}$`,
+     R`$\dfrac{-5x + 6}{-4}$`
    ],
    res:R`$\dfrac{x - 3}{x + 2}$ pre $x \neq \pm 2$.`},
   {warn:R`$2x^2 - 7x + 3 \neq (x - 3)\left(x - \frac{1}{2}\right)$. Bez koeficientu 2 pred zátvorkou by to bol iný trojčlen. Skúška roznásobením to odhalí.`}
@@ -90,17 +102,35 @@ THEORY.b6 = {
      ["Súčet a súčin.", R`x_1 + x_2 = -3,\quad x_1 x_2 = -10`],
      ["Dosaď.", R`x^2 + 3x - 10 = 0`]
    ],
+   opts:[
+     "$x^2 + 3x - 10 = 0$",
+     "$x^2 - 3x - 10 = 0$",
+     "$x^2 + 3x + 10 = 0$",
+     "$x^2 - 7x + 10 = 0$"
+   ],
    res:R`$x^2 + 3x - 10 = 0$`},
   {ex:R`Zostav rovnicu s koreňmi $1 + \sqrt{2}$ a $1 - \sqrt{2}$.`,
    steps:[
      ["Súčet.", R`(1 + \sqrt{2}) + (1 - \sqrt{2}) = 2`],
      ["Súčin, rozdiel štvorcov.", R`1 - 2 = -1`]
    ],
+   opts:[
+     "$x^2 - 2x - 1 = 0$",
+     "$x^2 + 2x - 1 = 0$",
+     "$x^2 - 2x + 1 = 0$",
+     "$x^2 - 2x - 3 = 0$"
+   ],
    res:R`$x^2 - 2x - 1 = 0$`},
   {ex:R`Zostav rovnicu, ktorej korene sú prevrátené hodnoty koreňov rovnice $x^2 - 5x + 6 = 0$.`,
    steps:[
      [R`Pôvodné korene $2$ a $3$, nové $\frac{1}{2}$ a $\frac{1}{3}$.`, R`\tfrac{1}{2} + \tfrac{1}{3} = \tfrac{5}{6},\quad \tfrac{1}{2} \cdot \tfrac{1}{3} = \tfrac{1}{6}`],
      ["Rovnica, vynásob 6.", R`x^2 - \tfrac{5}{6}x + \tfrac{1}{6} = 0 \;\Rightarrow\; 6x^2 - 5x + 1 = 0`]
+   ],
+   opts:[
+     "$6x^2 - 5x + 1 = 0$",
+     "$x^2 - 6x + 5 = 0$",
+     "$x^2 + 5x + 6 = 0$",
+     "$6x^2 + 5x + 1 = 0$"
    ],
    res:R`$6x^2 - 5x + 1 = 0$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{p}$ a $\vb{q}$ tak, aby mala rovnica $x^2 + px + q = 0$ korene $-1$ a $4$.`,

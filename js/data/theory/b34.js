@@ -55,6 +55,7 @@ THEORY.b34 = {
      [R`Obe roviny sú kolmé na uhlopriečku $AG$ a rozdelia ju na tretiny.`, R`|AG| = 4\sqrt{3}`],
      ["Vzdialenosť je stredná tretina.", R`d = \frac{4\sqrt{3}}{3} \doteq 2{,}31`]
    ],
+   ans:[2.30940108],
    res:R`$\dfrac{4\sqrt{3}}{3}$`},
   {ex:R`Kváder $6 \times 4 \times 3$. Aká je vzdialenosť roviny podstavy $ABCD$ od roviny $EFGH$?`,
    steps:[["Roviny sú rovnobežné, kolmica je hrana $AE$.", R`d = |AE| = 3`]],

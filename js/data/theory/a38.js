@@ -36,6 +36,7 @@ THEORY.a38 = {
      ["Každé miesto: 10 cifier.", R`10 \cdot 10 \cdot 10 \cdot 10 = 10\,000`],
      ["Rôzne cifry: každá ďalšia má o jednu možnosť menej.", R`10 \cdot 9 \cdot 8 \cdot 7 = 5\,040`]
    ],
+   ans:[10000, 5040], ord:true,
    res:"10 000 PIN kódov, z toho 5 040 s rôznymi ciframi."},
   {ex:R`Koľko je trojciferných prirodzených čísel s rôznymi ciframi?`,
    steps:[
@@ -97,6 +98,7 @@ THEORY.a38 = {
      ["Pri stave 1 : 1 rozhodne tretí set.", R`ABA,\ ABB,\ BAA,\ BAB`],
      ["Spolu.", R`2 + 4 = 6`]
    ],
+   ans:[6],
    res:"6 priebehov. Vetvy stromu sú rôzne dlhé, preto tu pravidlo súčinu nefunguje, kým to nerozdelíš na prípady."},
   {ex:R`Hodíme trikrát mincou. Koľko je výsledkov, v ktorých padol líc aspoň dvakrát?`,
    steps:[

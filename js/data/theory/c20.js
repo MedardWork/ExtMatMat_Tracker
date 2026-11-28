@@ -25,6 +25,7 @@ THEORY.c20 = {
      ["Projection.", R`\vec a_b = \tfrac{7}{10}(1, 3) = (0{,}7;\ 2{,}1)`],
      ["Length.", R`|\vec a_b| = \frac{7}{\sqrt{10}} \approx 2{,}21`]
    ],
+   ans:[0.7, 2.1, 2.21359436], ord:true,
    res:R`$\vec a_b = (0{,}7;\ 2{,}1)$, length $\approx 2{,}21$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Drag the end of $\vec u$ so that its projection on $\vec v = (1, 3)$ is exactly $\vec v$ itself.`,
    hint:"The factor u·v / |v|² must be 1, so u·v = 10, e.g. u = (4, 2) or (−2, 4).",
@@ -54,6 +55,7 @@ THEORY.c20 = {
      [R`Base $AB$, direction $(6, 0)$, normal $(0, 6)$. $\overrightarrow{AC} = (2, 4)$.`, R`h = \frac{|(0, 6) \cdot (2, 4)|}{6} = \frac{24}{6} = 4`],
      ["Area.", R`\tfrac{1}{2} \cdot 6 \cdot 4 = 12`]
    ],
+   ans:[4, 12], ord:true,
    res:R`Height 4, area 12 (the same as $\frac{1}{2}|\det(\overrightarrow{AB}, \overrightarrow{AC})| = \frac{1}{2} \cdot 24$).`},
   {warn:R`Project on the **normal** vector for a distance, not on the direction vector: the projection on the direction gives how far along the line you go, not how far from it.`}
 ]

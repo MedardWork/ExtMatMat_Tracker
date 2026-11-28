@@ -30,6 +30,12 @@ THEORY.c4 = {
      [R`$\sqrt[3]{x} = x^{1/3}$.`, R`\tfrac{1}{3} x^{-2/3} = \frac{1}{3\sqrt[3]{x^2}}`],
      ["Term by term.", R`3 \cdot \frac{1}{2\sqrt{x}} - 4 \cdot \left(-\frac{1}{x^2}\right) = \frac{3}{2\sqrt{x}} + \frac{4}{x^2}`]
    ],
+   opts:[
+     R`$5x^4$, $-\frac{2}{x^3}$, $\frac{1}{3\sqrt[3]{x^2}}$, $\frac{3}{2\sqrt{x}} + \frac{4}{x^2}$`,
+     R`$5x^4$, $\frac{2}{x^3}$, $\frac{1}{3\sqrt[3]{x^2}}$, $\frac{3}{2\sqrt{x}} - \frac{4}{x^2}$`,
+     R`$5x^4$, $-\frac{1}{2x}$, $3\sqrt[3]{x^2}$, $\frac{3}{\sqrt{x}} + \frac{4}{x^2}$`,
+     R`$4x^5$, $-\frac{2}{x}$, $\frac{1}{3}x^{-\frac{1}{3}}$, $\frac{3}{2\sqrt{x}} + \frac{4}{x}$`
+   ],
    res:R`$5x^4$, $-\frac{2}{x^3}$, $\frac{1}{3\sqrt[3]{x^2}}$, $\frac{3}{2\sqrt{x}} + \frac{4}{x^2}$.`},
   {tool:"derivacia", kind:"uloha", ask:R`$f(x) = \sqrt{x}$. Move $x_0$ to the point where the tangent has slope $\frac{1}{4}$.`,
    hint:"1/(2√x) = 1/4 gives √x = 2.",
@@ -54,6 +60,12 @@ THEORY.c4 = {
      [R`$a = 1{,}05$.`, R`(4 \cdot 1{,}05^x)' = 4 \cdot 1{,}05^x \ln 1{,}05 \approx 0{,}195 \cdot 1{,}05^x`],
      [R`$\ln(3x) = \ln 3 + \ln x$.`, R`(\ln(3x))' = \frac{1}{x}`]
    ],
+   opts:[
+     R`$5e^x$, $3e^{3x}$, $4\ln(1{,}05) \cdot 1{,}05^x$, $\frac{1}{x}$`,
+     R`$5e^x - 3$, $e^{3x}$, $4x \cdot 1{,}05^{x - 1}$, $\frac{1}{3x}$`,
+     R`$5e^x$, $3e^{3x}$, $4 \cdot 1{,}05^x$, $\frac{3}{x}$`,
+     R`$5xe^{x - 1}$, $3xe^{3x}$, $4\ln(1{,}05) \cdot 1{,}05^x$, $\frac{1}{x}$`
+   ],
    res:R`$5e^x$, $3e^{3x}$, $4 \ln(1{,}05) \cdot 1{,}05^x$, $\frac{1}{x}$.`},
   {tool:"derivacia", kind:"uloha", ask:R`$f(x) = \ln x$. Move $x_0$ to the point where the tangent has slope $\frac{1}{2}$.`,
    hint:"1/x = 1/2.",
@@ -77,6 +89,12 @@ THEORY.c4 = {
      ["Term by term.", R`3\cos x - 2 \cdot (-\sin x) = 3\cos x + 2\sin x`],
      ["Chain rule.", R`\big(\sin(2x)\big)' = 2\cos(2x)`],
      ["Product rule.", R`\cos x \cdot \cos x + \sin x \cdot (-\sin x) = \cos^2 x - \sin^2 x`]
+   ],
+   opts:[
+     R`$3\cos x + 2\sin x$; $2\cos(2x)$; $\cos(2x)$`,
+     R`$3\cos x - 2\sin x$; $\cos(2x)$; $-\cos x \sin x$`,
+     R`$-3\cos x + 2\sin x$; $2\cos(2x)$; $1$`,
+     R`$3\cos x + 2\sin x$; $\cos(2x)$; $\cos^2 x$`
    ],
    res:R`$3\cos x + 2\sin x$; $2\cos(2x)$; $\cos^2 x - \sin^2 x = \cos(2x)$.`},
   {ex:R`Find the slope of $f(x) = 2\sin x + x$ at $x = \frac{\pi}{3}$.`,

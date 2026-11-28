@@ -29,6 +29,12 @@ THEORY.a6 = {
      ["Rozdiely: odober spoločné prvky.", R`A - B = \{1, 2, 3\},\quad B - A = \{6, 7\}`],
      ["Doplnok do $U$.", R`A' = \{6, 7, 8, 9\}`]
    ],
+   opts:[
+     R`$A \cup B = \{1, \ldots, 7\}$, $A \cap B = \{4, 5\}$, $A - B = \{1, 2, 3\}$, $B - A = \{6, 7\}$, $A' = \{6, 7, 8, 9\}$`,
+     R`$A \cup B = \{1, \ldots, 7\}$, $A \cap B = \{4, 5\}$, $A - B = \{6, 7\}$, $B - A = \{1, 2, 3\}$, $A' = \{6, 7, 8, 9\}$`,
+     R`$A \cup B = \{4, 5\}$, $A \cap B = \{1, \ldots, 7\}$, $A - B = \{1, 2, 3\}$, $B - A = \{6, 7\}$, $A' = \{6, 7, 8, 9\}$`,
+     R`$A \cup B = \{1, \ldots, 7\}$, $A \cap B = \{4, 5\}$, $A - B = \{1, 2, 3\}$, $B - A = \{6, 7\}$, $A' = \{8, 9\}$`
+   ],
    res:R`$A - B$ a $B - A$ sú rôzne množiny.`},
   R`Pri doplnku zjednotenia alebo prieniku pomáhajú **de Morganove pravidlá**: doplnok zmení $\cup$ na $\cap$ a naopak.`,
   {def:"De Morganove pravidlá", tex:R`(A \cup B)' = A' \cap B',\qquad (A \cap B)' = A' \cup B'`},
@@ -89,6 +95,12 @@ THEORY.a6 = {
      ["Zjednotenie od najmenšej po najväčšiu hranicu.", R`A \cup B = \langle -2;\ 5 \rangle`],
      [R`Z $A$ odober $B$. Číslo 1 v $B$ nie je, ostáva v rozdiele.`, R`A - B = \langle -2;\ 1 \rangle`]
    ],
+   opts:[
+     R`$(1;\ 3)$, $\langle -2;\ 5 \rangle$, $\langle -2;\ 1 \rangle$`,
+     R`$\langle 1;\ 3 \rangle$, $\langle -2;\ 5 \rangle$, $\langle -2;\ 1)$`,
+     R`$(1;\ 3)$, $(-2;\ 5)$, $\langle -2;\ 1)$`,
+     R`$\langle 1;\ 3)$, $\langle -2;\ 5 \rangle$, $(3;\ 5 \rangle$`
+   ],
    res:R`$(1;\ 3)$, $\langle -2;\ 5 \rangle$, $\langle -2;\ 1 \rangle$.`},
   {tool:"os", kind:"uloha", ask:R`$A = \langle -3;\ 2 \rangle$. Nastav ľavý koniec $B$ tak, aby $A \cap B = \langle 1;\ 2 \rangle$.`,
    hint:R`Prienik začína tam, kde začína $B$. Koniec $B$ je v uzavretej zátvorke.`,
@@ -109,6 +121,7 @@ THEORY.a6 = {
      ["Aspoň jeden jazyk.", R`11 + 7 + 8 = 26 = 18 + 15 - 7`],
      ["Ani jeden.", R`30 - 26 = 4`]
    ],
+   ans:[11, 8, 4], ord:true,
    res:"Len angličtinu 11, len nemčinu 8, žiadny jazyk 4 žiaci."},
   {tool:"mnoziny", kind:"uloha", ask:R`V triede je 30 žiakov, 18 chodí na futbal, 15 na hokej a 4 nechodia nikam. Nastav, koľko chodí na oba športy.`,
    hint:R`Aspoň jeden šport má $30 - 4 = 26$ žiakov. Potom $18 + 15 - x = 26$.`,

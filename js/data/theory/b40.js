@@ -134,6 +134,7 @@ THEORY.b40 = {
      ["Spočítaj výskyty.", R`38{:}\ 1\times,\quad 39{:}\ 2\times,\quad 40{:}\ 3\times,\quad 41{:}\ 1\times,\quad 42{:}\ 1\times`],
      ["Najčastejšia hodnota je modus.", R`\text{modus} = 40`]
    ],
+   ans:[40],
    res:"Veľkosť **40**. Priemerná veľkosť 39,9 by obchodu nepomohla, taká topánka neexistuje."},
   {tip:"Modus je jediná z týchto troch charakteristík, ktorá funguje aj pre nečíselné údaje: najčastejšia farba auta, najobľúbenejší predmet, najčastejšie meno."},
 
@@ -159,6 +160,7 @@ THEORY.b40 = {
      ["Medián: súbor je zoradený, prostredná je tretia hodnota.", R`3`],
      ["Modus: trojka je tam dvakrát, ostatné raz.", R`3`]
    ],
+   ans:[5, 3, 3], ord:true,
    res:"Priemer **5**, medián **3**, modus **3**. Priemer je vyšší, lebo ho ťahá hodnota 12."}
 ]
 

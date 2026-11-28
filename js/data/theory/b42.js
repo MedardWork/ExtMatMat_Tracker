@@ -28,6 +28,7 @@ THEORY.b42 = {
      ["Podiel vo výbere.", R`\frac{120}{400} = 0{,}3 = 30\,\%`],
      ["Ten istý podiel v základnom súbore.", R`0{,}3 \cdot 2\,000 = 600`]
    ],
+   ans:[600],
    res:"Asi 600 žiakov. Je to odhad, iný výber by dal trochu iné číslo."},
   {warn:R`Výber nie je reprezentatívny, keď si ho ľudia volia sami (ankety na internete) alebo keď sa pýtame len časti (iba žiakov jednej triedy, iba tých v knižnici). Taký výber skreslí výsledok bez ohľadu na to, aký je veľký.`}
 ],
@@ -55,6 +56,7 @@ THEORY.b42 = {
      ["Stredy tried.", R`155,\ 165,\ 175,\ 185`],
      ["Vážený priemer.", R`\bar{x} \doteq \frac{2 \cdot 155 + 7 \cdot 165 + 9 \cdot 175 + 2 \cdot 185}{20} = \frac{3\,410}{20} = 170{,}5`]
    ],
+   ans:[170.5],
    res:"Asi 170,5 cm. Presný priemer pôvodných údajov je 170,2 cm."},
   {warn:R`Stred triedy $\langle 160;\ 170)$ je 165, nie 160. A pri odhade priemeru násob stred **početnosťou** triedy, nie šírkou.`}
 ],
@@ -71,6 +73,7 @@ THEORY.b42 = {
      [R`$n = 5$, $p = \frac{1}{2}$, $k = 2$.`, R`\binom{5}{2} \left(\tfrac{1}{2}\right)^2 \left(\tfrac{1}{2}\right)^3`],
      ["Výpočet.", R`10 \cdot \frac{1}{32} = \frac{10}{32} = 0{,}3125`]
    ],
+   ans:[0.3125],
    res:R`$\frac{5}{16} = 0{,}3125$.`},
   {ex:R`Test má 10 otázok, každá má 4 možnosti a práve jednu správnu. Žiak všetko tipuje. Aká je pravdepodobnosť, že má správne práve 3 odpovede? A aspoň jednu?`,
    steps:[

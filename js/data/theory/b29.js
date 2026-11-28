@@ -44,6 +44,7 @@ THEORY.b29 = {
      ["$AD$ ide dozadu, skráti sa na polovicu.", R`\tfrac{1}{2} \cdot 6 = 3\ \text{cm}`],
      ["$AF$ leží v prednej stene, tá je v skutočnej veľkosti.", R`6\sqrt{2} \doteq 8{,}49\ \text{cm}`]
    ],
+   ans:[3, 8.48528137], ord:true,
    res:R`$|AD| = 3$ cm na obrázku (v skutočnosti 6 cm), $|AF| = 6\sqrt{2} \doteq 8{,}49$ cm.`},
   {warn:R`Na obrázku nemeraj dĺžky hrán dozadu ani uhly bočných stien. Pravý uhol $DAB$ sa nakreslí ako $45^\circ$ alebo $135^\circ$. Skutočné hodnoty počítaj z rozmerov telesa.`}
 ],
@@ -60,6 +61,7 @@ THEORY.b29 = {
      ["Nárys: trojuholník so základňou 4 a výškou 6. Jeho ramená sú výšky bočných stien.", R`\sqrt{2^2 + 6^2} = \sqrt{40} \doteq 6{,}32`],
      ["Obsah nárysu.", R`S = \frac{4 \cdot 6}{2} = 12\ \text{cm}^2`]
    ],
+   ans:[12],
    res:R`Nárys a bokorys sú zhodné trojuholníky s obsahom $12\ \text{cm}^2$, pôdorys je štvorec $4 \times 4$ s uhlopriečkami.`},
   {tool:"premietanie", ask:R`Valec. Ktorý pohľad prezradí, že ide o valec, a nie o hranol?`,
    take:R`nárys a bokorys sú obdĺžniky $2r \times v$, ako pri kvádri. Kruh v pôdoryse to rozhodne.`,
@@ -78,6 +80,7 @@ THEORY.b29 = {
      ["Bokorys: rovnaký obdĺžnik.", R`30\ \text{cm}^2`],
      ["Pôdorys: kruh s polomerom 3.", R`\pi \cdot 3^2 = 9\pi \doteq 28{,}27\ \text{cm}^2`]
    ],
+   ans:[30, 28.2743339], ord:true,
    res:R`Nárys a bokorys $30\ \text{cm}^2$, pôdorys $9\pi \doteq 28{,}27\ \text{cm}^2$.`},
   {warn:R`Ramená nárysu ihlanu nie sú bočné hrany, ale výšky bočných stien. Bočná hrana ide šikmo do rohu a v nárose sa skracuje.`}
 ],
@@ -94,6 +97,7 @@ THEORY.b29 = {
      ["Nárys: v stĺpcoch zľava najvyššie veže.", R`\max(3, 2, 1) = 3,\ \max(1, 1, 1) = 1,\ \max(0, 0, 1) = 1`],
      ["Bokorys: v radoch spredu najvyššie veže.", R`1,\ 2,\ 3`]
    ],
+   ans:[10],
    res:"10 kociek, nárys má stĺpce 3, 1, 1, bokorys rady 1, 2, 3 (spredu dozadu). Povrch stavby je 36 štvorčekov."},
   {tool:"premietanie", kind:"uloha", ask:R`Obraz stavby je skrytý. Postav stavbu, ktorej nárys a bokorys sedia s čiarkovanými obrysmi.`,
    hint:"Stĺpec s najvyšším číslom nárysu a rad s najvyšším číslom bokorysu sa stretajú v jednom políčku: tam patrí najvyššia veža.",

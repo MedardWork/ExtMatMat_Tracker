@@ -56,6 +56,7 @@ THEORY.b18 = {
      [R`$A$ a $C$ sú obvodové uhly nad tetivou $BD$ z opačných strán.`, R`|\angle C| = 180^\circ - 75^\circ = 105^\circ`],
      ["Podobne $B$ a $D$.", R`|\angle D| = 180^\circ - 110^\circ = 70^\circ`]
    ],
+   ans:[105, 70], ord:true,
    res:R`$105^\circ$ a $70^\circ$. Protiľahlé uhly tetivového štvoruholníka majú súčet $180^\circ$.`},
   {warn:R`Uhly sú zhodné len vtedy, keď sú vrcholy na **rovnakom** oblúku. Na opačných oblúkoch sa dopĺňajú do $180^\circ$.`}
 ]

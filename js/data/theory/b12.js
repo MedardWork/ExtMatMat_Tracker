@@ -41,6 +41,12 @@ THEORY.b12 = {
      [R`$2^x$ má hodnoty $(0;\ \infty)$. Všetky klesnú o 3.`, R`H(g) = (-3;\ \infty)`],
      [R`Priesečník s osou $y$: $x = 0$.`, R`g(0) = 2^0 - 3 = -2`]
    ],
+   opts:[
+     R`$g(x) = 2^x - 3$, $H(g) = (-3;\ \infty)$, priesečník $[0;\ -2]$`,
+     R`$g(x) = 2^{x - 3}$, $H(g) = (0;\ \infty)$, priesečník $\left[0;\ \frac{1}{8}\right]$`,
+     R`$g(x) = 2^x - 3$, $H(g) = (0;\ \infty)$, priesečník $[0;\ -3]$`,
+     R`$g(x) = 2^x + 3$, $H(g) = (3;\ \infty)$, priesečník $[0;\ 4]$`
+   ],
    res:R`$g(x) = 2^x - 3$, $H(g) = (-3;\ \infty)$, priesečník $[0;\ -2]$.`},
   {tool:"graf", kind:"uloha", ask:R`Posuň graf $y = \sqrt{x}$ zvislo tak, aby prechádzal bodom $[4;\ 0]$.`,
    hint:R`Pôvodný graf prechádza bodom $[4;\ 2]$, lebo $\sqrt{4} = 2$. Ten treba dostať o 2 nižšie.`,
@@ -93,6 +99,12 @@ THEORY.b12 = {
      ["Mimo zátvorky $+1$: posun o 1 hore.", R`(x - 2)^2 + 1`],
      ["Vrchol sa presunie z počiatku.", R`[0;\ 0] \to [2;\ 1]`]
    ],
+   opts:[
+     "O 2 doprava a o 1 hore",
+     "O 2 doľava a o 1 hore",
+     "O 2 doprava a o 1 dole",
+     "O 1 doprava a o 2 hore"
+   ],
    res:R`Posunutím o 2 doprava a o 1 hore. Vrchol je $V\,[2;\ 1]$.`},
   {tool:"graf", kind:"uloha", ask:R`Posuň graf $y = 2^x$ tak, aby jeho asymptota bola priamka $y = -1$ a graf prechádzal bodom $[1;\ 0]$.`,
    hint:R`Asymptota sa hýbe so zvislým posunom, takže $n = -1$. Potom musí platiť $2^{1 - m} = 1$, čiže $1 - m = 0$.`,
@@ -142,6 +154,12 @@ THEORY.b12 = {
      [R`$3 \cdot f(x) = 0$ práve vtedy, keď $f(x) = 0$. Zvislé natiahnutie nulové body nemení.`, R`g:\ x = \pm 2`],
      [R`$f(2x) = (2x)^2 - 4 = 4x^2 - 4$. Graf je dvakrát užší.`, R`4x^2 - 4 = 0 \;\Rightarrow\; x = \pm 1`]
    ],
+   opts:[
+     R`$g$: $\pm 2$, $h$: $\pm 1$`,
+     R`$g$: $\pm 6$, $h$: $\pm 4$`,
+     R`$g$: $\pm 2$, $h$: $\pm 4$`,
+     R`$g$: $\pm \frac{2}{3}$, $h$: $\pm 1$`
+   ],
    res:R`$g$ má nulové body $\pm 2$, $h$ má nulové body $\pm 1$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{a}$ tak, aby graf $y = a(x^2 - 2x - 3)$ prechádzal bodom $[1;\ 8]$.`,
    hint:R`Pre $x = 1$ je $x^2 - 2x - 3 = -4$. Potrebuješ $a \cdot (-4) = 8$.`,
@@ -170,6 +188,12 @@ THEORY.b12 = {
      [R`Najprv graf $y = x^2 - 4$: parabola s vrcholom $[0;\ -4]$ a nulovými bodmi $\pm 2$.`, R`x^2 - 4 = 0 \;\Rightarrow\; x = \pm 2`],
      [R`Pod osou $x$ je pre $x \in (-2;\ 2)$. Tú časť preklop nahor.`, R`[0;\ -4] \to [0;\ 4]`],
      [R`Mimo intervalu $(-2;\ 2)$ graf zostáva.`, R`x \leq -2 \text{ alebo } x \geq 2:\ y = x^2 - 4`]
+   ],
+   opts:[
+     R`Tvar W, hroty na osi $x$ v $\pm 2$, vrchol $[0;\ 4]$`,
+     R`Parabola s vrcholom $[0;\ -4]$`,
+     R`Tvar W, hroty v $\pm 4$, vrchol $[0;\ 2]$`,
+     R`Tvar V s hrotom v $[0;\ 4]$`
    ],
    res:R`Graf má tvar písmena W s „hrotmi“ na osi $x$ v bodoch $\pm 2$ a s vrcholom $[0;\ 4]$.`,
    fig:{tool:"graf", cfg:{view:[-4, 7, 4, -5], tick:1, fns:[{f:"abs(x^2-4)", lhs:"y"}, GH("x^2-4")],

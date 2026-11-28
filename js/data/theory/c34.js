@@ -28,6 +28,12 @@ THEORY.c34 = {
      ["Start value.", R`b = 2`],
      ["Growth over 4 steps.", R`a^4 = \frac{32}{2} = 16 \Rightarrow a = 2`]
    ],
+   opts:[
+     R`$y = 2 \cdot 2^x$`,
+     R`$y = 2 \cdot 4^x$`,
+     "$y = 2 + 7{,}5x$",
+     "$y = 2x^2$"
+   ],
    res:R`$y = 2 \cdot 2^x$.`},
   {warn:R`Read values on a logarithmic axis carefully: halfway between 10 and 100 is about 32 ($\sqrt{1000}$), not 55. Between grid lines the steps are not even.`}
 ],
@@ -45,6 +51,12 @@ THEORY.c34 = {
    steps:[
      ["Slope in log coordinates.", R`a = \frac{\log 3000 - \log 3}{\log 100 - \log 1} = \frac{\log 1000}{2} = 1{,}5`],
      ["At x = 1, y = b.", R`b = 3`]
+   ],
+   opts:[
+     "$y = 3x^{1{,}5}$",
+     "$y = 3x^2$",
+     R`$y = 3 \cdot 1{,}5^x$`,
+     "$y = 30x$"
    ],
    res:R`$y = 3x^{1{,}5}$.`},
   {warn:R`The slope on log-log paper is measured in logarithms (decades), not in the printed numbers: from 1 to 100 is 2 decades, from 3 to 3000 is 3 decades, slope $\frac{3}{2}$.`}

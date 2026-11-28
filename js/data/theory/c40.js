@@ -25,6 +25,12 @@ THEORY.c40 = {
      ["Inequality.", R`-3 < x < 3 \iff x \in \ ]-3;\ 3[`],
      ["Number with decimal comma, rounded.", R`\frac{\ln 2{,}5}{\ln 1{,}05} \approx 18{,}78`]
    ],
+   opts:[
+     R`$]-3;\ 3[$ and $\approx 18{,}78$`,
+     R`$[-3;\ 3]$ and $\approx 18{,}78$`,
+     R`$]-3;\ 3[$ and $= 18{,}78$`,
+     R`$x < 3$ and $\approx 18{,}78$`
+   ],
    res:R`$]-3;\ 3[$ and $\approx 18{,}78$.`},
   {warn:R`Do not round in the middle of a calculation: keep the CAS value and round only the final answer. Early rounding can change the last digit, or more (see [[c35]]).`}
 ],

@@ -22,6 +22,7 @@ THEORY.b20 = {
      ["Koniec mínus začiatok.", R`\vec{AB} = (3;\ 4),\quad \vec{BA} = (-3;\ -4)`],
      ["Bod je začiatok plus vektor.", R`C = A + \vec{AC} = [-2;\ 1]`]
    ],
+   ans:[3, 4, -3, -4, -2, 1], ord:true,
    res:R`$(3;\ 4)$, $(-3;\ -4)$ a $C\,[-2;\ 1]$.`},
   {warn:R`$\vec{AB}$ je **koniec mínus začiatok**: $B - A$. Opačné poradie dá opačný vektor $\vec{BA} = -\vec{AB}$.`}
 ],
@@ -38,6 +39,7 @@ THEORY.b20 = {
      ["Násobok.", R`3\vec{u} = (6;\ -3)`],
      ["Kombinácia.", R`2\vec{u} - \vec{v} = (4 + 3;\ -2 - 4) = (7;\ -6)`]
    ],
+   ans:[-1, 3, 6, -3, 7, -6], ord:true,
    res:R`$(-1;\ 3)$, $(6;\ -3)$, $(7;\ -6)$.`},
   {ex:R`Body $A\,[1;\ 1]$, $B\,[5;\ 2]$, $C\,[6;\ 5]$ sú tri vrcholy rovnobežníka $ABCD$. Nájdi $D$.`,
    steps:[["V rovnobežníku $\\vec{AD} = \\vec{BC}$.", R`D = A + \vec{BC} = [1;\ 1] + (1;\ 3) = [2;\ 4]`]],
@@ -63,6 +65,7 @@ THEORY.b20 = {
    res:R`$10$ a $(0{,}6;\ -0{,}8)$.`},
   {ex:R`Pre aké $t$ má vektor $(t;\ 3)$ dĺžku 5?`,
    steps:[["Rovnica.", R`t^2 + 9 = 25 \;\Rightarrow\; t = \pm 4`]],
+   ans:[4, -4],
    res:R`$t = 4$ alebo $t = -4$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Nastav vektor $\vec{u}$ tak, aby mal dĺžku 5 a obe zložky nenulové.`,
    hint:R`Zložky 3 a 4 (so znamienkami v ľubovoľnom poradí).`,
@@ -81,6 +84,12 @@ THEORY.b20 = {
    steps:[
      ["Skalárny súčin.", R`3 \cdot 4 + (-2) \cdot 6 = 0 \;\Rightarrow\; \text{kolmé}`],
      ["Podmienka kolmosti.", R`3t - 12 = 0 \;\Rightarrow\; t = 4`]
+   ],
+   opts:[
+     "Áno, sú kolmé; $t = 4$",
+     "Nie sú kolmé; $t = 4$",
+     "Áno, sú kolmé; $t = -4$",
+     "Nie sú kolmé; $t = 1$"
    ],
    res:R`Áno, sú kolmé; $t = 4$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Vektor $\vec{u}$ je $(4;\ 1)$. Nastav $\vec{v}$ tak, aby bol na $\vec{u}$ kolmý a nenulový.`,

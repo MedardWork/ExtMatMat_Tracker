@@ -65,18 +65,21 @@ THEORY.a1 = {
      ["Koeficienty oboch zmien.", R`1{,}25 \quad\text{a}\quad 0{,}80`],
      ["Vynásob.", R`80 \cdot 1{,}25 \cdot 0{,}8 = 80 \cdot 1 = 80`]
    ],
+   ans:[80],
    res:R`Opäť 80 €. Zdraženie o $25\,\%$ a zľava $20\,\%$ sa navzájom zrušia.`},
   {ex:R`Po zľave $15\,\%$ stojí bunda 68 €. Aká bola pôvodná cena?`,
    steps:[
      [R`Cena po zľave je $85\,\%$ pôvodnej.`, R`z \cdot 0{,}85 = 68`],
      ["Vydeľ koeficientom.", R`z = \frac{68}{0{,}85} = 80`]
    ],
+   ans:[80],
    res:R`80 €. Nie $68 \cdot 1{,}15 = 78{,}20$ €.`},
   {ex:R`Nájomné trikrát po sebe stúplo o $10\,\%$. O koľko percent stúplo celkovo?`,
    steps:[
      ["Trikrát ten istý koeficient.", R`1{,}1^3 = 1{,}331`],
      [R`$1{,}331$ znamená $133{,}1\,\%$ pôvodnej hodnoty.`, R`133{,}1\,\% - 100\,\% = 33{,}1\,\%`]
    ],
+   ans:[33.1],
    res:R`O $33{,}1\,\%$, nie o $30\,\%$.`},
   {tool:"percenta", kind:"uloha", ask:R`Cena 100 € stúpla o $\va{25\,\%}$. Nastav druhú zmenu $\vd{q}$ tak, aby sa vrátila presne na 100 €.`,
    hint:R`Po zdražení je 125 €. Potrebuješ $125 \cdot \left(1 + \frac{q}{100}\right) = 100$.`,
@@ -173,6 +176,11 @@ THEORY.a1 = {
    steps:[
      [R`Podiely $\frac{y}{x}$: $6$, $2{,}67$, $0{,}67$. Nie sú rovnaké, nie je to priama úmernosť.`, R`\frac{12}{2} \neq \frac{8}{3}`],
      ["Súčiny sú rovnaké.", R`2 \cdot 12 = 3 \cdot 8 = 6 \cdot 4 = 24`]
+   ],
+   opts:[
+     R`Áno, nepriamo úmerné ($x \cdot y = 24$)`,
+     "Áno, priamo úmerné",
+     "Nie je úmerné vôbec"
    ],
    res:R`Áno, nepriamo: $y = \dfrac{24}{x}$.`},
   {ex:R`$y$ je priamo úmerné $x$ a pre $x = 4$ je $y = 14$. Vypočítaj $y$ pre $x = 10$.`,

@@ -23,6 +23,7 @@ THEORY.c26 = {
      ["The sum is 1.", R`0{,}2 + 0{,}35 + p + 0{,}1 = 1 \Rightarrow p = 0{,}35`],
      [R`$X = 2$ or $X = 3$.`, R`P(X \geq 2) = 0{,}35 + 0{,}1 = 0{,}45`]
    ],
+   ans:[0.35, 0.45], ord:true,
    res:R`$p = 0{,}35$, $P(X \geq 2) = 0{,}45$.`},
   {tool:"rozdelenie", kind:"uloha", ask:R`Three coin tosses, $X$ = number of heads. Set $a$ and $b$ so that the coloured bars show the event "at least two heads".`,
    hint:"At least two: X = 2 or X = 3.",
@@ -45,6 +46,7 @@ THEORY.c26 = {
      ["Net gain X: +40 with a six, −10 otherwise.", R`P(X = 40) = \tfrac{1}{6},\quad P(X = -10) = \tfrac{5}{6}`],
      ["Expected value.", R`E(X) = 40 \cdot \tfrac{1}{6} - 10 \cdot \tfrac{5}{6} = \tfrac{40 - 50}{6} \approx -1{,}67`]
    ],
+   ans:[-1.66666667],
    res:"About −1,67 kr per game: the game is not fair (it favours the organiser)."},
   {tool:"rozdelenie", ask:R`The game as a table: values $40$ and $-10$. Read the expected value.`,
    take:R`$E(X) \approx -1{,}67$: on average the player loses 1,67 kr per game.`,

@@ -55,6 +55,11 @@ THEORY.a18 = {
      [R`Hľadaj $x$, ktoré sa v tabuľke opakuje.`, R`x = 2 \text{ je tam dvakrát}`],
      [R`Porovnaj hodnoty, ktoré mu patria.`, R`y = 6 \quad\text{a}\quad y = 8`]
    ],
+   opts:[
+     "Nie je, číslu $x = 2$ patria dve rôzne hodnoty",
+     "Je, každé $y$ sa vyskytne len raz",
+     "Je, každému číslu z tabuľky niečo patrí"
+   ],
    res:R`Nie je. Číslu $x = 2$ patria dve rôzne hodnoty.`},
   {ex:R`Funkcia je daná predpisom $f(x) = 3x - 2$. Vypočítaj $f(4)$ a zisti, pre ktoré $x$ je $f(x) = 7$.`,
    steps:[
@@ -94,6 +99,12 @@ THEORY.a18 = {
      ["Zlomok: menovateľ nesmie byť nula.", R`x - 5 \neq 0 \;\Rightarrow\; x \neq 5`],
      ["Obe podmienky naraz: všetko od 2, okrem 5.", R`D(f) = \langle 2;\ 5) \cup (5;\ \infty)`]
    ],
+   opts:[
+     R`$\langle 2;\ 5) \cup (5;\ \infty)$`,
+     R`$(2;\ \infty)$`,
+     R`$\langle 2;\ \infty)$`,
+     R`$\mathbb{R} - \{5\}$`
+   ],
    res:R`$D(f) = \langle 2;\ 5) \cup (5;\ \infty)$`,
    fig:{tool:"graf", cfg:{view:[-1, 5, 10, -5], tick:1, fns:[{f:"sqrt(x-2)/(x-5)", lhs:"f(x)"}],
      show:[{seg:[[2, 0], [10, 0]], color:"a", w:5}, {vline:5, color:"a"}, {pt:[2, 0], color:"a"}, {pt:[5, 0], color:"a", open:true}],
@@ -128,6 +139,12 @@ THEORY.a18 = {
      [R`$f$: parabola otvorená nadol s vrcholom $[0;\ 4]$. Nad vrchol nejde, nadol pokračuje bez obmedzenia.`, R`H(f) = (-\infty;\ 4\rangle`],
      [R`$g$: rastúca priamka, stačia hodnoty na krajoch intervalu.`, R`g(0) = -1,\qquad g(3) = 5`],
      ["Medzi nimi nadobudne všetky hodnoty.", R`H(g) = \langle -1;\ 5\rangle`]
+   ],
+   opts:[
+     R`$H(f) = (-\infty;\ 4 \rangle$, $H(g) = \langle -1;\ 5 \rangle$`,
+     R`$H(f) = \langle 4;\ \infty)$, $H(g) = \langle 0;\ 3 \rangle$`,
+     R`$H(f) = (-\infty;\ 4 \rangle$, $H(g) = \mathbb{R}$`,
+     R`$H(f) = \mathbb{R}$, $H(g) = \langle -1;\ 5 \rangle$`
    ],
    res:R`$H(f) = (-\infty;\ 4\rangle$, $H(g) = \langle -1;\ 5\rangle$`},
   {tip:"Obor hodnôt sa z predpisu určuje ťažšie než definičný obor. Skoro vždy pomôže načrtnúť si graf."}
@@ -164,6 +181,12 @@ THEORY.a18 = {
      ["Nulové body: kde graf pretína os $x$.", R`x = -1 \quad\text{a}\quad x = 3`],
      ["Najmenšia hodnota: najnižší bod grafu.", R`-2 \ \text{pre}\ x = 1`],
      [R`$f(x) < 0$: kde je graf pod osou $x$, teda medzi nulovými bodmi.`, R`x \in (-1;\ 3)`]
+   ],
+   opts:[
+     R`$f(0) = -1{,}5$; nulové body $-1$ a $3$; minimum $-2$; $x \in (-1;\ 3)$`,
+     R`$f(0) = -1$; nulové body $-1$ a $3$; minimum $-2$; $x \in (-1;\ 3)$`,
+     R`$f(0) = -1{,}5$; nulové body $-1$ a $3$; minimum $-2$; $x \in (-\infty;\ -1) \cup (3;\ \infty)$`,
+     R`$f(0) = -1{,}5$; nulové body $-1$ a $3$; minimum $-1{,}5$; $x \in (-1;\ 3)$`
    ],
    res:R`$f(0) = -1{,}5$; nulové body $-1$ a $3$; minimum $-2$; $f(x) < 0$ pre $x \in (-1;\ 3)$.`,
    fig:{tool:"graf", cfg:{view:[-3.5, 5, 5.5, -4], tick:1,

@@ -27,6 +27,7 @@ THEORY.c16 = {
      [R`At $[1{,}5;\ 0{,}75]$ the slope is $0{,}75$.`, R`y_4 = 0{,}75 + 0{,}375 = 1{,}125`],
      [R`True value: $y = x - 1 + 2e^{-x}$.`, R`y(2) = 1 + 2e^{-2} \approx 1{,}271`]
    ],
+   ans:[1.125],
    res:R`Euler gives $1{,}125$, the true value is $1{,}271$: error about $0{,}146$.`},
   {ex:R`$y' = 0{,}2y$, $y(0) = 500$. Two Euler steps with $h = 1$, compared with the exact solution.`,
    steps:[
@@ -34,6 +35,7 @@ THEORY.c16 = {
      ["Step 2.", R`y_2 = 600 + 0{,}2 \cdot 600 = 720`],
      ["Exact.", R`500\,e^{0{,}4} \approx 745{,}9`]
    ],
+   ans:[720, 745.912349], ord:true,
    res:R`Euler: 720, exact: 745,9. For growth, Euler stays below, because the true curve bends upwards.`},
   {warn:R`Use the slope at the **start** of each step, $F(x_n, y_n)$, with the new $y_n$ from the step before, not the original $y_0$ again.`}
 ],

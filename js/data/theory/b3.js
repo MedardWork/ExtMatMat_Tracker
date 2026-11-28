@@ -29,6 +29,12 @@ THEORY.b3 = {
      ["b) Neznáma v základe.", R`x > 0,\ x \neq 1`],
      ["c) Kvadratická nerovnica.", R`x^2 > 4 \;\Rightarrow\; |x| > 2`]
    ],
+   opts:[
+     R`a) $(3;\ \infty)$; b) $(0;\ 1) \cup (1;\ \infty)$; c) $(-\infty;\ -2) \cup (2;\ \infty)$`,
+     R`a) $(-1;\ \infty)$; b) $(0;\ \infty)$; c) $(2;\ \infty)$`,
+     R`a) $(3;\ \infty)$; b) $(0;\ \infty)$; c) $(-2;\ 2)$`,
+     R`a) $(-1;\ 3)$; b) $(1;\ \infty)$; c) $\mathbb{R} - \{\pm 2\}$`
+   ],
    res:R`a) $(3;\ \infty)$; b) $(0;\ 1) \cup (1;\ \infty)$; c) $(-\infty;\ -2) \cup (2;\ \infty)$.`},
   {warn:R`Podmienky sa píšu pre **pôvodnú** rovnicu. Po zlúčení $\log(x - 3) + \log(x + 1) = \log((x - 3)(x + 1))$ by stačilo $(x - 3)(x + 1) > 0$, a to pripustí aj $x < -1$, čo je chyba.`}
 ],
@@ -53,6 +59,7 @@ THEORY.b3 = {
      ["Podľa definície.", R`x^2 - 1 = 3 \;\Rightarrow\; x^2 = 4 \;\Rightarrow\; x = \pm 2`],
      [R`Podmienka $x^2 - 1 > 0$: pre $\pm 2$ je argument 3.`, R`3 > 0`]
    ],
+   ans:[-2, 2],
    res:R`$x \in \{-2;\ 2\}$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vb{c}$ tak, aby mala rovnica $\log_2(x - 1) = c$ riešenie $x = 5$.`,
    hint:R`$\log_2 4$.`,
@@ -89,6 +96,7 @@ THEORY.b3 = {
      [R`Substitúcia $t = \log x$ (podmienka $x > 0$).`, R`t^2 - 3t + 2 = 0 \;\Rightarrow\; t = 1 \vee t = 2`],
      ["Späť.", R`\log x = 1 \Rightarrow x = 10,\quad \log x = 2 \Rightarrow x = 100`]
    ],
+   ans:[10, 100],
    res:R`$x \in \{10;\ 100\}$`},
   {warn:R`Odlogaritmovať sa smie, len keď je na každej strane **jediný** logaritmus. Z $\log x + \log 2 = \log 8$ nevyplýva $x + 2 = 8$, správne $2x = 8$.`}
 ],
@@ -107,11 +115,23 @@ THEORY.b3 = {
      [R`Základ 2: znak ostáva. Podmienka $x - 1 > 0$.`, R`0 < x - 1 < 8 \;\Rightarrow\; 1 < x < 9`],
      [R`Základ $\frac{1}{2}$: znak sa otočí. $-2 = \log_{\frac{1}{2}} 4$.`, R`0 < x \leq 4`]
    ],
+   opts:[
+     R`$(1;\ 9)$ a $(0;\ 4 \rangle$`,
+     R`$(1;\ 9)$ a $\langle 4;\ \infty)$`,
+     R`$(-\infty;\ 9)$ a $(0;\ 4 \rangle$`,
+     R`$(1;\ 7)$ a $\left(0;\ \frac{1}{4}\right\rangle$`
+   ],
    res:R`$(1;\ 9)$ a $(0;\ 4\rangle$.`},
   {ex:R`Vyrieš $\log(2x - 1) > \log(x + 2)$.`,
    steps:[
      [R`Podmienky: $x > \frac{1}{2}$ a $x > -2$, spolu $x > \frac{1}{2}$.`, R`2x - 1 > x + 2 \;\Rightarrow\; x > 3`],
      ["Prienik s podmienkami.", R`x \in (3;\ \infty)`]
+   ],
+   opts:[
+     R`$x \in (3;\ \infty)$`,
+     R`$x \in (-\infty;\ 3)$`,
+     R`$x \in \left(\frac{1}{2};\ 3\right)$`,
+     R`$x \in (-2;\ \infty)$`
    ],
    res:R`$x \in (3;\ \infty)$`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi riešenie nerovnice $\log_2(x - 1) < 3$.`,

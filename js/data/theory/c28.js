@@ -23,6 +23,12 @@ THEORY.c28 = {
      [R`Within one $\sigma$.`, R`175 \pm 7:\ 168 \text{ to } 182`],
      [R`196 is $3\sigma$ above the mean.`, R`\frac{196 - 175}{7} = 3`]
    ],
+   opts:[
+     "Typical 168–182 cm; 196 cm is very unusual",
+     "Typical 161–189 cm; 196 cm is quite normal",
+     "Typical 168–182 cm; 196 cm is unusual, but not rare",
+     "Typical 175–182 cm; 196 cm is normal"
+   ],
    res:"Typical: 168–182 cm. 196 cm is three standard deviations above: very unusual."},
   {warn:R`For a continuous variable $P(X = 120) = 0$, so $P(X < 120) = P(X \leq 120)$. Only intervals have positive probability.`}
 ],
@@ -67,6 +73,7 @@ THEORY.c28 = {
      ["Right tail.", R`P(X > 185) = 1 - P(X \leq 185) \approx 0{,}077`],
      ["90th percentile (inverse normal).", R`x \approx 175 + 1{,}28 \cdot 7 \approx 184{,}0`]
    ],
+   ans:[7.66, 183.97], ord:true,
    res:"About 7,7 % are taller than 185 cm; 90 % are below 184 cm."},
   {warn:R`Check the order of arguments in your CAS (some want $\sigma$, some $\sigma^2$) and whether it gives the left tail. A sketch tells you whether the answer should be above or below 0,5.`}
 ]

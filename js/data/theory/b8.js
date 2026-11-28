@@ -36,6 +36,7 @@ THEORY.b8 = {
      [R`Vynásob $\dfrac{180}{\pi}$, $\pi$ sa vykráti.`, R`\frac{5\pi}{6} \cdot \frac{180}{\pi} = \frac{5 \cdot 180}{6} = 150^\circ`],
      [R`Pri čísle bez $\pi$ sa $\pi$ nevykráti, výsledok je približný.`, R`2 \cdot \frac{180}{\pi} = \frac{360}{\pi} \doteq 114{,}6^\circ`]
    ],
+   ans:[150, 114.6], ord:true,
    res:R`$\dfrac{5\pi}{6} = 150^\circ$, $2 \text{ rad} \doteq 114{,}6^\circ$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nastav uhol $\vd{\alpha} = \dfrac{5\pi}{4}$.`,
    hint:R`$\dfrac{5\pi}{4} = 5 \cdot \dfrac{\pi}{4} = 5 \cdot 45^\circ$.`,
@@ -66,6 +67,12 @@ THEORY.b8 = {
      [R`Bod je v II. kvadrante, $60^\circ$ od zápornej polosi $x$. Vzdialenosti od osí sú ako pri $60^\circ$.`, R`\cos 60^\circ = \tfrac{1}{2},\quad \sin 60^\circ = \tfrac{\sqrt{3}}{2}`],
      [R`Vľavo od osi $y$ je $x$-ová súradnica záporná, nad osou $x$ je $y$-ová kladná.`, R`\cos 120^\circ = -\tfrac{1}{2},\quad \sin 120^\circ = \tfrac{\sqrt{3}}{2}`]
    ],
+   opts:[
+     R`$\left[-\frac{1}{2};\ \frac{\sqrt{3}}{2}\right]$`,
+     R`$\left[\frac{1}{2};\ \frac{\sqrt{3}}{2}\right]$`,
+     R`$\left[-\frac{\sqrt{3}}{2};\ \frac{1}{2}\right]$`,
+     R`$\left[\frac{\sqrt{3}}{2};\ -\frac{1}{2}\right]$`
+   ],
    res:R`$P = \left[-\dfrac{1}{2};\ \dfrac{\sqrt{3}}{2}\right]$`},
   {ex:R`Leží bod $Q\,[0{,}6;\ 0{,}8]$ na jednotkovej kružnici? Ak áno, aké sú $\sin$, $\cos$ a $\tg$ jeho uhla?`,
    steps:[
@@ -73,6 +80,7 @@ THEORY.b8 = {
      ["Súradnice sú kosínus a sínus.", R`\cos \alpha = 0{,}6,\quad \sin \alpha = 0{,}8`],
      ["Tangens je ich podiel.", R`\tg \alpha = \frac{0{,}8}{0{,}6} = \frac{4}{3}`]
    ],
+   ans:[0.8, 0.6, 1.3333333333], ord:true,
    res:R`Áno. $\cos \alpha = 0{,}6$, $\sin \alpha = 0{,}8$, $\tg \alpha = \dfrac{4}{3}$, uhol $\alpha \doteq 53{,}13^\circ$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nájdi uhol z $\langle 0^\circ;\ 360^\circ)$, pre ktorý je $\va{\sin \alpha} = -\dfrac{1}{2}$ a $\vb{\cos \alpha} > 0$.`,
    hint:R`Bod má byť pod osou $x$ (sínus záporný) a vpravo od osi $y$ (kosínus kladný): IV. kvadrant. Sínus $\frac{1}{2}$ má uhol $30^\circ$.`,
@@ -104,6 +112,12 @@ THEORY.b8 = {
    steps:[
      [R`Záporný uhol: pripočítaj $2\pi = \frac{8\pi}{4}$.`, R`-\frac{7\pi}{4} + \frac{8\pi}{4} = \frac{\pi}{4}`],
      [R`$\frac{17}{3} = 5\frac{2}{3}$, teda dve celé otočky $4\pi = \frac{12\pi}{3}$ a niečo navyše.`, R`\frac{17\pi}{3} - \frac{12\pi}{3} = \frac{5\pi}{3}`]
+   ],
+   opts:[
+     R`$\frac{\pi}{4}$ a $\frac{5\pi}{3}$`,
+     R`$\frac{7\pi}{4}$ a $\frac{2\pi}{3}$`,
+     R`$-\frac{\pi}{4}$ a $\frac{5\pi}{3}$`,
+     R`$\frac{\pi}{4}$ a $\frac{\pi}{3}$`
    ],
    res:R`$-\dfrac{7\pi}{4}$ má základnú veľkosť $\dfrac{\pi}{4} = 45^\circ$, $\dfrac{17\pi}{3}$ má $\dfrac{5\pi}{3} = 300^\circ$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nájdi uhol zo záporných čísel $(-360^\circ;\ 0^\circ)$, ktorý má rovnaký koncový bod ako $150^\circ$.`,

@@ -24,6 +24,7 @@ THEORY.b26 = {
      ["Os $y$: mení sa znamienko $x$.", R`[-3;\ 2]`],
      ["Priamka $y = x$: súradnice sa vymenia.", R`[2;\ 3]`]
    ],
+   ans:[3, -2, -3, 2, 2, 3], ord:true,
    res:R`$[3;\ -2]$, $[-3;\ 2]$, $[2;\ 3]$.`},
   {tool:"zobrazenia", kind:"uloha", ask:R`Os je zvislá. Posuň ju tak, aby sa bod $A\,[1;\ 1]$ zobrazil do bodu $[5;\ 1]$.`,
    hint:R`Os prechádza stredom úsečky medzi $[1;\ 1]$ a $[5;\ 1]$.`,
@@ -40,6 +41,7 @@ THEORY.b26 = {
    cfg:{typ:"stredova"}},
   {ex:R`Nájdi obraz bodu $A\,[1;\ 4]$ v stredovej súmernosti so stredom $S\,[3;\ 1]$.`,
    steps:[["Dosaď.", R`A' = 2[3;\ 1] - [1;\ 4] = [5;\ -2]`]],
+   ans:[5, -2], ord:true,
    res:R`$A'\,[5;\ -2]$`},
   {tool:"zobrazenia", kind:"uloha", ask:R`Posuň stred $S$ tak, aby sa bod $A\,[1;\ 1]$ zobrazil do bodu $[-1;\ 3]$.`,
    hint:R`Stred je v polovici medzi bodom a obrazom.`,
@@ -56,6 +58,7 @@ THEORY.b26 = {
    cfg:{typ:"posunutie"}},
   {ex:R`Trojuholník $A\,[1;\ 1]$, $B\,[4;\ 1]$, $C\,[2;\ 3]$ posuň o $\vec{u} = (-5;\ 2)$.`,
    steps:[["Pripočítaj vektor ku každému vrcholu.", R`A' = [-4;\ 3],\quad B' = [-1;\ 3],\quad C' = [-3;\ 5]`]],
+   ans:[-4, 3, -1, 3, -3, 5], ord:true,
    res:R`$A'\,[-4;\ 3]$, $B'\,[-1;\ 3]$, $C'\,[-3;\ 5]$.`},
   {tool:"zobrazenia", kind:"uloha", ask:R`Nastav vektor posunutia tak, aby sa bod $A\,[1;\ 1]$ dostal do $[-3;\ 2]$.`,
    hint:R`$\vec{u} = A' - A$.`,

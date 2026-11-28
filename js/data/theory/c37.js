@@ -25,6 +25,7 @@ THEORY.c37 = {
      [R`Command "Solve(x^2 = 2x + 3, x)".`, R`x = -1 \ \vee\ x = 3`],
      [R`Command "Solve(2*1.05^x = 5, x)": exact answer with logarithms.`, R`x = \frac{\ln 2{,}5}{\ln 1{,}05} \approx 18{,}78`]
    ],
+   ans:[-1, 3, 18.7802], ord:true,
    res:"x = −1 or x = 3; x ≈ 18,8. Write the equation, the CAS result and the conclusion."},
   {ex:R`Solve $e^x = 3 - x$.`,
    steps:[
@@ -50,6 +51,7 @@ THEORY.c37 = {
      [R`"Solve(f'(x) = 0, x)".`, R`x = 0 \ \vee\ x = 2`],
      [R`"Integral(f, 0, 3)".`, R`2 - 17e^{-3} \approx 1{,}154`]
    ],
+   ans:[0, 2, 1.15359], ord:true,
    res:"Stationary points at x = 0 and x = 2; the integral is about 1,154."},
   {warn:R`CAS gives the antiderivative without "+ C". When the task asks for all antiderivatives or for one through a given point, add the constant yourself.`}
 ],
@@ -67,6 +69,7 @@ THEORY.c37 = {
      [R`"FitExp(list)" (GeoGebra may give the form $b e^{kx}$).`, R`y \approx 2{,}055 \cdot 1{,}454^x = 2{,}055\,e^{0{,}374x}`],
      ["Solve.", R`2{,}055 \cdot 1{,}454^x = 20 \Rightarrow x \approx 6{,}1`]
    ],
+   ans:[6.07893321],
    res:R`$y \approx 2{,}055 \cdot 1{,}454^x$; it reaches 20 at about $x = 6{,}1$.`},
   {tip:R`The regression tool of this app works the same way and shows $r^2$ and the residuals: see [[c35]] and [[c36]].`, label:"Practice"},
   {warn:R`Different programs present the same exponential fit as $b \cdot a^x$ or $b \cdot e^{kx}$; convert with $a = e^k$. Do not mix parameters from the two forms.`}

@@ -32,6 +32,11 @@ THEORY.c17 = {
      ["Parallel along a horizontal line means the slope does not depend on x.", R`y' = g(y)`],
      ["Only one equation has no x on the right.", R`y' = y`]
    ],
+   opts:[
+     "$y' = y$",
+     "$y' = x$",
+     "$y' = x + y$"
+   ],
    res:R`$y' = y$.`},
   {warn:R`The field shows slopes, not values. A steep segment at $[2, 1]$ says that the solution through $[2, 1]$ changes fast there, not that $y$ is large.`}
 ],
@@ -51,6 +56,12 @@ THEORY.c17 = {
      ["Check.", R`y' = 1,\quad y - x = (x + 1) - x = 1`],
      [R`Above: $y > x + 1$.`, R`y' = y - x > 1:\ \text{steeper than the line, they move away upwards}`],
      [R`Below: $y < x + 1$.`, R`y' < 1:\ \text{flatter, they fall away below}`]
+   ],
+   opts:[
+     "It is a solution; nearby solutions move away from it",
+     "It is a solution; nearby solutions approach it",
+     "It is not a solution",
+     "It is a solution; solutions above approach it, those below move away"
    ],
    res:R`$y = x + 1$ is a solution; nearby solutions move away from it on both sides.`},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = y - x$. Drag $A$ so that the solution through it is the straight line $y = x + 1$.`,

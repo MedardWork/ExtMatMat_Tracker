@@ -20,6 +20,12 @@ THEORY.c10 = {
      ["Term by term.", R`3 \cdot \frac{x^3}{3} - 4\ln|x| + 2e^x + C`],
      ["Simplify.", R`x^3 - 4\ln|x| + 2e^x + C`]
    ],
+   opts:[
+     R`$x^3 - 4\ln|x| + 2e^x + C$`,
+     R`$x^3 + \frac{4}{x^2} + 2e^x + C$`,
+     R`$6x + \frac{4}{x^2} + 2e^x + C$`,
+     R`$x^3 - 4\ln|x| + 2xe^x + C$`
+   ],
    res:R`$x^3 - 4\ln|x| + 2e^x + C$.`},
   {ex:R`Compute $\int_0^1 (6x^2 - 2x)\,dx$.`,
    steps:[
@@ -50,11 +56,23 @@ THEORY.c10 = {
      [R`$t = x^2 + 1$, $dt = 2x\,dx$.`, R`\int t^3\,dt = \frac{t^4}{4} + C`],
      ["Back to x.", R`\frac{(x^2 + 1)^4}{4} + C`]
    ],
+   opts:[
+     R`$\frac{(x^2 + 1)^4}{4} + C$`,
+     R`$\frac{x^2(x^2 + 1)^4}{4} + C$`,
+     "$(x^2 + 1)^4 + C$",
+     "$6x(x^2 + 1)^2 + C$"
+   ],
    res:R`$\frac{(x^2 + 1)^4}{4} + C$.`},
   {ex:R`Find $\int x\,e^{x^2}\,dx$ and $\int \cos(3x)\,dx$.`,
    steps:[
      [R`$t = x^2$, $dt = 2x\,dx$, so $x\,dx = \frac{1}{2}dt$.`, R`\int \tfrac{1}{2} e^t\,dt = \tfrac{1}{2}e^{x^2} + C`],
      [R`$t = 3x$, $dt = 3\,dx$, so $dx = \frac{1}{3}dt$.`, R`\int \tfrac{1}{3}\cos t\,dt = \tfrac{1}{3}\sin(3x) + C`]
+   ],
+   opts:[
+     R`$\frac{1}{2}e^{x^2} + C$ and $\frac{1}{3}\sin(3x) + C$`,
+     R`$2e^{x^2} + C$ and $3\sin(3x) + C$`,
+     R`$\frac{x^2}{2}e^{x^2} + C$ and $\frac{1}{3}\sin(3x) + C$`,
+     R`$\frac{1}{2}e^{x^2} + C$ and $-\frac{1}{3}\sin(3x) + C$`
    ],
    res:R`$\frac{1}{2}e^{x^2} + C$ and $\frac{1}{3}\sin(3x) + C$.`},
   {ex:R`Compute $\int_0^1 2x\,(x^2 + 1)^3\,dx$.`,
@@ -62,6 +80,7 @@ THEORY.c10 = {
      [R`$t = x^2 + 1$: the limits change, $x = 0 \to t = 1$, $x = 1 \to t = 2$.`, R`\int_1^2 t^3\,dt`],
      ["Evaluate.", R`\left[\frac{t^4}{4}\right]_1^2 = \frac{16}{4} - \frac{1}{4} = \frac{15}{4} = 3{,}75`]
    ],
+   ans:[3.75],
    res:R`$\frac{15}{4} = 3{,}75$.`},
   {tool:"integral", ask:R`$f(x) = 2x(x^2 + 1)^3$ with $F(x) = \frac{(x^2 + 1)^4}{4}$ found by substitution. Check the example on $[0, 1]$.`,
    take:R`$F(1) - F(0) = 4 - 0{,}25 = 3{,}75$, the same as with the new limits in $t$.`,

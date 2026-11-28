@@ -39,6 +39,7 @@ THEORY.b16 = {
      [R`Pre $\alpha$: protiľahlá $a$, priľahlá $b$.`, R`\sin\alpha = \tfrac{3}{5},\quad \cos\alpha = \tfrac{4}{5},\quad \tg\alpha = \tfrac{3}{4}`],
      [R`Pre $\beta$ sa úlohy odvesien vymenia.`, R`\sin\beta = \tfrac{4}{5},\quad \cos\beta = \tfrac{3}{5},\quad \tg\beta = \tfrac{4}{3}`]
    ],
+   ans:[0.6, 0.8, 0.75, 0.8, 0.6, 1.33333333], ord:true,
    res:R`Všimni si: $\sin\alpha = \cos\beta$, lebo $\alpha + \beta = 90^\circ$.`},
   {warn:R`Ktorá odvesna je protiľahlá, závisí od uhla. Pre $\alpha$ je to $a$, pre $\beta$ je to $b$. Najprv si v obrázku vyznač uhol, potom pomenuj strany.`}
 ],

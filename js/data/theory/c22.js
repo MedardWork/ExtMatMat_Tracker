@@ -26,6 +26,7 @@ THEORY.c22 = {
      ["Dot product and lengths.", R`\vec a \cdot \vec b = 0 + 2 + 0 = 2,\quad |\vec a| = |\vec b| = \sqrt{5}`],
      ["Angle.", R`\cos v = \frac{2}{5} \Rightarrow v \approx 66{,}4^\circ`]
    ],
+   ans:[3, -2, 2, 4.12310563, 66.4218215], ord:true,
    res:R`$\overrightarrow{AB} = (3, -2, 2)$, $|AB| \approx 4{,}12$; the angle is about $66{,}4^\circ$.`},
   {tool:"vektory3d", kind:"uloha", ask:R`$\vec a = (2, 1, 2)$ and $\vec b = (1, 2, b_3)$. Set $b_3$ so that the vectors are perpendicular.`,
    hint:"2 + 2 + 2b₃ = 0.",
@@ -47,6 +48,7 @@ THEORY.c22 = {
      ["Check: perpendicular to both.", R`(1, -2, 4) \cdot \vec a = 2 - 2 + 0 = 0,\quad (1, -2, 4) \cdot \vec b = 0 - 4 + 4 = 0`],
      ["Area.", R`\sqrt{1 + 4 + 16} = \sqrt{21} \approx 4{,}58`]
    ],
+   ans:[1, -2, 4, 4.58257569], ord:true,
    res:R`$\vec a \times \vec b = (1, -2, 4)$, area $\approx 4{,}58$.`},
   {ex:R`Find the area of the triangle $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 3)$.`,
    steps:[

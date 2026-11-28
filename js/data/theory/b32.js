@@ -28,6 +28,12 @@ THEORY.b32 = {
      [R`Stena $DCGH$ je rovnobežná s $ABFE$, rez v nej prejde cez $C$ rovnobežne s $AB$, teda po hrane $CD$.`, R`|CD| = 4`],
      [R`Zvyšné strany $S_{BF}C$ a $DS_{AE}$ ležia v bočných stenách.`, R`\sqrt{4^2 + 2^2} = 2\sqrt{5}`]
    ],
+   opts:[
+     R`Obdĺžnik $4 \times 2\sqrt{5}$`,
+     R`Štvorec $4 \times 4$`,
+     "Trojuholník",
+     "Lichobežník"
+   ],
    res:"Rez je rovnobežník (obdĺžnik) so stranami 4 a $\\sqrt{4^2 + 2^2} = 2\\sqrt{5}$."},
   {tool:"kocka", kind:"uloha", ask:R`Body $X$, $Y$, $Z$ sú na hranách $AB$, $BC$, $GH$. Nastav ich polohy tak, aby bol rez pravidelný šesťuholník.`,
    hint:"Rez cez stredy hrán: všetky tri body do polovice hrany.",

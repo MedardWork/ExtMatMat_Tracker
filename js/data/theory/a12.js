@@ -28,6 +28,12 @@ THEORY.a12 = {
      [R`c) $x^2 + 1 \geq 1$, nikdy nie je nula.`, R`x \in \mathbb{R}`],
      ["d) Odmocnina aj menovateľ.", R`x \geq 2,\ x \neq 5`]
    ],
+   opts:[
+     R`a) $x \neq \pm 3$; b) $x \neq 0, -2$; c) bez podmienok; d) $x \in \langle 2;\ 5) \cup (5;\ \infty)$`,
+     R`a) $x \neq 3$; b) $x \neq 0, -2$; c) $x \neq -1$; d) $x \neq 5$`,
+     R`a) $x \neq \pm 3$; b) $x \neq 1$; c) bez podmienok; d) $x \in (2;\ 5) \cup (5;\ \infty)$`,
+     R`a) $x \neq \pm 3, -2$; b) $x \neq 0, -2$; c) bez podmienok; d) $x \geq 2$`
+   ],
    res:R`a) $x \neq \pm 3$; b) $x \neq 0, -2$; c) bez podmienok; d) $x \in \langle 2;\ 5) \cup (5;\ \infty)$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vd{a}$ tak, aby výraz $\dfrac{1}{x^2 - a}$ nemal zmysel pre $x = 3$.`,
    hint:R`Pre $x = 3$ musí byť $9 - a = 0$.`,
@@ -53,6 +59,12 @@ THEORY.a12 = {
      ["b) Štvorec a rozdiel štvorcov.", R`\frac{(x - 3)^2}{(x - 3)(x + 3)} = \frac{x - 3}{x + 3},\quad x \neq \pm 3`],
      [R`c) $b - a = -(a - b)$.`, R`\frac{a - b}{-(a - b)} = -1,\quad a \neq b`]
    ],
+   opts:[
+     R`$\dfrac{x - 2}{x}$; $\dfrac{x - 3}{x + 3}$; $-1$`,
+     R`$\dfrac{x - 2}{x}$; $\dfrac{x - 3}{x + 3}$; $1$`,
+     R`$\dfrac{x + 2}{x}$; $\dfrac{x + 3}{x - 3}$; $-1$`,
+     R`$-\dfrac{2}{x}$; $-\dfrac{2}{3}$; $0$`
+   ],
    res:R`$\dfrac{x - 2}{x}$; $\dfrac{x - 3}{x + 3}$; $-1$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{p}$ tak, aby sa výraz $\dfrac{x^2 + px}{x + 2}$ dal vykrátiť na $x$.`,
    hint:R`Čitateľ musí byť $x(x + 2)$.`,
@@ -75,11 +87,23 @@ THEORY.a12 = {
      ["a) Spoločný menovateľ $(x - 1)(x + 1)$.", R`\frac{(x + 1) - (x - 1)}{(x - 1)(x + 1)} = \frac{2}{x^2 - 1},\quad x \neq \pm 1`],
      [R`b) $x^2 - 4 = (x - 2)(x + 2)$ už obsahuje $x + 2$.`, R`\frac{2 + (x - 2)}{(x - 2)(x + 2)} = \frac{x}{x^2 - 4},\quad x \neq \pm 2`]
    ],
+   opts:[
+     R`$\dfrac{2}{x^2 - 1}$ a $\dfrac{x}{x^2 - 4}$`,
+     R`$\dfrac{-2}{x^2 - 1}$ a $\dfrac{x}{x^2 - 4}$`,
+     R`$0$ a $\dfrac{3}{x^2 - 4}$`,
+     R`$\dfrac{2x}{x^2 - 1}$ a $\dfrac{x - 4}{x^2 - 4}$`
+   ],
    res:R`$\dfrac{2}{x^2 - 1}$ a $\dfrac{x}{x^2 - 4}$.`},
   {ex:R`Uprav $\dfrac{x}{x - 2} + \dfrac{4}{2 - x}$.`,
    steps:[
      [R`$2 - x = -(x - 2)$, mínus presuň pred zlomok.`, R`\frac{x}{x - 2} - \frac{4}{x - 2}`],
      ["Rovnaký menovateľ.", R`\frac{x - 4}{x - 2},\quad x \neq 2`]
+   ],
+   opts:[
+     R`$\dfrac{x - 4}{x - 2}$`,
+     R`$\dfrac{x + 4}{x - 2}$`,
+     R`$\dfrac{x - 4}{2 - x}$`,
+     "$1$"
    ],
    res:R`$\dfrac{x - 4}{x - 2}$`},
   {warn:R`Zlomky sa nesčítavajú „čitateľ plus čitateľ, menovateľ plus menovateľ“. $\dfrac{1}{x} + \dfrac{1}{y} \neq \dfrac{2}{x + y}$, správne $\dfrac{x + y}{xy}$. Pri odčítaní daj zátvorku okolo celého čitateľa.`}
@@ -94,12 +118,24 @@ THEORY.a12 = {
      ["b) Násob prevrátenou hodnotou.", R`\frac{(x - 2)(x + 2)}{x} \cdot \frac{x^2}{x + 2} = x(x - 2)`],
      [R`Podmienky: menovatele $x \neq 0$ a deliteľ $x + 2 \neq 0$.`, R`x \neq 0,\ x \neq -2`]
    ],
+   opts:[
+     "$x + 3$; $x(x - 2)$",
+     "$x - 3$; $x(x - 2)$",
+     R`$x + 3$; $\dfrac{x - 2}{x}$`,
+     "$(x + 3)(x + 1)$; $x(x + 2)$"
+   ],
    res:R`$x + 3$; $x(x - 2)$.`},
   {ex:R`Zjednoduš zložený zlomok $\dfrac{1 - \frac{1}{x}}{1 - \frac{1}{x^2}}$.`,
    steps:[
      ["Uprav čitateľa aj menovateľa.", R`\frac{\frac{x - 1}{x}}{\frac{x^2 - 1}{x^2}}`],
      ["Deľ ako zlomky.", R`\frac{x - 1}{x} \cdot \frac{x^2}{(x - 1)(x + 1)} = \frac{x}{x + 1}`],
      ["Podmienky zo zadania.", R`x \neq 0,\ x \neq \pm 1`]
+   ],
+   opts:[
+     R`$\dfrac{x}{x + 1}$`,
+     R`$\dfrac{x + 1}{x}$`,
+     "$x$",
+     R`$\dfrac{1}{x + 1}$`
    ],
    res:R`$\dfrac{x}{x + 1}$ pre $x \neq 0, \pm 1$.`},
   {tool:"graf", kind:"obr", ask:R`Graf výrazu $\dfrac{1 - \frac{1}{x}}{1 - \frac{1}{x^2}}$.`,

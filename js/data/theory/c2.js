@@ -26,11 +26,18 @@ THEORY.c2 = {
      [R`$h = 0{,}1$.`, R`\frac{1{,}1^2 - 1}{0{,}1} = \frac{0{,}21}{0{,}1} = 2{,}1`],
      [R`General $h$.`, R`\frac{(1 + h)^2 - 1}{h} = \frac{2h + h^2}{h} = 2 + h`]
    ],
+   opts:[
+     "2,5; 2,1; $2 + h$",
+     "2,25; 2,01; $2h$",
+     "2; 2; 2",
+     "3,5; 3,1; $1 + h$"
+   ],
    res:R`2,5; 2,1; and $2 + h$, which approaches 2 as $h \to 0$.`},
   {ex:R`Find the average rate of change of $f(x) = x^3$ on $[1, 3]$.`,
    steps:[
      ["Change in y over change in x.", R`\frac{f(3) - f(1)}{3 - 1} = \frac{27 - 1}{2} = 13`]
    ],
+   ans:[13],
    res:"13: on average f grows by 13 per unit of x on this interval."},
   {warn:R`Divide by $h$, the change in $x$, not by $x_0 + h$. And keep the order the same in numerator and denominator: $\frac{f(b) - f(a)}{b - a}$.`}
 ],
@@ -50,12 +57,19 @@ THEORY.c2 = {
      [R`At $t = 2$: difference quotient.`, R`\frac{5(2 + h)^2 - 20}{h} = \frac{20h + 5h^2}{h} = 20 + 5h`],
      [R`Let $h \to 0$.`, R`s'(2) = 20\ \text{m/s}`]
    ],
+   ans:[20, 20], ord:true,
    res:"Both are 20 m/s (for a parabola the average over [1, 3] equals the value in the middle)."},
   {ex:R`Find $f'(x)$ from the definition for $f(x) = x^2$, and $f'(2)$ for $f(x) = \frac{1}{x}$.`,
    steps:[
      [R`$f(x) = x^2$.`, R`\frac{(x + h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \to 2x`],
      [R`$f(x) = \frac{1}{x}$ at 2: common denominator.`, R`\frac{\frac{1}{2 + h} - \frac{1}{2}}{h} = \frac{2 - (2 + h)}{2(2 + h)\,h} = \frac{-1}{2(2 + h)}`],
      [R`Let $h \to 0$.`, R`f'(2) = -\frac{1}{4}`]
+   ],
+   opts:[
+     R`$2x$ and $-\frac{1}{4}$`,
+     R`$2x$ and $\frac{1}{4}$`,
+     R`$x^2$ and $-\frac{1}{2}$`,
+     R`$2$ and $-\frac{1}{4}$`
    ],
    res:R`$(x^2)' = 2x$ and $f'(2) = -\frac{1}{4}$ for $f(x) = \frac{1}{x}$.`},
   {warn:R`$f'(x_0)$ is a rate, so it has units: output units per input unit. A population $N(t)$ with $N'(5) = 300$ grows by about 300 individuals **per year** at $t = 5$, not by 300 in total.`}
@@ -79,6 +93,7 @@ THEORY.c2 = {
      [R`From above, $f'(x) = 2x$.`, R`f'(3) = 6`],
      ["Point of contact.", R`[3, f(3)] = [3, 9]`]
    ],
+   ans:[6, 3, 9], ord:true,
    res:R`Slope 6 at $[3, 9]$. The equation of the tangent follows in [[c5]]: $y = 6x - 9$.`},
   {warn:R`A function can be continuous and still have no derivative: $|x|$ has a corner at 0, where secants from the left have slope $-1$ and from the right $+1$.`}
 ]

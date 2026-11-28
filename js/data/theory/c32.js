@@ -23,6 +23,12 @@ THEORY.c32 = {
      ["Exponent.", R`a = \frac{\ln(48/12)}{\ln(4/2)} = \frac{\ln 4}{\ln 2} = 2`],
      ["Factor.", R`b = \frac{12}{2^2} = 3`]
    ],
+   opts:[
+     "$f(x) = 3x^2$",
+     "$f(x) = 6x$",
+     "$f(x) = 12x^{0{,}5}$",
+     "$f(x) = 0{,}75x^3$"
+   ],
    res:R`$f(x) = 3x^2$.`},
   {tool:"graf", kind:"uloha", ask:R`$f(x) = 2 \cdot x^a$. Set $a$ so that the graph passes through $[2;\ 16]$, i.e. doubling $x$ multiplies $y$ by 8.`,
    hint:"2ᵃ = 8.",
@@ -49,6 +55,7 @@ THEORY.c32 = {
      ["Factor for y.", R`1{,}25^{0{,}8} \approx 1{,}195`],
      ["Doubling y.", R`(1 + r_x)^{0{,}8} = 2 \Rightarrow 1 + r_x = 2^{1/0{,}8} = 2^{1{,}25} \approx 2{,}378`]
    ],
+   ans:[19.54, 137.84], ord:true,
    res:"y increases by about 19,5 %; x must grow by about 138 % for y to double."},
   {tool:"regresia", ask:R`The power model on log-log axes: both axes logarithmic. What happens to the curve?`,
    take:R`it becomes a straight line with slope $a$: that is the test for a power model ([[c34]]).`,

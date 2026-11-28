@@ -26,6 +26,12 @@ THEORY.c3 = {
      ["Term by term, constants in front.", R`4 \cdot 3x^2 - 5 \cdot 2x + 7 \cdot 1 - 0`],
      ["Simplify.", R`f'(x) = 12x^2 - 10x + 7`]
    ],
+   opts:[
+     "$12x^2 - 10x + 7$",
+     "$12x^2 - 5x + 7$",
+     "$4x^2 - 5x + 7$",
+     "$12x^3 - 10x^2 + 7x$"
+   ],
    res:R`$f'(x) = 12x^2 - 10x + 7$.`},
   {tool:"derivacia", kind:"uloha", ask:R`$f(x) = x^3 - 3x$. Move $x_0$ to a point where the tangent is horizontal.`,
    hint:"f′(x) = 3x² − 3 = 0 gives x = 1 or x = −1.",
@@ -43,6 +49,12 @@ THEORY.c3 = {
      ["Simplify.", R`= 2x^2 - 6x + x^2 + 1 = 3x^2 - 6x + 1`],
      ["Check: expand first.", R`f = x^3 - 3x^2 + x - 3 \Rightarrow f' = 3x^2 - 6x + 1`]
    ],
+   opts:[
+     "$3x^2 - 6x + 1$",
+     "$2x$",
+     "$3x^2 - 6x - 1$",
+     "$2x(x - 3)$"
+   ],
    res:R`$f'(x) = 3x^2 - 6x + 1$.`},
   {tool:"derivacia", ask:R`$f(x) = x \cdot e^x$. The product rule gives $f'(x) = 1 \cdot e^x + x \cdot e^x = (1 + x)e^x$. Compare with the slopes.`,
    take:R`the dashed $f'$ crosses the $x$-axis at $x = -1$, exactly where $(1 + x)e^x = 0$ and the tangent is horizontal.`,
@@ -55,6 +67,12 @@ THEORY.c3 = {
    steps:[
      [R`$u = x^2$, $v = \ln x$, $u' = 2x$, $v' = \frac{1}{x}$.`, R`f' = 2x \ln x + x^2 \cdot \frac{1}{x}`],
      ["Simplify.", R`= 2x \ln x + x = x(2\ln x + 1)`]
+   ],
+   opts:[
+     R`$x(2\ln x + 1)$`,
+     R`$2x \ln x$`,
+     "$2$",
+     R`$2x + \frac{1}{x}$`
    ],
    res:R`$f'(x) = x(2 \ln x + 1)$ for $x > 0$.`},
   {warn:R`$(f \cdot g)' \neq f' \cdot g'$. For $x \cdot x = x^2$ that would give $1 \cdot 1 = 1$ instead of $2x$.`}
@@ -70,6 +88,12 @@ THEORY.c3 = {
      [R`Outer $e^u$, inner $2x$.`, R`e^{2x} \cdot 2 = 2e^{2x}`],
      [R`Outer $\sin u$, inner $3x$.`, R`\cos(3x) \cdot 3 = 3\cos(3x)`]
    ],
+   opts:[
+     R`$12(3x + 1)^3$, $2e^{2x}$, $3\cos(3x)$`,
+     R`$4(3x + 1)^3$, $e^{2x}$, $\cos(3x)$`,
+     R`$12(3x + 1)^3$, $2xe^{2x}$, $-3\cos(3x)$`,
+     R`$4(3x + 1)^3$, $2e^{2x}$, $3\cos x$`
+   ],
    res:R`$12(3x + 1)^3$, $2e^{2x}$, $3\cos(3x)$.`},
   {tool:"derivacia", ask:R`$f(x) = \sqrt{x^2 + 1}$. The chain rule gives $f'(x) = \frac{1}{2\sqrt{x^2 + 1}} \cdot 2x = \frac{x}{\sqrt{x^2 + 1}}$. Compare.`,
    take:R`the dashed $f'$ stays between $-1$ and $1$: far away the graph of $f$ looks like the lines $y = \pm x$.`,
@@ -83,6 +107,12 @@ THEORY.c3 = {
      [R`Chain: $\left(e^{-x^2}\right)' = e^{-x^2} \cdot (-2x)$.`, R`-2x e^{-x^2}`],
      ["Product rule.", R`f' = 1 \cdot e^{-x^2} + x \cdot (-2x) e^{-x^2}`],
      ["Factor out.", R`= (1 - 2x^2)\,e^{-x^2}`]
+   ],
+   opts:[
+     "$(1 - 2x^2)e^{-x^2}$",
+     "$-2xe^{-x^2}$",
+     "$(1 + 2x^2)e^{-x^2}$",
+     "$e^{-x^2} - 2x$"
    ],
    res:R`$f'(x) = (1 - 2x^2)e^{-x^2}$.`},
   {warn:R`Do not forget the inner derivative: $(e^{2x})' = 2e^{2x}$, not $e^{2x}$; $\big((3x + 1)^4\big)' = 12(3x + 1)^3$, not $4(3x + 1)^3$.`}

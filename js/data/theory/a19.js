@@ -39,6 +39,12 @@ THEORY.a19 = {
      [R`Parabola otvorená nahor ($a = 1 > 0$). Smer sa mení vo vrchole.`, R`x_V = -\dfrac{-4}{2 \cdot 1} = 2`],
      ["Naľavo od vrcholu klesá, napravo rastie.", R`\text{klesá na } (-\infty;\ 2\rangle,\quad \text{rastie na } \langle 2;\ \infty)`]
    ],
+   opts:[
+     R`Klesá na $(-\infty;\ 2 \rangle$, rastie na $\langle 2;\ \infty)$`,
+     R`Rastie na $(-\infty;\ 2 \rangle$, klesá na $\langle 2;\ \infty)$`,
+     R`Klesá na $(-\infty;\ -2 \rangle$, rastie na $\langle -2;\ \infty)$`,
+     R`Rastie na celom $\mathbb{R}$`
+   ],
    res:R`Klesá na $(-\infty;\ 2\rangle$, rastie na $\langle 2;\ \infty)$.`},
   {warn:R`Funkcia $y = \dfrac{1}{x}$ klesá na $(-\infty;\ 0)$ aj na $(0;\ \infty)$, ale nie je klesajúca na celom definičnom obore: $f(-1) = -1 < f(1) = 1$. Monotónnosť vždy uvádzaj po intervaloch.`}
 ],
@@ -105,6 +111,12 @@ THEORY.a19 = {
      [R`$x^2 \geq 0$ pre každé $x$, takže hodnoty sú aspoň 1.`, R`f(x) \geq 1 \;\Rightarrow\; \text{zdola ohraničená}`],
      [R`Pre veľké $x$ rastie bez obmedzenia.`, R`\text{zhora nie je ohraničená}`]
    ],
+   opts:[
+     "Len zdola",
+     "Len zhora",
+     "Zdola aj zhora",
+     "Nie je ohraničená"
+   ],
    res:R`Je ohraničená len zdola. Zodpovedá to oboru hodnôt $H(f) = \langle 1;\ \infty)$.`},
   {tip:R`Ohraničenosť prečítaš z oboru hodnôt. Ak je $H(f)$ interval s konečnými koncami, napríklad $\langle -1;\ 1\rangle$, funkcia je ohraničená.`}
 ],
@@ -138,11 +150,21 @@ THEORY.a19 = {
      [R`Dosaď $-x$.`, R`f(-x) = (-x)^3 - (-x) = -x^3 + x`],
      [R`Vyber $-1$ pred zátvorku a porovnaj s $f(x)$.`, R`-x^3 + x = -(x^3 - x) = -f(x)`]
    ],
+   opts:[
+     "Nepárna",
+     "Párna",
+     "Ani párna, ani nepárna"
+   ],
    res:"Funkcia je **nepárna**."},
   {ex:R`A funkcia $g(x) = x^2 + x$?`,
    steps:[
      [R`Dosaď $-x$.`, R`g(-x) = x^2 - x`],
      [R`To nie je $g(x)$ ani $-g(x)$. Over na číslach.`, R`g(1) = 2,\qquad g(-1) = 0`]
+   ],
+   opts:[
+     "Ani párna, ani nepárna",
+     "Párna",
+     "Nepárna"
    ],
    res:"**Ani párna, ani nepárna.**"},
   {warn:"Väčšina funkcií nie je ani párna, ani nepárna. „Ani jedno“ je bežná správna odpoveď, nie chyba."},

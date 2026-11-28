@@ -25,6 +25,7 @@ THEORY.c18 = {
      [R`$y(t)$ = mg of the drug after $t$ hours.`, R`y' = 50 - 0{,}2y`],
      ["Equilibrium.", R`50 - 0{,}2y = 0 \Rightarrow y = 250`]
    ],
+   ans:[250],
    res:"y′ = 50 − 0,2y; in the long run about 250 mg in the blood."},
   {tool:"smerpole", kind:"uloha", ask:R`The drug model $y' = b - 0{,}2y$ ($b$ = mg per hour). Set the dose rate $b$ so that the amount settles at 250 mg.`,
    hint:"The level is b / 0,2.",
@@ -34,6 +35,12 @@ THEORY.c18 = {
    steps:[
      ["Those who do not know it.", R`10\,000 - y`],
      ["Proportional to both: one constant times the product.", R`y' = k\,y\,(10\,000 - y)`]
+   ],
+   opts:[
+     R`$y' = ky(10\,000 - y)$`,
+     "$y' = ky$",
+     R`$y' = k(10\,000 - y)$`,
+     R`$y' = ky - 10\,000$`
    ],
    res:R`$y' = ky(10\,000 - y)$, a logistic equation with $M = 10\,000$.`},
   {warn:R`"Proportional to $y$ and to $M - y$" is the product $ky(M - y)$, not the sum. And a percentage per time unit becomes a decimal: 20 % → 0,2.`}
@@ -55,6 +62,7 @@ THEORY.c18 = {
      ["Substitute y = 500.", R`y' = 0{,}0005 \cdot 500 \cdot 1500 = 375`],
      ["Equilibria.", R`y = 0 \text{ or } y = 2000`]
    ],
+   ans:[375, 2000], ord:true,
    res:"It grows by 375 individuals per year at that moment; in the long run it approaches 2 000."},
   {tool:"graf", ask:R`The drug model solved with $y(0) = 0$: $y = 250 - 250e^{-0{,}2t}$. When is half of the long-run level reached?`,
    take:R`$e^{-0{,}2t} = \frac{1}{2}$ gives $t = 5\ln 2 \approx 3{,}5$ hours, the same "half-life" as for the elimination alone.`,

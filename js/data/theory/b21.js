@@ -23,6 +23,12 @@ THEORY.b21 = {
      ["Parametrické vyjadrenie.", R`x = 1 + 3t,\quad y = 2 - 3t`],
      [R`Z $x$-ovej rovnice pre $C$: $7 = 1 + 3t$, $t = 2$. Over $y$.`, R`y = 2 - 6 = -4 \ \checkmark`]
    ],
+   opts:[
+     "$x = 1 + 3t$, $y = 2 - 3t$; $C$ leží na priamke",
+     "$x = 1 + 3t$, $y = 2 + 3t$; $C$ neleží na priamke",
+     "$x = 4 + t$, $y = -1 + 2t$; $C$ neleží na priamke",
+     "$x = 1 + 3t$, $y = 2 - 3t$; $C$ neleží na priamke"
+   ],
    res:R`$x = 1 + 3t$, $y = 2 - 3t$; bod $C$ leží na priamke ($t = 2$).`},
   {warn:R`Parametrické vyjadrenie nie je jediné: iný bod alebo iný násobok smerového vektora opisuje tú istú priamku. Pri kontrole bodu musí vyjsť **to isté** $t$ z oboch rovníc.`}
 ],
@@ -34,6 +40,12 @@ THEORY.b21 = {
    steps:[
      [R`Normálový vektor je kolmý na $\vec{u}$, napríklad $(3;\ 3)$, zjednodušene $(1;\ 1)$.`, R`x + y + c = 0`],
      [R`Dosaď bod $A$.`, R`1 + 2 + c = 0 \;\Rightarrow\; c = -3`]
+   ],
+   opts:[
+     "$x + y - 3 = 0$",
+     "$x - y + 1 = 0$",
+     "$3x - 3y + 3 = 0$",
+     "$x + y + 3 = 0$"
    ],
    res:R`$x + y - 3 = 0$`},
   {ex:R`Kde pretína priamka $2x - 3y + 6 = 0$ súradnicové osi?`,
@@ -57,9 +69,21 @@ THEORY.b21 = {
      ["Vyjadri $y$.", R`y = -x + 3,\quad k = -1`],
      [R`$\tg\alpha = -1$.`, R`\alpha = 135^\circ`]
    ],
+   opts:[
+     R`$y = -x + 3$, $135^\circ$`,
+     R`$y = -x + 3$, $45^\circ$`,
+     R`$y = x - 3$, $45^\circ$`,
+     R`$y = -x - 3$, $135^\circ$`
+   ],
    res:R`$y = -x + 3$, $\alpha = 135^\circ$.`},
   {ex:R`Napíš rovnicu priamky cez $[0;\ 2]$, ktorá zviera s osou $x$ uhol $60^\circ$.`,
    steps:[["Smernica.", R`k = \tg 60^\circ = \sqrt{3},\quad q = 2`]],
+   opts:[
+     R`$y = \sqrt{3}x + 2$`,
+     R`$y = \frac{\sqrt{3}}{3}x + 2$`,
+     R`$y = \frac{1}{2}x + 2$`,
+     R`$y = 2x + \sqrt{3}$`
+   ],
    res:R`$y = \sqrt{3}x + 2$`},
   {tool:"analyticka", kind:"uloha", ask:R`Presuň body tak, aby priamka $AB$ bola vodorovná (smernica 0).`,
    hint:"Oba body musia mať rovnakú $y$-ovú súradnicu.",
@@ -80,11 +104,23 @@ THEORY.b21 = {
      ["Smerový: vymeň a zmeň znamienko.", R`\vec{u} = (3;\ 2)`],
      ["Smernica.", R`k = \frac{2}{3}`]
    ],
+   opts:[
+     R`$\vec{n} = (2;\ -3)$, $\vec{u} = (3;\ 2)$, $k = \frac{2}{3}$`,
+     R`$\vec{n} = (2;\ -3)$, $\vec{u} = (-3;\ 2)$, $k = -\frac{2}{3}$`,
+     R`$\vec{n} = (3;\ 2)$, $\vec{u} = (2;\ -3)$, $k = \frac{3}{2}$`,
+     R`$\vec{n} = (2;\ 3)$, $\vec{u} = (3;\ -2)$, $k = 2$`
+   ],
    res:R`$\vec{n} = (2;\ -3)$, $\vec{u} = (3;\ 2)$, $k = \frac{2}{3}$.`},
   {ex:R`Napíš rovnicu priamky cez $M\,[1;\ -2]$ kolmej na priamku $3x + y - 5 = 0$.`,
    steps:[
      [R`Normálový vektor danej priamky $(3;\ 1)$ je smerovým vektorom hľadanej.`, R`\vec{u} = (3;\ 1) \;\Rightarrow\; \vec{n} = (-1;\ 3)`],
      ["Dosaď bod.", R`-x + 3y + c = 0,\quad -1 - 6 + c = 0 \;\Rightarrow\; c = 7`]
+   ],
+   opts:[
+     "$x - 3y - 7 = 0$",
+     "$3x + y + 1 = 0$",
+     "$x - 3y + 7 = 0$",
+     "$x + 3y + 5 = 0$"
    ],
    res:R`$-x + 3y + 7 = 0$, čiže $x - 3y - 7 = 0$.`},
   {warn:R`Smerový a normálový vektor sa ľahko zamenia. Kontrola: smerový vektor dosadený do $ax + by$ (bez $c$) musí dať nulu.`}

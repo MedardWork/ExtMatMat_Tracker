@@ -37,6 +37,7 @@ THEORY.c9 = {
      [R`On $[2, 3]$.`, R`\int_2^3 f\,dx = 0 - \left(-\tfrac{4}{3}\right) = \tfrac{4}{3}`],
      ["Total area.", R`\tfrac{4}{3} + \tfrac{4}{3} = \tfrac{8}{3}`]
    ],
+   ans:[2.66666667],
    res:R`The area is $\frac{8}{3}$, although $\int_0^3 f(x)\,dx = 0$.`},
   {tool:"integral", ask:R`The example: $f(x) = x^2 - 2x$ from 0 to 3. Compare the integral with the area.`,
    take:R`the integral counts the part below the axis with a minus sign; for the area, split at the zero $x = 2$.`,
@@ -56,6 +57,12 @@ THEORY.c9 = {
      ["Antiderivative.", R`\left[\frac{t^2}{4} + t\right]_0^x = \frac{x^2}{4} + x`],
      ["Derivative.", R`A'(x) = \frac{x}{2} + 1 = f(x)`]
    ],
+   opts:[
+     R`$A(x) = \frac{x^2}{4} + x$`,
+     R`$A(x) = \frac{x^2}{2} + x$`,
+     R`$A(x) = \frac{1}{2}$`,
+     R`$A(x) = \frac{x^2}{4} + x + 1$`
+   ],
    res:R`$A(x) = \frac{x^2}{4} + x$.`},
   {tool:"integral", kind:"uloha", ask:R`Same function. Move $b$ so that the area from 0 to $b$ is exactly 3.`,
    hint:"A(b) = b²/4 + b = 3 gives b² + 4b − 12 = 0.",
@@ -65,6 +72,12 @@ THEORY.c9 = {
   {ex:R`Find $\frac{d}{dx} \int_1^x \sqrt{t}\,dt$.`,
    steps:[
      ["Fundamental theorem: the derivative of the area function is the integrand.", R`\frac{d}{dx} \int_1^x \sqrt{t}\,dt = \sqrt{x}`]
+   ],
+   opts:[
+     R`$\sqrt{x}$`,
+     R`$\frac{2}{3}x\sqrt{x}$`,
+     R`$\frac{1}{2\sqrt{x}}$`,
+     R`$\sqrt{x} - 1$`
    ],
    res:R`$\sqrt{x}$ (no integration needed).`},
   {warn:R`In $\int_a^x f(t)\,dt$ the letter $t$ is only a dummy variable; the result is a function of $x$. Do not mix the two inside one formula.`}

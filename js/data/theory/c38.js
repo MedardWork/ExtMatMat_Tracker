@@ -32,6 +32,7 @@ THEORY.c38 = {
      ["Absolute reference to the rate.", R`B3 = B2 \cdot (1 + \$E\$1)`],
      ["After copying to row 12.", R`10\,000 \cdot 1{,}025^{10} \approx 12\,801`]
    ],
+   ans:[12800.8454],
    res:"About 12 801 kr after 10 years; change E1 and the whole table updates."},
   {warn:R`If a copied formula gives nonsense, check the references: a parameter must be absolute (\$E\$1), otherwise it slides down to empty cells and counts as 0.`}
 ],

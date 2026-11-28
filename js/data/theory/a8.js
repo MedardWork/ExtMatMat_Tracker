@@ -22,6 +22,12 @@ THEORY.a8 = {
      [R`c) $\sqrt{2}$ nie je celé číslo.`, R`0`],
      [R`d) $x = \sqrt{2}$.`, R`1`]
    ],
+   opts:[
+     "a) a d)",
+     "a), b) a d)",
+     "len a)",
+     "a), c) a d)"
+   ],
    res:"Pravdivé sú a) a d). Rozdiel medzi c) a d) robí len množina, z ktorej $x$ berieme."},
   R`„Každý A je B“ sa dá znázorniť Vennovým diagramom: žiadny prvok $A$ nesmie byť mimo $B$. Časť $A - B$ je prázdna.`,
   {tool:"mnoziny", kind:"uloha", ask:R`$A$ sú žiaci triedy, $B$ tí, čo majú mobil. Výrok „Každý žiak triedy má mobil.“ Vyfarbi časť, ktorá musí byť **prázdna**.`,
@@ -69,6 +75,12 @@ THEORY.a8 = {
    steps:[
      ["Vymeň kvantifikátor a neguj nerovnosť.", R`\exists x \in \mathbb{R}:\ x^2 + 1 \leq 0`],
      [R`$x^2 + 1 \geq 1$ pre každé $x$.`, R`\text{pôvodný výrok platí}`]
+   ],
+   opts:[
+     R`$\exists x \in \mathbb{R}:\ x^2 + 1 \leq 0$, platí pôvodný výrok`,
+     R`$\exists x \in \mathbb{R}:\ x^2 + 1 < 0$, platí pôvodný výrok`,
+     R`$\forall x \in \mathbb{R}:\ x^2 + 1 \leq 0$, platí negácia`,
+     R`$\exists x \in \mathbb{R}:\ x^2 + 1 \leq 0$, platí negácia`
    ],
    res:"Pravdivý je pôvodný výrok, negácia je nepravdivá."},
   {warn:R`Negácia „Všetci žiaci prišli.“ nie je „Všetci žiaci neprišli.“ (to je „nikto neprišiel“), ale „Aspoň jeden žiak neprišiel.“ Negácia „aspoň 3“ nie je „najviac 3“, ale „najviac 2“.`}

@@ -81,6 +81,12 @@ THEORY.a37 = {
      ["a) Objem závisí od $r^3$.", R`2^3 = 8`],
      ["b) Polomer v druhej mocnine, výška v prvej.", R`\left(\tfrac{1}{2}\right)^2 \cdot 2 = \tfrac{1}{2}`]
    ],
+   opts:[
+     "a) 8-krát väčší, b) polovičný",
+     "a) 2-krát väčší, b) rovnaký",
+     "a) 4-krát väčší, b) polovičný",
+     "a) 8-krát väčší, b) dvojnásobný"
+   ],
    res:"a) osemkrát väčší, b) polovičný."},
   {tool:"telesa", kind:"uloha", ask:R`Valec s polomerom 4 a výškou 1 má objem $16\pi$. Valec s polomerom 2 má mať rovnaký objem. Nastav jeho výšku.`,
    hint:R`$4\pi v = 16\pi$.`,

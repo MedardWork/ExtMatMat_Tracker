@@ -78,6 +78,7 @@ THEORY.a26 = {
      ["Rovnica má dve riešenia.", R`x = 6 \quad\text{alebo}\quad x = -6`],
      ["Skúška: kvocienty.", R`4,\ 6,\ 9:\ q = \tfrac{3}{2} \qquad 4,\ -6,\ 9:\ q = -\tfrac{3}{2}`]
    ],
+   ans:[6, -6],
    res:R`$x = 6$ alebo $x = -6$`},
   R`Vzorec $a_n = a_1 \cdot q^{n-1}$ má premennú v exponente. Členy geometrickej postupnosti s kladným $q$ preto ležia na grafe **exponenciálnej funkcie**.`,
   {tool:"postupnost", ask:R`Meň $\va{q}$ a sleduj krivku, na ktorej body ležia. Čo sa stane pri $q = 1$?`,
@@ -194,6 +195,7 @@ THEORY.a26 = {
      ["Každý rok zostane 85 % hodnoty.", R`\va{q} = 1 - \tfrac{15}{100} = 0{,}85`],
      ["Po štyroch rokoch.", R`a_4 = 20\,000 \cdot 0{,}85^4 \doteq 20\,000 \cdot 0{,}52201 \doteq 10\,440`]
    ],
+   ans:[10440.125],
    res:"O 4 roky bude mať hodnotu približne **10 440 €**. To je o trochu viac než polovica, hoci $4 \\cdot 15\\,\\% = 60\\,\\%$."},
   R`Ak sa úloha pýta na množstvo **spolu** za viac období, potrebuješ súčet. Vtedy je prvé obdobie členom $a_1$ a platí vzorec pre $s_n$.`,
   {ex:"Firma vyrobila v prvom roku 1 000 výrobkov a každý ďalší rok o 10 % viac než v predošlom. Koľko výrobkov vyrobila spolu za prvých 5 rokov?",
@@ -210,6 +212,7 @@ THEORY.a26 = {
      ["Zlogaritmuj obe strany.", R`n \cdot \log 1{,}04 = \log 2 \;\Rightarrow\; n = \dfrac{\log 2}{\log 1{,}04} \doteq \dfrac{0{,}30103}{0{,}01703} \doteq 17{,}7`],
      ["Úroky sa pripisujú raz ročne, treba celý počet rokov.", R`1{,}04^{17} \doteq 1{,}948,\qquad 1{,}04^{18} \doteq 2{,}026`]
    ],
+   ans:[18],
    res:"Vklad sa zdvojnásobí po **18 rokoch**. Od veľkosti vkladu to nezávisí."},
   {tip:"Úroky, pôžičky a splátky podrobne rozoberá téma [[a2]], logaritmy téma [[b1]]. Porovnanie rastu o rovnakú sumu a o rovnaké percento nájdeš v [[a24]].", label:"Súvislosť"},
   {warn:R`Pokles o 15 % znamená kvocient $0{,}85$, nie $0{,}15$. A hodnota po $n$ rokoch má exponent $n$: ak začiatočnú hodnotu označíš $a_1$, po $n$ rokoch máš člen $a_{n+1}$.`}

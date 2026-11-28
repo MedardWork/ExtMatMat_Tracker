@@ -53,6 +53,12 @@ THEORY.b14 = {
      ["Rozdeľ zlomok na dva.", R`y = \dfrac{2(x - 3) + 7}{x - 3} = 2 + \dfrac{7}{x - 3}`],
      ["Prečítaj parametre.", R`k = 7,\quad m = 3,\quad n = 2`]
    ],
+   opts:[
+     R`$y = \dfrac{7}{x - 3} + 2$, stred $[3;\ 2]$`,
+     R`$y = \dfrac{1}{x - 3} + 2$, stred $[3;\ 2]$`,
+     R`$y = \dfrac{7}{x + 3} + 2$, stred $[-3;\ 2]$`,
+     R`$y = \dfrac{7}{x - 3} - 2$, stred $[3;\ -2]$`
+   ],
    res:R`$y = \dfrac{7}{x - 3} + 2$, stred $S\,[3;\ 2]$. Vetvy sú v pravom hornom a ľavom dolnom „kvadrante“ okolo stredu, lebo $k > 0$.`,
    fig:{tool:"graf", cfg:{view:[-5, 9, 11, -5], tick:1, fns:[{f:"(2x+1)/(x-3)", lhs:"y"}],
      show:[{vline:3, color:"b"}, {hline:2, color:"d"}, {pt:[3, 2], color:"c", label:"S [3; 2]", at:"tr"}],
@@ -126,6 +132,12 @@ THEORY.b14 = {
      [R`Posunutý tvar: $2x - 4 = 2(x + 1) - 6$.`, R`f(x) = \dfrac{-6}{x + 1} + 2`],
      [R`$k = -6 < 0$, funkcia rastie na každom intervale zvlášť.`, R`(-\infty;\ -1) \text{ a } (-1;\ \infty)`]
    ],
+   opts:[
+     R`$D = \mathbb{R} - \{-1\}$, $H = \mathbb{R} - \{2\}$, priesečníky $[2;\ 0]$ a $[0;\ -4]$, rastúca na každom z dvoch intervalov`,
+     R`$D = \mathbb{R} - \{-1\}$, $H = \mathbb{R} - \{2\}$, priesečníky $[2;\ 0]$ a $[0;\ -4]$, klesajúca na každom z dvoch intervalov`,
+     R`$D = \mathbb{R} - \{2\}$, $H = \mathbb{R} - \{-1\}$, priesečníky $[2;\ 0]$ a $[0;\ -4]$, rastúca na každom z dvoch intervalov`,
+     R`$D = \mathbb{R} - \{-1\}$, $H = \mathbb{R}$, priesečníky $[-2;\ 0]$ a $[0;\ 4]$, rastúca na každom z dvoch intervalov`
+   ],
    res:R`$D(f) = \mathbb{R} \setminus \{-1\}$, $H(f) = \mathbb{R} \setminus \{2\}$, priesečníky $[2;\ 0]$ a $[0;\ -4]$, rastúca na $(-\infty;\ -1)$ aj na $(-1;\ \infty)$.`,
    fig:{tool:"graf", cfg:{view:[-7, 9, 6, -7], tick:1, fns:[{f:"(2x-4)/(x+1)", lhs:"f(x)"}],
      show:[{vline:-1, color:"b"}, {hline:2, color:"d"}, {pt:[2, 0], color:"c", label:"[2; 0]", at:"br"}, {pt:[0, -4], color:"c", label:"[0; −4]", at:"r"}],
@@ -135,6 +147,12 @@ THEORY.b14 = {
      ["Asymptoty dávajú $m$ a $n$.", R`y = \dfrac{k}{x - 2} - 1`],
      [R`Dosaď bod $[3;\ 1]$.`, R`1 = \dfrac{k}{3 - 2} - 1 \;\Rightarrow\; k = 2`],
      ["Ak treba, zapíš ako jeden zlomok.", R`y = \dfrac{2}{x - 2} - 1 = \dfrac{2 - (x - 2)}{x - 2} = \dfrac{-x + 4}{x - 2}`]
+   ],
+   opts:[
+     R`$y = \dfrac{2}{x - 2} - 1$`,
+     R`$y = \dfrac{2}{x + 2} - 1$`,
+     R`$y = \dfrac{1}{x - 2} - 1$`,
+     R`$y = \dfrac{2}{x - 2} + 1$`
    ],
    res:R`$y = \dfrac{2}{x - 2} - 1 = \dfrac{4 - x}{x - 2}$.`},
   {warn:R`Funkcia $\dfrac{-6}{x + 1} + 2$ nie je rastúca na celom definičnom obore. Rastie na každej vetve zvlášť, ale $f(-2) = 8 > f(0) = -4$. Monotónnosť preto zapisuj pre každý interval osobitne.`}

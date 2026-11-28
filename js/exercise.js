@@ -7,7 +7,9 @@
      ½ "part" = right after a shown step or at a later try
      ✗ "bad"  = the solution was opened without a right answer
    The reader can change the mark after the solution is open.
-   A block may set  ans:[numbers]  (checked; in this order with ord:true)  or  ans:false  (never checked).
+   A block may set  ans:[numbers]  (checked; in this order with ord:true; exact:true = no rounding allowed, for
+   rounding tasks)  or  ans:false  (never checked)  or  opts:["right answer", "wrong", …]  (a choice: the first one is
+   right, they are shown shuffled by the example's key; markdown with $maths$).
    Stored in state.ex = { "<topic>/<hash of task + result>": {r, a, h, n, u} }  (state.js):
      r = mark ("" = solution open, not marked yet), a = the answer typed, h = steps shown before answering,
      n = tries, u = when. Editing the task or its result in a theory file gives it a new key (a fresh start).
@@ -74,8 +76,8 @@ function exSplit(s, re){
 /* {v:[numbers], d:[decimals|null], z:[trailing zeros], ap, ord} or null when the result is not a plain number */
 const exExpCache = new Map();
 function exExpect(b){
-  if(b.ans === false) return null;
-  if(Array.isArray(b.ans)) return {v:b.ans.map(Number), d:b.ans.map(() => null), z:b.ans.map(() => 0), ap:false, ord:!!b.ord};
+  if(b.ans === false || (Array.isArray(b.opts) && b.opts.length > 1)) return null;
+  if(Array.isArray(b.ans)) return {v:b.ans.map(Number), d:b.ans.map(() => null), z:b.ans.map(() => 0), ap:false, ord:!!b.ord, ex:!!b.exact};
   const res = String(b.res || "");
   if(exExpCache.has(res)) return exExpCache.get(res);
   let r = null;
@@ -163,9 +165,10 @@ function exParse(txt){
 }
 
 /* is the answer a close enough copy of the expected value? */
-function exClose(e, de, ze, ap, a, da){
+function exClose(e, de, ze, ap, a, da, exact){
   const diff = Math.abs(a - e);
   if(diff <= 1e-9 * Math.max(1, Math.abs(e))) return true;
+  if(exact) return false;
   if(de != null && de > 0 && diff <= 0.5 * 10 ** -de + 1e-12) return true;                  /* the result is rounded */
   if(ap && de === 0 && diff <= 0.5 * 10 ** (ze || 0) + 1e-9) return true;                  /* ≐ 32 600 */
   if(da != null && diff <= 0.5 * 10 ** -da * (1 + 1e-9) && (da >= 1 || diff <= 0.01 * Math.abs(e))) return true;  /* answer rounded */
@@ -175,7 +178,7 @@ function exClose(e, de, ze, ap, a, da){
 function exCheck(exp, ans){
   if(ans.v.length !== exp.v.length) return "count";
   const n = exp.v.length;
-  const fits = (i, j) => exClose(exp.v[i], exp.d[i], exp.z[i], exp.ap, ans.v[j], ans.d[j]);
+  const fits = (i, j) => exClose(exp.v[i], exp.d[i], exp.z[i], exp.ap, ans.v[j], ans.d[j], exp.ex);
   if(exp.ord) return exp.v.every((_, i) => fits(i, i)) ? "ok" : "wrong";
   const used = new Array(n).fill(false);
   const go = i => {
@@ -184,6 +187,19 @@ function exCheck(exp, ans){
     return false;
   };
   return go(0) ? "ok" : "wrong";
+}
+
+/* ---------- a choice: opts[0] is right; the order shown is fixed per example ---------- */
+const exHasOpts = b => Array.isArray(b.opts) && b.opts.length > 1;
+function exOrder(k, b){
+  const idx = b.opts.map((_, i) => i);
+  let h = parseInt(exHash(k + "|opts"), 36) || 1;
+  for(let i = idx.length - 1; i > 0; i--){
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5; h >>>= 0;
+    const j = h % (i + 1);
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
 }
 
 /* ---------- counts ---------- */
@@ -219,14 +235,31 @@ function exFormHtml(k, b){
   if(x){
     const marks = ["ok", "part", "bad"].map(r =>
       `<button class="ex-mk ex-${r}${x.r === r ? " on" : ""}" data-act="ex-mark" data-k="${k}" data-r="${r}" aria-pressed="${x.r === r}" title="${EX_WORD[r]}">${EX_MARK[r]}</button>`).join("");
-    const how = x.r === "ok" ? (exp ? "Správne na prvý pokus." : "Správne.")
+    const auto = exp || exHasOpts(b);
+    const how = x.r === "ok" ? (auto ? "Správne na prvý pokus." : "Správne.")
       : x.r === "part" ? (x.h ? `Správne, s ${x.h} ${plural(x.h, "krokom", "krokmi", "krokmi")} riešenia.` : x.n > 1 ? `Správne na ${x.n}. pokus.` : "Čiastočne.")
-      : x.r === "bad" ? (exp ? "Riešenie otvorené bez správnej odpovede." : "Nesprávne.") : "Porovnaj so svojou odpoveďou a označ, ako sa ti darilo.";
+      : x.r === "bad" ? (auto ? "Riešenie otvorené bez správnej odpovede." : "Nesprávne.") : "Porovnaj so svojou odpoveďou a označ, ako sa ti darilo.";
     return `<div class="ex-done${x.r ? " ex-" + x.r : " ex-open"}">
       <span class="ex-badge">${x.r ? EX_MARK[x.r] : "?"}</span>
-      <div class="ex-what"><b>${esc(how)}</b>${x.a ? `<span>Tvoja odpoveď: <q>${esc(x.a)}</q></span>` : ""}</div>
+      <div class="ex-what"><b>${esc(how)}</b>${x.a ? `<span>Tvoja odpoveď: ${exHasOpts(b) ? `<span class="ex-chosen">${inline(x.a)}</span>` : `<q>${esc(x.a)}</q>`}</span>` : ""}</div>
       <span class="ex-mks" role="group" aria-label="Ako sa darilo">${marks}</span>
       <button class="linkish" data-act="ex-again" data-k="${k}">Skúsiť znova</button>
+    </div>`;
+  }
+  if(exHasOpts(b)){
+    const wrong = u.wrong || [];
+    const msg = u.msg ? `<div class="ex-msg ${u.msgCls || ""}" role="status">${esc(u.msg)}</div>` : "";
+    return `<div class="ex-try">
+      <div class="ex-lab">Vyber správnu odpoveď</div>
+      <div class="ex-opts">${exOrder(k, b).map((i, n) => {
+        const bad = wrong.includes(i);
+        return `<button class="ex-opt${bad ? " bad" : ""}" data-act="ex-pick" data-k="${k}" data-i="${i}"${bad ? " disabled" : ""}><b>${"ABCDEFGH"[n]}</b><span>${inline(b.opts[i])}</span></button>`;
+      }).join("")}</div>
+      ${msg}
+      <div class="ex-help">
+        ${hints < steps ? `<button class="linkish" data-act="ex-hint" data-k="${k}">${hints ? "Ďalší krok riešenia" : "Nápoveda: prvý krok riešenia"} <small>(${hints + 1}/${steps})</small></button>` : `<span class="muted small">Všetky kroky sú odkryté.</span>`}
+        <button class="linkish" data-act="ex-give" data-k="${k}">Neviem, ukáž riešenie</button>
+      </div>
     </div>`;
   }
   const count = exp && exp.v.length > 1 ? `${exp.v.length} ${plural(exp.v.length, "hodnota", "hodnoty", "hodnôt")}, oddeľ ich bodkočiarkou` : "";
@@ -330,6 +363,23 @@ action("ex-check", el => {
   u.msg = `✗ Nesedí to (${u.tries}. pokus). Skús to prepočítať, odkry si krok riešenia, alebo si pozri celé riešenie.`;
   u.msgCls = "bad";
   exRedraw(k, true);
+});
+action("ex-pick", el => {
+  const k = el.dataset.k, b = exBlocks[k], i = +el.dataset.i;
+  if(!b || !exHasOpts(b)) return;
+  const u = exUi[k] ||= {};
+  const hints = Math.min(u.hints || 0, b.steps.length);
+  u.tries = (u.tries || 0) + 1;
+  if(i === 0){
+    exSave(k, {r: u.tries === 1 && !hints ? "ok" : "part", a:b.opts[0], h:hints, n:u.tries});
+    delete exUi[k];
+    exRedraw(k);
+    return;
+  }
+  (u.wrong ||= []).push(i);
+  u.msg = `✗ To nie je ono (${u.tries}. pokus). Vyber inú možnosť, odkry si krok riešenia, alebo si pozri celé riešenie.`;
+  u.msgCls = "bad";
+  exRedraw(k);
 });
 action("ex-hint", el => {
   const k = el.dataset.k, u = exUi[k] ||= {};

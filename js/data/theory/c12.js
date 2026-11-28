@@ -53,6 +53,7 @@ THEORY.c12 = {
      ["Volume.", R`V = \pi \int_0^9 x\,dx = \pi \left[\frac{x^2}{2}\right]_0^9 = \frac{81\pi}{2}`],
      ["Number.", R`\approx 127{,}2\ \text{cm}^3`]
    ],
+   ans:[127.234502],
    res:R`About $127\ \text{cm}^3$, i.e. 0,127 litre.`},
   {ex:R`The region between $f(x) = x$ and $g(x) = x^2$ on $[0, 1]$ is turned about the $x$-axis. Find the volume.`,
    steps:[

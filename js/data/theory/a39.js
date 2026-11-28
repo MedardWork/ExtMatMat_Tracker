@@ -28,6 +28,12 @@ THEORY.a39 = {
      [R`$7! = 7 \cdot 6 \cdot 5!$, krátime $5!$.`, R`\frac{7!}{5!} = 7 \cdot 6 = 42`],
      [R`$(n + 1)! = (n + 1) \cdot n \cdot (n - 1)!$, krátime $(n - 1)!$.`, R`\frac{(n + 1)!}{(n - 1)!} = (n + 1)\,n`]
    ],
+   opts:[
+     "$42$ a $n(n + 1)$",
+     "$42$ a $n + 1$",
+     "$2$ a $n(n + 1)$",
+     R`$\frac{7}{5}$ a $n^2$`
+   ],
    res:R`$42$ a $n(n + 1)$ pre $n \geq 1$.`},
   {ex:R`Rieš rovnicu $\frac{(n + 1)!}{(n - 1)!} = 30$.`,
    steps:[

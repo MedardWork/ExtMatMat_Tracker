@@ -25,6 +25,7 @@ THEORY.a4 = {
      [R`Mocniny osmičky: $1, 8, 64, 512$.`, R`2 \cdot 512 + 0 \cdot 64 + 4 \cdot 8 + 7 = 1\,063`],
      [R`Mocniny štvorky: $1, 4, 16, 64$.`, R`1 \cdot 64 + 2 \cdot 16 + 0 \cdot 4 + 3 = 99`]
    ],
+   ans:[1063, 99], ord:true,
    res:R`$(2047)_8 = 1\,063$, $(1203)_4 = 99$.`},
   {tool:"sustavy", kind:"uloha", ask:R`Nájdi základ $\va{z}$, v ktorom sa číslo 100 zapíše ako $(144)_z$.`,
    hint:R`$z^2 + 4z + 4 = 100$, čiže $(z + 2)^2 = 100$.`,
@@ -49,11 +50,23 @@ THEORY.a4 = {
      ["Pokračuj až po nulu.", R`9 = 2 \cdot 4 + \mathbf{1},\ 4 = 2 \cdot 2 + \mathbf{0},\ 2 = 2 \cdot 1 + \mathbf{0},\ 1 = 2 \cdot 0 + \mathbf{1}`],
      ["Zvyšky odspodu.", R`77 = (1001101)_2`]
    ],
+   opts:[
+     "$(1001101)_2$",
+     "$(1011001)_2$",
+     "$(1001011)_2$",
+     "$(1100101)_2$"
+   ],
    res:R`$(1001101)_2$. Kontrola: $64 + 8 + 4 + 1 = 77$.`},
   {ex:R`Sčítaj $(1011)_2 + (110)_2$ a výsledok over v desiatkovej sústave.`,
    steps:[
      [R`Sčítavaj pod sebou, $1 + 1 = (10)_2$: píšeš 0, jednotku prenášaš.`, R`\begin{array}{r} 1011\\ +\ \ 110\\ \hline 10001 \end{array}`],
      ["Kontrola.", R`11 + 6 = 17 = 16 + 1 = (10001)_2`]
+   ],
+   opts:[
+     "$(10001)_2 = 17$",
+     "$(1111)_2 = 15$",
+     "$(10011)_2 = 19$",
+     "$(11001)_2 = 25$"
    ],
    res:R`$(10001)_2 = 17$.`},
   {tool:"sustavy", kind:"uloha", ask:R`Nastav číslo $\vb{n}$, ktorého dvojkový zápis je $110010$.`,
@@ -74,6 +87,12 @@ THEORY.a4 = {
      [R`$F = 15$.`, R`(2F)_{16} = 2 \cdot 16 + 15 = 47`],
      ["Deľ šestnástimi.", R`254 = 16 \cdot 15 + 14,\quad 15 = 16 \cdot 0 + 15`],
      [R`Zvyšky odspodu: $15 = F$, $14 = E$.`, R`254 = (FE)_{16}`]
+   ],
+   opts:[
+     "$47$ a $(FE)_{16}$",
+     "$47$ a $(EF)_{16}$",
+     "$32$ a $(FE)_{16}$",
+     "$215$ a $(FD)_{16}$"
    ],
    res:R`$47$ a $(FE)_{16}$.`},
   R`Keďže $16 = 2^4$, každá šestnástková číslica zodpovedá presne štyrom dvojkovým. Prevod medzi nimi je preto jednoduchý: dvojkové číslo rozdeľ sprava na štvorice.`,
@@ -105,6 +124,12 @@ THEORY.a4 = {
      ["Rozdeľ na časti.", R`\text{M} + \text{CM} + \text{XC} + \text{IV} = 1000 + 900 + 90 + 4 = 1994`],
      [R`$2024 = 2000 + 20 + 4$.`, R`\text{MM} + \text{XX} + \text{IV} = \text{MMXXIV}`],
      [R`$49 = 40 + 9$, nie $50 - 1$.`, R`\text{XL} + \text{IX} = \text{XLIX}`]
+   ],
+   opts:[
+     "1994; MMXXIV; XLIX",
+     "1994; MMXXIV; IL",
+     "1996; MMXXIV; XLIX",
+     "2194; MMXIV; XLIX"
    ],
    res:R`1994; MMXXIV; XLIX.`},
   {tool:"sustavy", kind:"uloha", ask:R`Nastav číslo, ktoré sa rímsky zapíše CDXLIV.`,

@@ -39,6 +39,7 @@ THEORY.a25 = {
      [R`Za $n$ postupne dosaď 1, 2, 3, 4.`, R`a_1 = 1 - 2 = -1,\quad a_2 = 4 - 4 = 0,\quad a_3 = 9 - 6 = 3,\quad a_4 = 16 - 8 = 8`],
      [R`Desiaty člen: dosaď $n = 10$.`, R`a_{10} = 10^2 - 2 \cdot 10 = 80`]
    ],
+   ans:[-1, 0, 3, 8, 80], ord:true,
    res:R`Postupnosť začína $-1,\ 0,\ 3,\ 8,\ \dots$ a $a_{10} = 80$.`},
   {ex:R`Postupnosť je daná rekurentne: $a_1 = 2$, $a_{n+1} = 2a_n - 1$. Vypočítaj $a_5$.`,
    steps:[
@@ -66,6 +67,12 @@ THEORY.a25 = {
      [R`To isté pre 60.`, R`4n - 6 = 60 \;\Rightarrow\; 4n = 66 \;\Rightarrow\; n = 16{,}5`],
      [R`Člen s poradím $16{,}5$ neexistuje.`, ""]
    ],
+   opts:[
+     "50 áno ($a_{14} = 50$), 60 nie",
+     "50 nie, 60 áno",
+     "Obe sú členmi",
+     "Ani jedno nie je členom"
+   ],
    res:R`Číslo 50 je členom postupnosti ($a_{14} = 50$), číslo 60 nie je.`},
   {warn:R`Nepleť si $n$ a $a_n$. Zápis $a_5 = 13$ hovorí, že **piaty** člen má **hodnotu** 13. Ak má vyjsť poradie, musí to byť prirodzené číslo.`}
 ],
@@ -86,6 +93,7 @@ THEORY.a25 = {
      ["Rozdiely sú rovnaké, postupnosť je aritmetická.", R`\va{d} = -3`],
      ["Ďalšie členy dostaneš pripočítaním diferencie.", R`-2 + (-3) = -5,\qquad -5 + (-3) = -8`]
    ],
+   ans:[-3, -5, -8], ord:true,
    res:R`Áno, $d = -3$. Ďalšie členy sú $-5$ a $-8$.`},
   R`K druhému členu sa z prvého dostaneš jedným krokom, k tretiemu dvoma. K $n$-tému členu vedie $n - 1$ krokov, každý dlhý $\va{d}$.`,
   {def:R`Vzorec pre $n$-tý člen`, tex:R`a_{\vd{n}} = \vb{a_1} + (\vd{n} - 1)\,\va{d}`, legend:[
@@ -113,6 +121,7 @@ THEORY.a25 = {
      ["Zostav vzorec a uprav ho.", R`a_n = 3 + (n - 1) \cdot 4 = 4n - 1`],
      ["Skúška.", R`a_8 = 4 \cdot 8 - 1 = 31`]
    ],
+   ans:[4, 3], ord:true,
    res:R`$d = 4$, $a_1 = 3$, $a_n = 4n - 1$`},
   {tool:"postupnost", kind:"uloha", ask:R`Nastav $\vb{a_1}$ a $\va{d}$ tak, aby $a_2 = 1$ a $a_6 = 13$.`,
    hint:R`Od $a_2$ po $a_6$ sú 4 kroky a hodnota vzrástla o 12.`, goal:P => P.a1 === -2 && P.d === 3,
@@ -135,6 +144,7 @@ THEORY.a25 = {
      ["Uprav a vyrieš.", R`4x + 2 = 6x - 4 \;\Rightarrow\; 2x = 6 \;\Rightarrow\; x = 3`],
      ["Skúška: dosaď a pozri rozdiely.", R`2,\ 7,\ 12 \qquad 7 - 2 = 5,\quad 12 - 7 = 5`]
    ],
+   ans:[3],
    res:R`$x = 3$, členy sú $2,\ 7,\ 12$ a $d = 5$.`},
   {warn:R`Vo vzorci je $(n - 1)$, nie $n$. Desiaty člen je $a_1 + 9d$, lebo prvý člen už máš a krokov zostáva deväť.`}
 ],
@@ -225,6 +235,7 @@ THEORY.a25 = {
      ["Za rok spolu.", R`s_{12} = \dfrac{12 \cdot (10 + 65)}{2} = 6 \cdot 75 = 450`],
      ["Kedy je mesačná suma aspoň 50?", R`10 + (n - 1) \cdot 5 \ge 50 \;\Rightarrow\; n - 1 \ge 8 \;\Rightarrow\; n \ge 9`]
    ],
+   ans:[450, 9], ord:true,
    res:"Za rok si odloží **450 €**. Aspoň 50 € odloží prvýkrát v 9. mesiaci, teda v **septembri**."},
   R`Keď je obmedzený súčet (rozpočet, celková dĺžka), vyjde kvadratická nerovnica. Riešenie potom zaokrúhľuješ **nadol** na celé číslo.`,
   {ex:"Vŕtanie studne stojí 30 € za prvý meter a každý ďalší meter je o 4 € drahší než predošlý. Do akej hĺbky sa dá vŕtať s rozpočtom 1 000 €?",
@@ -235,6 +246,7 @@ THEORY.a25 = {
      ["Kladný koreň rovnice.", R`n = \dfrac{-14 + \sqrt{196 + 2000}}{2} \doteq \dfrac{-14 + 46{,}86}{2} \doteq 16{,}43`],
      ["Celé metre: zaokrúhli nadol a over.", R`s_{16} = 2 \cdot 256 + 28 \cdot 16 = 960,\qquad s_{17} = 1054`]
    ],
+   ans:[16],
    res:"Rozpočet stačí na **16 metrov** (960 €). Sedemnásty meter by ho už prekročil."},
   R`V geometrických úlohách sa oplatí zapísať tri po sebe idúce členy ako $a - d,\ a,\ a + d$. Diferencia sa potom pri sčítaní vyruší.`,
   {ex:"Dĺžky strán pravouhlého trojuholníka tvoria aritmetickú postupnosť s diferenciou 3 cm. Aké dlhé sú strany?",

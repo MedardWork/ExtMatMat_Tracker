@@ -77,6 +77,12 @@ THEORY.b28 = {
      [R`Vzdialenosť $B$ od ramena uhla $\alpha$.`, R`6 \sin 30^\circ = 3`],
      [R`$3 < a = 4 < c = 6$: kružnica pretne polpriamku v dvoch bodoch, oba za $A$.`, R`2 \text{ riešenia}`]
    ],
+   opts:[
+     "Dva",
+     "Jeden",
+     "Žiadny",
+     "Nekonečne veľa"
+   ],
    res:"Dva rôzne trojuholníky."},
   {tool:"konstrukcia", kind:"uloha", ask:R`Nastav dĺžku strany $\va{a}$ tak, aby mala úloha práve jedno riešenie a trojuholník bol pravouhlý.`,
    hint:R`Kružnica sa musí polpriamky len dotknúť.`,

@@ -34,11 +34,23 @@ THEORY.b4 = {
      [R`Korene $-2$ a $3$, parabola hore, pod osou medzi nimi.`, R`x \in (-2;\ 3)`],
      [R`$-x(x - 4) \geq 0$: korene $0$ a $4$, parabola dole, nad osou medzi nimi, aj s koreňmi.`, R`x \in \langle 0;\ 4 \rangle`]
    ],
+   opts:[
+     R`$(-2;\ 3)$ a $\langle 0;\ 4 \rangle$`,
+     R`$(-\infty;\ -2) \cup (3;\ \infty)$ a $\langle 0;\ 4 \rangle$`,
+     R`$(-3;\ 2)$ a $(-\infty;\ 0 \rangle \cup \langle 4;\ \infty)$`,
+     R`$(-2;\ 3)$ a $(-\infty;\ 0 \rangle \cup \langle 4;\ \infty)$`
+   ],
    res:R`$(-2;\ 3)$ a $\langle 0;\ 4 \rangle$.`},
   {ex:R`Vyrieš $x^2 + 2x + 5 > 0$ a $x^2 - 6x + 9 \leq 0$.`,
    steps:[
      [R`$D = 4 - 20 < 0$, parabola hore, celá nad osou.`, R`x \in \mathbb{R}`],
      [R`$(x - 3)^2 \leq 0$: štvorec je nezáporný, nulový len pre $x = 3$.`, R`x = 3`]
+   ],
+   opts:[
+     R`$\mathbb{R}$ a $\{3\}$`,
+     R`$\emptyset$ a $\{3\}$`,
+     R`$\mathbb{R}$ a $\emptyset$`,
+     R`$(-1;\ \infty)$ a $\langle 3;\ \infty)$`
    ],
    res:R`$\mathbb{R}$ a $\{3\}$.`},
   {tool:"os", kind:"uloha", ask:R`Nastav na osi riešenie nerovnice $x^2 - x - 6 < 0$.`,
@@ -69,6 +81,12 @@ THEORY.b4 = {
      ["Rozlož.", R`x(x - 2)(x + 2) \leq 0`],
      [R`Nulové body $-2$, $0$, $2$. Znamienka zľava: $-$, $+$, $-$, $+$.`, R`(-\infty;\ -2\rangle \cup \langle 0;\ 2 \rangle`]
    ],
+   opts:[
+     R`$(-\infty;\ -2 \rangle \cup \langle 0;\ 2 \rangle$`,
+     R`$\langle -2;\ 2 \rangle$`,
+     R`$\langle -2;\ 0 \rangle \cup \langle 2;\ \infty)$`,
+     R`$(-\infty;\ 2 \rangle$`
+   ],
    res:R`$x \in (-\infty;\ -2\rangle \cup \langle 0;\ 2 \rangle$`},
   {tool:"os", kind:"uloha", ask:R`Nastav nulové body $\va{x_1}$ a $\vb{x_2}$ tak, aby mala nerovnica $(x - x_1)(x - x_2) < 0$ riešenie $(-1;\ 3)$.`,
    hint:"Súčin dvoch činiteľov je záporný medzi nulovými bodmi.",
@@ -88,12 +106,24 @@ THEORY.b4 = {
      [R`Nulové body $1$ (čitateľ) a $-2$ (menovateľ). Podiel záporný medzi nimi.`, R`(-2;\ 1)`],
      [R`Pri $\leq$ pridaj nulový bod čitateľa, $-2$ nie.`, R`(-2;\ 1\rangle`]
    ],
+   opts:[
+     R`$(-2;\ 1 \rangle$`,
+     R`$\langle -2;\ 1 \rangle$`,
+     R`$(-\infty;\ -2) \cup \langle 1;\ \infty)$`,
+     R`$(-2;\ 1)$`
+   ],
    res:R`$x \in (-2;\ 1\rangle$`},
   {ex:R`Vyrieš $\dfrac{2x + 1}{x - 3} \geq 1$.`,
    steps:[
      [R`Menovateľom nenásob (jeho znamienko nepoznáš). Presuň 1 doľava.`, R`\frac{2x + 1 - (x - 3)}{x - 3} \geq 0`],
      ["Uprav čitateľa.", R`\frac{x + 4}{x - 3} \geq 0`],
      [R`Nulové body $-4$ a $3$, podiel kladný mimo nich, $-4$ patrí, $3$ nie.`, R`(-\infty;\ -4\rangle \cup (3;\ \infty)`]
+   ],
+   opts:[
+     R`$(-\infty;\ -4 \rangle \cup (3;\ \infty)$`,
+     R`$\langle -4;\ 3)$`,
+     R`$\langle -4;\ \infty)$`,
+     R`$(-\infty;\ -4 \rangle \cup \langle 3;\ \infty)$`
    ],
    res:R`$x \in (-\infty;\ -4\rangle \cup (3;\ \infty)$`},
   {warn:R`Nerovnicu $\frac{2x + 1}{x - 3} \geq 1$ nenásob $(x - 3)$. Pre $x < 3$ je záporné a znak by sa musel otočiť. Bezpečné je presunúť všetko na jednu stranu a riešiť podiel s nulou.`}

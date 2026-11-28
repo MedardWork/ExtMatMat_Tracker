@@ -48,6 +48,12 @@ THEORY.b25 = {
      ["Tálesova kružnica: stred $[3;\\ 4]$, polomer 3.", R`(x - 3)^2 + (y - 4)^2 = 9`],
      [R`Na osi $x$ je $y = 0$.`, R`(x - 3)^2 = 9 - 16 < 0`]
    ],
+   opts:[
+     "Žiadne",
+     R`Jeden bod $[3;\ 0]$`,
+     R`Dva body $[0;\ 0]$ a $[6;\ 0]$`,
+     R`Dva body $[3 \pm \sqrt{5};\ 0]$`
+   ],
    res:"Žiadne: kružnica os $x$ nepretína (jej najnižší bod je $[3;\\ 1]$)."},
   {warn:R`Body $A$ a $B$ do množiny vrcholov pravého uhla nepatria, uhol $AAB$ nemá zmysel. Preto sa z Tálesovej kružnice vynechávajú.`}
 ],
@@ -65,6 +71,12 @@ THEORY.b25 = {
      ["Štvorce $x^2$, $y^2$ sa odčítajú.", R`-2x + 1 - 4y + 4 = -10x + 25 - 8y + 16`],
      ["Uprav.", R`8x + 4y - 36 = 0 \;\Rightarrow\; 2x + y - 9 = 0`]
    ],
+   opts:[
+     "Priamka $2x + y - 9 = 0$",
+     "Priamka $x + 2y - 9 = 0$",
+     "Priamka $2x - y - 3 = 0$",
+     R`Kružnica so stredom $[3;\ 3]$`
+   ],
    res:R`Priamka $2x + y - 9 = 0$, os úsečky $AB$ (prechádza stredom $[3;\ 3]$).`},
   {ex:R`Nájdi množinu bodov, ktoré sú od $O\,[0;\ 0]$ dvakrát ďalej než od $B\,[3;\ 0]$.`,
    steps:[
@@ -77,6 +89,12 @@ THEORY.b25 = {
    steps:[
      [R`Vzdialenosť od osi $x$ je $|y|$.`, R`|y| = \sqrt{x^2 + (y - 2)^2}`],
      ["Umocni a uprav.", R`y^2 = x^2 + y^2 - 4y + 4 \;\Rightarrow\; y = \tfrac{1}{4}x^2 + 1`]
+   ],
+   opts:[
+     R`Parabola $y = \frac{1}{4}x^2 + 1$`,
+     R`Parabola $y = \frac{1}{4}x^2$`,
+     "Parabola $y = x^2 + 2$",
+     "Priamka $y = 1$"
    ],
    res:R`Parabola $y = \frac{1}{4}x^2 + 1$.`},
   {warn:R`Pri umocňovaní rovnice so vzdialenosťami nezabudni, že obe strany sú nezáporné, takže umocnenie je tu ekvivalentná úprava. Pri iných typoch (napríklad rozdiel vzdialeností) to neplatí.`}

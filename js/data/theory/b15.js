@@ -55,6 +55,7 @@ THEORY.b15 = {
      ["Rozlož rozdiel štvorcov.", R`x(x - 2)(x + 2)`],
      ["Súčin je nula, keď je nula niektorý činiteľ.", R`x = 0,\quad x = 2,\quad x = -2`]
    ],
+   ans:[-2, 0, 2],
    res:R`Tri korene: $-2$, $0$, $2$. Viac ich mnohočlen 3. stupňa mať nemôže.`},
   {ex:R`Vyrieš rovnicu $x^4 - 5x^2 + 4 = 0$.`,
    steps:[
@@ -88,6 +89,12 @@ THEORY.b15 = {
      [R`Pripíš $-5x$. Potom $-x^2 : x = -x$.`, R`(-x^2 - 5x) - (-x^2 + x) = -6x`],
      [R`Pripíš $+6$. Potom $-6x : x = -6$.`, R`(-6x + 6) - (-6x + 6) = 0`]
    ],
+   opts:[
+     "$x^2 - x - 6$, korene $1$, $3$, $-2$",
+     R`$x^2 - 3x - 2$, korene $1$ a $\frac{3 \pm \sqrt{17}}{2}$`,
+     "$x^2 - x - 6$, korene $1$, $-3$, $2$",
+     "$x^2 + x - 6$, korene $1$, $2$, $-3$"
+   ],
    res:R`$(x^3 - 2x^2 - 5x + 6) : (x - 1) = x^2 - x - 6$, zvyšok 0. Ďalej $x^2 - x - 6 = (x - 3)(x + 2)$, takže korene sú $1$, $3$, $-2$.`},
   R`Keď delíš dvojčlenom $(x - c)$, zvyšok je len číslo. Dosaď do rovnosti $x = c$: člen s podielom zmizne a zostane $P(c) = R$. Preto je $c$ koreň práve vtedy, keď delenie vyjde bez zvyšku.`,
   {def:"Zvyšková veta", mid:true, tex:R`P(x) : (x - \vb{c}) \text{ má zvyšok } P(\vb{c}) \qquad P(\vb{c}) = 0 \iff (x - \vb{c}) \mid P(x)`},
@@ -108,6 +115,12 @@ THEORY.b15 = {
      ["Násob 1 a pripočítaj ďalší.", R`1 \cdot 1 + (-2) = -1`],
      ["Znova.", R`-1 \cdot 1 + (-5) = -6`],
      ["Posledný je zvyšok.", R`-6 \cdot 1 + 6 = 0`]
+   ],
+   opts:[
+     "$x^2 - x - 6$, zvyšok $0$",
+     "$x^2 - 3x - 2$, zvyšok $8$",
+     "$x^2 - x - 4$, zvyšok $2$",
+     "$x^2 + x - 4$, zvyšok $0$"
    ],
    res:R`Podiel má koeficienty $1, -1, -6$, teda $x^2 - x - 6$, zvyšok $0$:
 
@@ -167,6 +180,12 @@ THEORY.b15 = {
      [R`Stupeň 3, vedúci koeficient $-1$: zľava zhora, doprava dole.`, R`-x^3 + \dots`],
      ["Priesečník s osou $y$.", R`P(0) = -(1)(-2)^2 = -4`],
      [R`Znamienka: pre $x < -1$ kladné, medzi $-1$ a $2$ záporné, za $2$ záporné.`, R`P(-2) = 16,\quad P(3) = -4`]
+   ],
+   opts:[
+     R`Prichádza zhora, pretne os v $-1$, ide cez $[0;\ -4]$, v $x = 2$ sa osi dotkne zdola, odchádza dole`,
+     R`Prichádza zdola, pretne os v $-1$, ide cez $[0;\ 4]$, v $x = 2$ sa osi dotkne zhora, odchádza hore`,
+     "Prichádza zhora, pretne os v $1$ a v $-2$, odchádza dole",
+     "Prichádza zhora, pretne os v $-1$ aj v $2$, odchádza hore"
    ],
    res:R`Graf prichádza zhora, pretne os v $-1$, klesne cez $[0;\ -4]$, pri $x = 2$ sa osi zdola dotkne a odchádza dole.`,
    fig:{tool:"graf", cfg:{view:[-3, 6, 4, -8], tick:1, fns:[{f:"-(x+1)*(x-2)^2", lhs:"P(x)"}],

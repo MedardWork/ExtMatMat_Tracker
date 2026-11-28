@@ -29,6 +29,7 @@ THEORY.c7 = {
      ["Step 3.", R`x_3 \approx 1{,}414216`],
      ["Step 4.", R`x_4 \approx 1{,}414214`]
    ],
+   ans:[1.41421356],
    res:R`$\sqrt{2} \approx 1{,}414214$ after four steps (correct to six decimals).`},
   {ex:R`Solve $x^3 - x - 1 = 0$ with $x_0 = 1{,}5$.`,
    steps:[

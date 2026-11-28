@@ -22,6 +22,12 @@ THEORY.b22 = {
      [R`b) Druhá je dvojnásobok prvej.`, R`\text{totožné}`],
      [R`c) $\frac{1}{1} \neq \frac{-1}{1}$.`, R`\text{rôznobežné, dokonca kolmé: } (1;\ -1) \cdot (1;\ 1) = 0`]
    ],
+   opts:[
+     "a) rovnobežné, b) totožné, c) rôznobežné kolmé",
+     "a) totožné, b) rovnobežné, c) rôznobežné kolmé",
+     "a) rovnobežné, b) totožné, c) rovnobežné",
+     "a) rôznobežné, b) totožné, c) rôznobežné, nie kolmé"
+   ],
    res:"a) rovnobežné, b) totožné, c) rôznobežné kolmé."},
   {tool:"analyticka", kind:"uloha", ask:R`Body $A$, $B$ sú pevné. Presuň $C$ a $D$ tak, aby bola priamka $CD$ rovnobežná s $AB$ a rôzna od nej.`,
    hint:R`$\vec{CD}$ musí byť násobkom $\vec{AB} = (8;\ 4)$, teda napríklad $(2;\ 1)$.`,

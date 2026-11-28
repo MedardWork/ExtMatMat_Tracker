@@ -25,6 +25,12 @@ THEORY.a16 = {
      ["Menovatele rozlož.", R`x - 2,\quad (x - 2)(x + 2),\quad x`],
      ["Každý činiteľ musí byť nenulový.", R`x \neq 2,\ x \neq -2,\ x \neq 0`]
    ],
+   opts:[
+     R`$x \in \mathbb{R} - \{-2;\ 0;\ 2\}$`,
+     R`$x \in \mathbb{R} - \{2\}$`,
+     R`$x \in \mathbb{R} - \{-2;\ 2\}$`,
+     R`$x \in \mathbb{R} - \{0;\ 2;\ 4\}$`
+   ],
    res:R`$x \in \mathbb{R} - \{-2;\ 0;\ 2\}$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{k}$ tak, aby mala rovnica $\dfrac{k}{x - 1} = 2$ riešenie $x = 3$.`,
    hint:R`Dosaď $x = 3$: $\frac{k}{2} = 2$.`,
@@ -54,6 +60,7 @@ THEORY.a16 = {
      ["Uprav na nulu.", R`5x + 2 = 2x^2 + 2x \;\Rightarrow\; 2x^2 - 3x - 2 = 0`],
      ["Kvadratická rovnica.", R`D = 25,\quad x = \frac{3 \pm 5}{4}`]
    ],
+   ans:[-0.5, 2],
    res:R`$x \in \left\{-\dfrac{1}{2};\ 2\right\}$, oba spĺňajú podmienky.`},
   {tool:"graf", kind:"obr", ask:R`Rovnica $\dfrac{2}{x} + \dfrac{3}{x + 1} = 2$ v grafe.`,
    take:R`krivka pretína priamku $y = 2$ v bodoch $x = -\frac{1}{2}$ a $x = 2$, to sú korene.`,
@@ -63,6 +70,12 @@ THEORY.a16 = {
    steps:[
      [R`Podmienky $x \neq \pm 3$. Spoločný menovateľ $(x - 3)(x + 3)$.`, R`(x + 3) - (x - 3) = 6`],
      ["Uprav.", R`6 = 6`]
+   ],
+   opts:[
+     R`Každé $x \in \mathbb{R} - \{-3;\ 3\}$`,
+     "Žiadne $x$",
+     "Len $x = 0$",
+     R`Každé $x \in \mathbb{R}$`
    ],
    res:R`Rovnosť platí vždy, riešením je každé $x \in \mathbb{R} - \{-3;\ 3\}$.`},
   {warn:R`Vynásob **každý** člen, aj ten bez zlomku: v $\frac{2}{x} + \frac{3}{x + 1} = 2$ sa aj dvojka na pravej strane násobí $x(x + 1)$.`}
@@ -85,6 +98,12 @@ THEORY.a16 = {
      [R`Podmienka $x \neq 1$. Vynásob $(x - 1)$.`, R`2x = 2 + x - 1`],
      ["Vyrieš.", R`x = 1`],
      ["Porovnaj s podmienkou.", R`x = 1 \text{ je vylúčené}`]
+   ],
+   opts:[
+     "Rovnica nemá riešenie",
+     "$x = 1$",
+     "$x = -1$",
+     R`Každé $x \neq 1$`
    ],
    res:"Rovnica nemá riešenie."},
   {tool:"graf", kind:"uloha", ask:R`Rovnica $\dfrac{x^2}{x - a} = \dfrac{4}{x - a}$. Nastav $\vd{a}$ tak, aby mala **len jedno** riešenie.`,

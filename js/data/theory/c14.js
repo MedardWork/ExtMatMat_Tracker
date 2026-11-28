@@ -25,6 +25,7 @@ THEORY.c14 = {
      ["After 10 hours.", R`N(10) = 500\,e^{2} \approx 3\,695`],
      ["Doubling time.", R`e^{0{,}2T} = 2 \Rightarrow T = \frac{\ln 2}{0{,}2} \approx 3{,}47\ \text{h}`]
    ],
+   ans:[3694.52805, 3.4657359], ord:true,
    res:"N(t) = 500·e^(0,2t), about 3 695 bacteria after 10 h, doubling every 3,47 h."},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = k \cdot y$ with $y(0) = 1$. Choose $k$ so that the solution halves when $x$ grows by about 1,4 (a decay with half-life $\approx 1{,}4$).`,
    hint:"Half-life ln 2 / |k| = 1,4 gives |k| ≈ 0,5, and decay means k < 0.",
@@ -46,6 +47,7 @@ THEORY.c14 = {
      ["After 10 minutes.", R`T(10) = 20 + 60e^{-1} \approx 42{,}1\,^\circ\text{C}`],
      ["30 °C.", R`60e^{-0{,}1t} = 10 \Rightarrow t = 10 \ln 6 \approx 17{,}9\ \text{min}`]
    ],
+   ans:[42.0727665, 17.9175947], ord:true,
    res:"T(t) = 20 + 60·e^(−0,1t); 42,1 °C after 10 minutes, 30 °C after about 18 minutes."},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = b - y$ ($a = 1$). Set $b$ so that the solutions settle at $y = 3$.`,
    hint:"The equilibrium is b / a.",
@@ -69,6 +71,7 @@ THEORY.c14 = {
      ["Fastest at y = 250.", R`1 + 9e^{-t} = 2 \Rightarrow t = \ln 9 \approx 2{,}2`],
      ["Rate then.", R`y' = 0{,}002 \cdot 250 \cdot 250 = 125\ \text{per year}`]
    ],
+   ans:[225.42653, 2.19722458, 125], ord:true,
    res:"y(t) = 500 / (1 + 9e^(−t)); about 225 after 2 years; fastest growth (125 per year) after about 2,2 years."},
   {warn:R`In the booklet formula the exponent is $-aMx$, not $-ax$. Writing the equation as $y' = ay(M - y)$ first tells you both $a$ and $M$.`}
 ]

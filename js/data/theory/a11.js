@@ -26,6 +26,12 @@ THEORY.a11 = {
      ["V čitateli vynásob exponenty $-1$.", R`\frac{a^2 b^{-3}}{a\,b^{-2}}`],
      ["Exponenty odčítaj.", R`a^{2 - 1} b^{-3 - (-2)} = a\,b^{-1} = \frac{a}{b}`]
    ],
+   opts:[
+     R`$4x^2$ a $\dfrac{a}{b}$`,
+     R`$4x^{10}$ a $\dfrac{a}{b}$`,
+     R`$2x^2$ a $\dfrac{a^3}{b^5}$`,
+     R`$4x^2$ a $\dfrac{b}{a}$`
+   ],
    res:R`$4x^2$ a $\dfrac{a}{b}$ (pre $a, b, x \neq 0$).`},
   {ex:R`Vypočítaj $2^{-3} + \left(\dfrac{1}{2}\right)^{-2}$ a $3^{20} \cdot 9^{-9}$.`,
    steps:[
@@ -65,6 +71,12 @@ THEORY.a11 = {
      ["Vyber druhé mocniny spod odmocniny.", R`5\sqrt{2} + 3\sqrt{2} - 2\sqrt{2} = 6\sqrt{2}`],
      ["Zlomkové exponenty sčítaj.", R`x^{\frac{1}{2}} \cdot x^{\frac{1}{3}} = x^{\frac{5}{6}} = \sqrt[6]{x^5}`]
    ],
+   opts:[
+     R`$6\sqrt{2}$ a $\sqrt[6]{x^5}$`,
+     R`$\sqrt{60}$ a $\sqrt[6]{x}$`,
+     R`$6\sqrt{2}$ a $\sqrt[5]{x^6}$`,
+     R`$10\sqrt{2}$ a $\sqrt[6]{x^5}$`
+   ],
    res:R`$6\sqrt{2}$ a $\sqrt[6]{x^5}$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{n}$ tak, aby graf $y = \sqrt[n]{x}$ prechádzal bodom $[16;\ 2]$.`,
    hint:R`$2^n = 16$.`,
@@ -86,6 +98,12 @@ THEORY.a11 = {
    steps:[
      [R`Rozšír $\sqrt{3}$.`, R`\frac{6\sqrt{3}}{3} = 2\sqrt{3}`],
      [R`Pri tretej odmocnine treba v menovateli $\sqrt[3]{2^3}$, rozšír $\sqrt[3]{4}$.`, R`\frac{\sqrt[3]{4}}{\sqrt[3]{8}} = \frac{\sqrt[3]{4}}{2}`]
+   ],
+   opts:[
+     R`$2\sqrt{3}$ a $\dfrac{\sqrt[3]{4}}{2}$`,
+     R`$\dfrac{6\sqrt{3}}{9}$ a $\dfrac{\sqrt[3]{2}}{2}$`,
+     R`$3\sqrt{2}$ a $\dfrac{\sqrt[3]{4}}{4}$`,
+     R`$2\sqrt{3}$ a $\dfrac{\sqrt[3]{2}}{2}$`
    ],
    res:R`$2\sqrt{3}$ a $\dfrac{\sqrt[3]{4}}{2}$.`},
   {ex:R`Usmerni $\dfrac{1}{\sqrt{5} - 2}$ a $\dfrac{4}{\sqrt{7} + \sqrt{3}}$.`,

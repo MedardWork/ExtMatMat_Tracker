@@ -55,6 +55,12 @@ THEORY.b41 = {
      ["Rozptyl A: odchýlky −6, −3, 0, 2, 7.", R`s_A^2 = \frac{36 + 9 + 0 + 4 + 49}{5} = 19{,}6,\quad s_A \doteq 4{,}43`],
      ["Rozptyl B: odchýlky −18, −8, 0, 10, 16.", R`s_B^2 = \frac{324 + 64 + 0 + 100 + 256}{5} = 148{,}8,\quad s_B \doteq 12{,}2`]
    ],
+   opts:[
+     "Rovnaký priemer 78, skupina B je rozkolísanejšia",
+     "Skupina B má vyšší priemer",
+     "Rovnaký priemer 78, skupina A je rozkolísanejšia",
+     "Rovnaký priemer aj rozptyl"
+   ],
    res:"Priemer je rovnaký (78), ale skupina B je oveľa rozkolísanejšia: smerodajná odchýlka asi 12,2 bodu oproti 4,4."},
   R`Ako sa zmení $s$, keď všetkým pridáme rovnaký počet bodov alebo body prepočítame na percentá? Posun všetkých hodnôt nemení vzdialenosti medzi nimi, násobenie ich natiahne.`,
   {def:"Zmena údajov", tex:R`y_i = \vb{k}\,x_i + \vd{c} \quad\Rightarrow\quad \bar{y} = \vb{k}\,\bar{x} + \vd{c} \qquad s_y = |\vb{k}|\,s_x`},

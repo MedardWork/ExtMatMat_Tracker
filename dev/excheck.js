@@ -3,6 +3,7 @@
 //   node dev/excheck.js            summary + any example whose own result does not pass
 //   LIST=1 node dev/excheck.js     every checked example with the numbers it expects
 //   LIST=2 node dev/excheck.js     every example marked by hand, with its result (to spot numbers left out)
+//   LIST=3 node dev/excheck.js     every choice with its right option
 //   node dev/excheck.js a1 b38     these topics only
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.resolve(__dirname, "..");
@@ -17,13 +18,14 @@ vm.runInContext(fs.readFileSync(path.join(root, "js/exercise.js"), "utf8").repla
 vm.runInContext(fs.readFileSync(path.join(root, "js/data/theory/index.js"), "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx);
 const only = process.argv.slice(2);
 const ids = ctx.THEORY_LIST.filter(id => !only.length || only.includes(id));
-let auto = 0, hand = 0, fail = 0;
+let auto = 0, hand = 0, fail = 0, pick = 0;
 for(const id of ids){
   vm.runInContext(fs.readFileSync(path.join(root, `js/data/theory/${id}.js`), "utf8"), ctx);
   for(const [sub, blocks] of Object.entries(ctx.THEORY[id].subs)) for(const bl of blocks){
     if(!bl || bl.ex == null) continue;
     const exp = ctx.exExpect(bl);
     const res = String(bl.res).replace(/\s+/g, " ").slice(0, 110);
+    if(Array.isArray(bl.opts)){ pick++; if(process.env.LIST === "3") console.log(`${id}\t${String(bl.opts[0]).slice(0, 90)}`); continue; }
     if(!exp){ hand++; if(process.env.LIST === "2") console.log(`${id}\t${res}`); continue; }
     auto++;
     /* the expected numbers written plainly must pass, and so must the same with a decimal comma */
@@ -33,5 +35,5 @@ for(const id of ids){
     if(process.env.LIST === "1") console.log(`${id}\t[${exp.v.map(v => +v.toFixed(4)).join("; ")}]${exp.ord ? " ord" : ""}${exp.ap ? " ≈" : ""}\t${res}`);
   }
 }
-console.log(`${auto + hand} examples: ${auto} checked as numbers, ${hand} marked by the reader${fail ? `, ${fail} FAIL` : ""}`);
+console.log(`${auto + hand + pick} examples: ${auto} checked as numbers, ${pick} a choice, ${hand} marked by the reader${fail ? `, ${fail} FAIL` : ""}`);
 process.exit(fail ? 1 : 0);

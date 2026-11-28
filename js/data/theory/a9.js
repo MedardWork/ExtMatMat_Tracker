@@ -96,6 +96,12 @@ THEORY.a9 = {
    steps:[
      [R`Skús číslo medzi 0 a 1.`, R`x = \tfrac{1}{2}:\quad \tfrac{1}{4} > \tfrac{1}{2}\ \text{neplatí}`]
    ],
+   opts:[
+     R`$x = \frac{1}{2}$`,
+     "$x = 2$",
+     "$x = -1$",
+     "$x = 3$"
+   ],
    res:R`Protipríklad $x = \frac{1}{2}$ (aj $x = 0$ alebo $x = 1$).`},
   {tool:"rozklad", kind:"uloha", ask:R`Tvrdenie: „Pre každé prirodzené $n$ je $n^2 - n + 11$ prvočíslo.“ Pre $n = 1, 2, 3, \ldots$ dostávaš 11, 13, 17, 23, 31, … Nájdi hodnotu, ktorá prvočíslom nie je, a nastav ju.`,
    hint:R`Skús $n = 11$: $121 - 11 + 11$.`,
@@ -106,6 +112,12 @@ THEORY.a9 = {
    steps:[
      [R`Prvé tri kroky sú v poriadku.`, R`(a - b)(a + b) = b(a - b)`],
      [R`Štvrtý krok delí $(a - b)$. Lenže $a = b$, takže $a - b = 0$.`, R`\text{delenie nulou}`]
+   ],
+   opts:[
+     "Delenie výrazom $a - b$, ktorý je nula",
+     "Odčítanie $b^2$ na oboch stranách",
+     "Rozklad $a^2 - b^2 = (a - b)(a + b)$",
+     "Násobenie rovnosti číslom $a$"
    ],
    res:R`Chyba je v delení výrazom $a - b = 0$.`},
   {ex:R`Nájdi chybu: „Rovnica $x^2 = 9$, odmocním: $x = 3$.“`,

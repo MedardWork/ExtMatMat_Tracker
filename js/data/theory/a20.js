@@ -44,6 +44,12 @@ THEORY.a20 = {
      [R`Pre $f$ stačí nájsť dve rôzne čísla s rovnakou hodnotou.`, R`f(2) = f(-2) = 4`],
      [R`$g$ je lineárna s $k = 3 > 0$, teda rastúca.`, R`\text{rastúca} \;\Rightarrow\; \text{prostá}`]
    ],
+   opts:[
+     "$f$ nie je prostá, $g$ je",
+     "Obe sú prosté",
+     "$f$ je prostá, $g$ nie",
+     "Ani jedna nie je prostá"
+   ],
    res:R`$f$ prostá nie je, $g$ je.`}
 ],
 
@@ -71,6 +77,12 @@ THEORY.a20 = {
      [R`Zapíš $y = 2x + 3$ a vymeň $x$ a $y$.`, R`x = 2y + 3`],
      [R`Vyjadri $y$.`, R`y = \dfrac{x - 3}{2} \;\Rightarrow\; f^{-1}(x) = \dfrac{x - 3}{2}`],
      [R`Skúška: $f$ a potom $f^{-1}$ musia vrátiť pôvodné číslo.`, R`f(1) = 5,\qquad f^{-1}(5) = \dfrac{5 - 3}{2} = 1 \ \checkmark`]
+   ],
+   opts:[
+     R`$f^{-1}(x) = \dfrac{x - 3}{2}$`,
+     R`$f^{-1}(x) = \dfrac{x}{2} - 3$`,
+     R`$f^{-1}(x) = \dfrac{1}{2x + 3}$`,
+     "$f^{-1}(x) = 2x - 3$"
    ],
    res:R`$f^{-1}(x) = \dfrac{x - 3}{2}$`},
   R`Pri funkcii, ktorá prostá nie je, treba najprv zúžiť definičný obor. Pre $y = x^2$ na $\langle 0;\ \infty)$ je inverznou funkciou odmocnina.`,
@@ -115,6 +127,11 @@ THEORY.a20 = {
    steps:[
      [R`Pri výpočte $h(3)$ by si najprv počítal $3^2 + 1$.`, R`\vb{g}(x) = x^2 + 1`],
      ["Z výsledku potom odmocninu.", R`\va{f}(x) = \sqrt{x}`]
+   ],
+   opts:[
+     R`vnútorná $g(x) = x^2 + 1$, vonkajšia $f(x) = \sqrt{x}$`,
+     R`vnútorná $g(x) = \sqrt{x}$, vonkajšia $f(x) = x^2 + 1$`,
+     R`vnútorná $g(x) = x^2$, vonkajšia $f(x) = \sqrt{x} + 1$`
    ],
    res:R`$h(x) = f(g(x))$, kde $g(x) = x^2 + 1$ a $f(x) = \sqrt{x}$.`},
   {tip:R`Definičný obor zloženej funkcie: $x$ musí patriť do $D(g)$ a zároveň výsledok $g(x)$ musí patriť do $D(f)$.`}

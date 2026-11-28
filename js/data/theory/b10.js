@@ -43,6 +43,12 @@ THEORY.b10 = {
      [R`Je to vzorec $(a - b)(a + b) = a^2 - b^2$.`, R`(1 - \cos x)(1 + \cos x) = 1 - \cos^2 x`],
      ["Z identity je to sínus na druhú.", R`1 - \cos^2 x = \sin^2 x`]
    ],
+   opts:[
+     R`$\sin^2 x$`,
+     R`$\cos^2 x$`,
+     R`$1 - \cos x$`,
+     "$1$"
+   ],
    res:R`$\sin^2 x$`},
   {tool:"kruznica", kind:"uloha", ask:R`Uhol $\alpha$ je v II. kvadrante a $\vb{\cos^2 \alpha} = \dfrac{1}{4}$. Nastav ho.`,
    hint:R`$\cos \alpha = \pm\frac{1}{2}$. V II. kvadrante je kosínus záporný, teda $-\frac{1}{2}$.`,
@@ -70,12 +76,24 @@ THEORY.b10 = {
      ["Ostrý uhol, kosínus je kladný. Odstráň odmocninu z menovateľa.", R`\cos x = \frac{1}{\sqrt{5}} = \frac{\sqrt{5}}{5}`],
      [R`Zo vzťahu $\sin x = \tg x \cdot \cos x$.`, R`\sin x = 2 \cdot \frac{\sqrt{5}}{5} = \frac{2\sqrt{5}}{5}`]
    ],
+   opts:[
+     R`$\cos x = \frac{\sqrt{5}}{5}$, $\sin x = \frac{2\sqrt{5}}{5}$`,
+     R`$\cos x = \frac{1}{2}$, $\sin x = 1$`,
+     R`$\cos x = \frac{2\sqrt{5}}{5}$, $\sin x = \frac{\sqrt{5}}{5}$`,
+     R`$\cos x = \frac{1}{3}$, $\sin x = \frac{2}{3}$`
+   ],
    res:R`$\cos x = \dfrac{\sqrt{5}}{5}$, $\sin x = \dfrac{2\sqrt{5}}{5}$. Kontrola: $\frac{1}{5} + \frac{4}{5} = 1$.`},
   {ex:R`Zjednoduš výraz $\dfrac{1 - \cos^2 x}{\sin x \cos x}$ a urči, kedy má zmysel.`,
    steps:[
      [R`Menovateľ nesmie byť nula.`, R`\sin x \neq 0,\ \cos x \neq 0 \;\Rightarrow\; x \neq k\frac{\pi}{2}`],
      [R`Čitateľ je podľa identity $\sin^2 x$.`, R`\frac{\sin^2 x}{\sin x \cos x}`],
      [R`Vykráť jedným $\sin x$.`, R`\frac{\sin x}{\cos x} = \tg x`]
+   ],
+   opts:[
+     R`$\tg x$ pre $x \neq k\frac{\pi}{2}$`,
+     R`$\cotg x$ pre $x \neq k\pi$`,
+     R`$\tg x$ pre každé $x$`,
+     R`$\sin x$ pre $x \neq \frac{\pi}{2} + k\pi$`
    ],
    res:R`$\tg x$ pre $x \neq k\dfrac{\pi}{2}$, $k \in \mathbb{Z}$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nájdi uhol z $\langle 0^\circ;\ 360^\circ)$, pre ktorý je $\vc{\tg \alpha} = 1$ a $\va{\sin \alpha} < 0$.`,
@@ -116,12 +134,19 @@ THEORY.b10 = {
      [R`Chýba dvojka zo vzorca $\sin 2x = 2 \sin x \cos x$, preto polovica.`, R`\sin 15^\circ \cos 15^\circ = \tfrac{1}{2} \sin 30^\circ = \tfrac{1}{2} \cdot \tfrac{1}{2} = \tfrac{1}{4}`],
      [R`Druhý výraz je presne $\cos 2x$ pre $x = 22{,}5^\circ$.`, R`\cos^2 22{,}5^\circ - \sin^2 22{,}5^\circ = \cos 45^\circ = \frac{\sqrt{2}}{2}`]
    ],
+   ans:[0.25, 0.70710678], ord:true,
    res:R`$\dfrac{1}{4}$ a $\dfrac{\sqrt{2}}{2}$.`},
   {ex:R`Zjednoduš $\dfrac{\sin 2x}{1 + \cos 2x}$.`,
    steps:[
      [R`V menovateli použi $\cos 2x = 2\cos^2 x - 1$, jednotky sa odčítajú.`, R`1 + \cos 2x = 2\cos^2 x`],
      [R`V čitateli $\sin 2x = 2 \sin x \cos x$.`, R`\frac{2 \sin x \cos x}{2 \cos^2 x}`],
      [R`Vykráť $2 \cos x$ (pre $\cos x \neq 0$).`, R`\frac{\sin x}{\cos x} = \tg x`]
+   ],
+   opts:[
+     R`$\tg x$`,
+     R`$\sin x$`,
+     R`$\cotg x$`,
+     R`$2\sin x$`
    ],
    res:R`$\tg x$ pre $\cos x \neq 0$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nájdi uhol $\alpha \in (0^\circ;\ 90^\circ)$, pre ktorý je $\sin 2\alpha = \va{\sin \alpha}$.`,

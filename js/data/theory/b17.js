@@ -49,6 +49,7 @@ THEORY.b17 = {
      [R`Sínus má rovnakú hodnotu pre ostrý aj tupý uhol.`, R`\beta \doteq 59{,}0^\circ \;\vee\; \beta \doteq 121{,}0^\circ`],
      [R`Obe možnosti dávajú súčet s $\alpha$ menší než $180^\circ$.`, R`\text{dva trojuholníky}`]
    ],
+   ans:[58.99, 121.01],
    res:R`Dve riešenia: $\beta \doteq 59^\circ$ alebo $\beta \doteq 121^\circ$.`},
   {warn:R`Keď hľadáš uhol cez sínus, kalkulačka vráti len ostrý uhol. Tupý $180^\circ - \beta$ môže byť tiež riešením. Over, či súčet uhlov nepresiahne $180^\circ$, a či je uhol oproti väčšej strane väčší.`}
 ],

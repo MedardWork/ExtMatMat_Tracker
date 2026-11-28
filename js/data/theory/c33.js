@@ -25,6 +25,12 @@ THEORY.c33 = {
      ["Period.", R`T = \frac{2\pi}{2} = \pi`],
      ["Range.", R`[1 - 3;\ 1 + 3] = [-2;\ 4]`]
    ],
+   opts:[
+     R`Amplitude 3, period $\pi$, middle line $y = 1$, values from $-2$ to $4$`,
+     R`Amplitude 3, period $2\pi$, middle line $y = 1$, values from $-2$ to $4$`,
+     R`Amplitude 6, period $\pi$, middle line $y = 1$, values from $-5$ to $7$`,
+     R`Amplitude 3, period $\pi$, middle line $y = -\pi$, values from $0$ to $3$`
+   ],
    res:R`Amplitude 3, period $\pi$, middle line $y = 1$, values from $-2$ to $4$.`},
   {tool:"graf", kind:"uloha", ask:R`Set the parameters so that the graph has maximum 5, minimum 1 and period $2\pi$ (no shift).`,
    hint:"A = (5 − 1)/2 = 2, d = (5 + 1)/2 = 3, ω = 1.",
@@ -49,11 +55,18 @@ THEORY.c33 = {
      ["Middle line and amplitude.", R`d \approx \frac{7{,}1 + 0{,}9}{2} = 4,\quad A \approx \frac{7{,}1 - 0{,}9}{2} = 3{,}1`],
      ["Angular frequency.", R`\omega \approx \frac{2\pi}{15} \approx 0{,}42`]
    ],
+   ans:[4, 3.1, 0.41887902], ord:true,
    res:"d ≈ 4, A ≈ 3,1, ω ≈ 0,42: close to the regression (3,97; 3,14; 0,413)."},
   {ex:R`In a Danish town the day is 17,5 hours long at the longest and 7 hours at the shortest. Set up a model for the day length over a year (365 days).`,
    steps:[
      ["Middle and amplitude.", R`d = \frac{17{,}5 + 7}{2} = 12{,}25,\quad A = \frac{17{,}5 - 7}{2} = 5{,}25`],
      ["Angular frequency.", R`\omega = \frac{2\pi}{365} \approx 0{,}0172`]
+   ],
+   opts:[
+     R`$L(t) = 5{,}25\sin(0{,}0172\,t + \varphi) + 12{,}25$`,
+     R`$L(t) = 10{,}5\sin(0{,}0172\,t + \varphi) + 7$`,
+     R`$L(t) = 5{,}25\sin(365\,t + \varphi) + 12{,}25$`,
+     R`$L(t) = 12{,}25\sin(0{,}0172\,t + \varphi) + 5{,}25$`
    ],
    res:R`$L(t) = 5{,}25\sin(0{,}0172\,t + \varphi) + 12{,}25$; $\varphi$ places the longest day at about day 172 (21 June).`},
   {warn:R`A sinusoidal regression needs a reasonable starting guess in some CAS programs; if the result looks wild (period far too short), give your estimates from the data as a start.`}

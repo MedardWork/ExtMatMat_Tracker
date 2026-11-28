@@ -67,6 +67,11 @@ THEORY.a22 = {
      [R`Os $y$ pretína v bode $[0;\ c]$, takže $c = 3$. To vylučuje C.`, R`\text{C: } c = -3`],
      ["Zostáva B, ktoré spĺňa obe podmienky.", R`\text{B: } a = -2 < 0,\quad c = 3`]
    ],
+   opts:[
+     "B",
+     "A",
+     "C"
+   ],
    res:"Správne je **B**."},
   {warn:R`Ak $a = 0$, člen $x^2$ vypadne a funkcia je lineárna. Preto je v definícii podmienka $a \neq 0$.`}
 ],
@@ -159,6 +164,12 @@ THEORY.a22 = {
      ["Nulové body.", R`x_{1,2} = \dfrac{2 \pm 4}{2} \;\Rightarrow\; x_1 = -1,\ x_2 = 3`],
      ["Vrchol leží v strede medzi nimi.", R`x_V = \dfrac{-1 + 3}{2} = 1,\qquad y_V = 1 - 2 - 3 = -4`]
    ],
+   opts:[
+     R`Os $y$: $[0;\ -3]$, os $x$: $[-1;\ 0]$ a $[3;\ 0]$, vrchol $[1;\ -4]$`,
+     R`Os $y$: $[0;\ 3]$, os $x$: $[1;\ 0]$ a $[-3;\ 0]$, vrchol $[-1;\ -4]$`,
+     R`Os $y$: $[0;\ -3]$, os $x$: $[1;\ 0]$ a $[-3;\ 0]$, vrchol $[1;\ -4]$`,
+     R`Os $y$: $[0;\ -3]$, os $x$: $[-1;\ 0]$ a $[3;\ 0]$, vrchol $[1;\ -3]$`
+   ],
    res:R`Os $y$: $[0;\ -3]$. Os $x$: $[-1;\ 0]$ a $[3;\ 0]$. Vrchol $V\,[1;\ -4]$.`,
    fig:{tool:"graf", cfg:{view:[-4, 4, 6, -6], tick:1, fns:["a*x^2+b*x+c"], params:ABC(["a", "b", "c"], {a:1, b:-2, c:-3}),
      show:[{roots:0, color:"c", at:"t"}, {pt:[0, "c"], color:"d"}, {pt:["-b/(2a)", "c-b^2/(4a)"], color:"a", label:"V", at:"b"}],
@@ -182,6 +193,12 @@ THEORY.a22 = {
      [R`$a = -1 < 0$, funkcia má maximum vo vrchole.`, R`x_V = -\dfrac{10}{2 \cdot (-1)} = 5`],
      ["Dĺžka a obsah.", R`10 - 5 = 5,\qquad S(5) = 25`]
    ],
+   opts:[
+     R`Štvorec $5 \times 5$ m ($25\ \text{m}^2$)`,
+     R`Obdĺžnik $4 \times 6$ m ($24\ \text{m}^2$)`,
+     R`Obdĺžnik $2 \times 8$ m ($16\ \text{m}^2$)`,
+     R`Štvorec $10 \times 10$ m ($100\ \text{m}^2$)`
+   ],
    res:R`Štvorec $5 \times 5$ m s obsahom $25\ \text{m}^2$.`},
   {tool:"graf", kind:"uloha", ask:"Nájdi šírku záhona, pri ktorej je obsah najväčší.",
    hint:"Najväčší obsah je vo vrchole paraboly. Posúvaj bod, kým nie je úplne hore.",
@@ -199,6 +216,7 @@ THEORY.a22 = {
      [R`$a = -5 < 0$, najväčšia výška je vo vrchole.`, R`t_V = -\dfrac{20}{2 \cdot (-5)} = 2`],
      ["Výšku dostaneš dosadením.", R`h(2) = -5 \cdot 4 + 20 \cdot 2 + 1 = 21`]
    ],
+   ans:[2, 21], ord:true,
    res:"Najvyššie je po **2 sekundách**, vo výške **21 m**.",
    fig:{tool:"graf", cfg:{view:[-.7, 25, 4.8, -4], tick:5, free:true, axes:["t", "h"], aspect:"4/3",
      fns:[{f:"-5x^2+20x+1", dom:[0, 4.05], lhs:"h(t)"}],

@@ -20,6 +20,12 @@ THEORY.c41 = {
      [R`$-\frac{4}{x} = -4x^{-1}$.`, R`f'(x) = 6x^2 + \frac{4}{x^2} + \frac{3}{x}`],
      ["Product and chain rule.", R`g'(x) = e^{2x} + x \cdot 2e^{2x} = (1 + 2x)e^{2x}`]
    ],
+   opts:[
+     R`$f'(x) = 6x^2 + \frac{4}{x^2} + \frac{3}{x}$, $g'(x) = (1 + 2x)e^{2x}$`,
+     R`$f'(x) = 6x^2 - \frac{4}{x^2} + \frac{3}{x}$, $g'(x) = 2xe^{2x}$`,
+     R`$f'(x) = 6x^2 + \frac{4}{x^2} + 3$, $g'(x) = (1 + 2x)e^{2x}$`,
+     R`$f'(x) = 6x^2 - 4\ln x + \frac{3}{x}$, $g'(x) = e^{2x} + 2x$`
+   ],
    res:R`$f'(x) = 6x^2 + \frac{4}{x^2} + \frac{3}{x}$, $g'(x) = (1 + 2x)e^{2x}$.`},
   {tool:"derivacia", ask:R`Practise: $g(x) = x\,e^{2x}$. Check the hand result $(1 + 2x)e^{2x}$ against the slopes.`,
    take:R`the slopes match; at $x = -\frac{1}{2}$ the tangent is horizontal, where $1 + 2x = 0$.`,
@@ -29,6 +35,12 @@ THEORY.c41 = {
      ["Point.", R`f(3) = 9 - 12 + 1 = -2`],
      ["Slope.", R`f'(x) = 2x - 4,\quad f'(3) = 2`],
      ["Tangent.", R`y = 2(x - 3) - 2 = 2x - 8`]
+   ],
+   opts:[
+     "$y = 2x - 8$",
+     "$y = 2x - 2$",
+     "$y = -2x + 4$",
+     "$y = 2x + 8$"
    ],
    res:R`$y = 2x - 8$.`},
   {warn:R`Without CAS, a missed inner derivative is the most common loss: $(e^{2x})' = 2e^{2x}$, $\big((3x - 1)^4\big)' = 12(3x - 1)^3$.`}
@@ -42,11 +54,18 @@ THEORY.c41 = {
      ["Divide by 2 and factorise.", R`x^2 - 4x + 3 = (x - 1)(x - 3) = 0 \Rightarrow x = 1 \vee x = 3`],
      [R`Product: $e^x \neq 0$.`, R`x = 0 \vee x = 3`]
    ],
+   ans:[1, 3, 0, 3], ord:true,
    res:"x = 1 or 3; x = 0 or 3."},
   {ex:R`Solve $3e^{2x} = 12$ and $\ln(x + 1) = 2$.`,
    steps:[
      ["Isolate and take ln.", R`e^{2x} = 4 \Rightarrow 2x = \ln 4 \Rightarrow x = \tfrac{1}{2}\ln 4 = \ln 2`],
      ["Exponentiate.", R`x + 1 = e^2 \Rightarrow x = e^2 - 1`]
+   ],
+   opts:[
+     R`$x = \ln 2$; $x = e^2 - 1$`,
+     R`$x = \ln 4$; $x = e^2 + 1$`,
+     R`$x = \frac{\ln 4}{3}$; $x = e^2$`,
+     R`$x = 2$; $x = \ln 2 - 1$`
    ],
    res:R`$x = \ln 2$; $x = e^2 - 1$ (leave exact answers without a calculator).`},
   {warn:R`Without a calculator, leave answers exact: $\ln 2$, $\sqrt{5}$, $e^2 - 1$. Do not try to give decimals unless the task asks and the numbers are easy.`}
@@ -59,6 +78,12 @@ THEORY.c41 = {
    steps:[
      ["Antiderivative.", R`\big[x^3 - x^2 + x\big]_0^2 = 8 - 4 + 2 = 6`],
      ["Exponential.", R`\left[\tfrac{1}{2}e^{2x}\right]_0^1 = \tfrac{1}{2}(e^2 - 1)`]
+   ],
+   opts:[
+     R`$6$ and $\frac{1}{2}(e^2 - 1)$`,
+     "$8$ and $e^2 - 1$",
+     R`$6$ and $\frac{1}{2}e^2$`,
+     "$10$ and $2(e^2 - 1)$"
    ],
    res:R`$6$ and $\frac{1}{2}(e^2 - 1)$.`},
   {ex:R`Find the area between $f(x) = 4 - x^2$ and the $x$-axis.`,

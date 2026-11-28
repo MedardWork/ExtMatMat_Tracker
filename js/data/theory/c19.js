@@ -23,6 +23,12 @@ THEORY.c19 = {
      ["Swap and change the sign of the first.", R`\hat{a} = (-2, 3)`],
      ["Check.", R`\vec a \cdot \hat{a} = 3 \cdot (-2) + 2 \cdot 3 = 0`]
    ],
+   opts:[
+     "$(-2, 3)$",
+     "$(-3, 2)$",
+     "$(2, 3)$",
+     "$(3, -2)$"
+   ],
    res:R`$\hat{a} = (-2, 3)$.`},
   {ex:R`Find $t$ so that $(t, 4)$ is perpendicular to $(2, -3)$.`,
    steps:[
@@ -57,6 +63,11 @@ THEORY.c19 = {
   {ex:R`Are $\vec a = (6, -4)$ and $\vec b = (-3, 2)$ parallel?`,
    steps:[
      ["Determinant.", R`\det(\vec a, \vec b) = 6 \cdot 2 - (-4) \cdot (-3) = 12 - 12 = 0`]
+   ],
+   opts:[
+     R`Yes, $\vec a = -2\vec b$`,
+     R`Yes, $\vec a = 2\vec b$`,
+     "No"
    ],
    res:R`Yes, $\vec a = -2\vec b$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Drag the end of $\vec v$ so that the parallelogram has area 10.`,

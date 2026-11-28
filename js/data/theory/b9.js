@@ -124,6 +124,12 @@ THEORY.b9 = {
      ["Vynásob dvomi.", R`-2 \leq 2 \sin x \leq 2`],
      ["Pripočítaj 3.", R`1 \leq 3 + 2 \sin x \leq 5`]
    ],
+   opts:[
+     R`$\langle 1;\ 5 \rangle$`,
+     R`$\langle -1;\ 1 \rangle$`,
+     R`$\langle 3;\ 5 \rangle$`,
+     R`$\langle -2;\ 2 \rangle$`
+   ],
    res:R`$H(f) = \langle 1;\ 5 \rangle$`},
   {tool:"graf", kind:"uloha", ask:R`Posuň graf $y = \sin x + \vd{d}$ tak, aby mal obor hodnôt $\langle 1;\ 3 \rangle$. Os $x$ je v stupňoch.`,
    hint:R`Bez posunu je obor $\langle -1;\ 1 \rangle$. Obe hranice musia stúpnuť o rovnaké číslo.`,
@@ -162,6 +168,12 @@ THEORY.b9 = {
    steps:[
      [R`Perióda závisí len od čísla pri $x$.`, R`p = \frac{2\pi}{4} = \frac{\pi}{2}`],
      [R`$\sin 4x \in \langle -1;\ 1 \rangle$, vynásob 3 a pripočítaj 1.`, R`-3 + 1 \leq f(x) \leq 3 + 1`]
+   ],
+   opts:[
+     R`$p = \frac{\pi}{2}$, $H(f) = \langle -2;\ 4 \rangle$`,
+     R`$p = 8\pi$, $H(f) = \langle -2;\ 4 \rangle$`,
+     R`$p = \frac{\pi}{2}$, $H(f) = \langle -3;\ 3 \rangle$`,
+     R`$p = 2\pi$, $H(f) = \langle 0;\ 4 \rangle$`
    ],
    res:R`$p = \dfrac{\pi}{2}$, $H(f) = \langle -2;\ 4 \rangle$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{b}$ tak, aby mala funkcia $y = \cos(bx)$ periódu $120^\circ$.`,

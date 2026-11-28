@@ -52,6 +52,12 @@ THEORY.a29 = {
      ["Prvý.", R`7^2 + 24^2 = 49 + 576 = 625 = 25^2`],
      ["Druhý.", R`5^2 + 6^2 = 61 < 64 = 8^2`]
    ],
+   opts:[
+     "Prvý pravouhlý, druhý tupouhlý",
+     "Oba pravouhlé",
+     "Prvý pravouhlý, druhý ostrouhlý",
+     "Ani jeden nie je pravouhlý"
+   ],
    res:"Prvý je pravouhlý, druhý tupouhlý."},
   R`Trojice celých čísel, ktoré spĺňajú Pytagorovu vetu, sa volajú **pytagorejské**: $3, 4, 5$; $5, 12, 13$; $8, 15, 17$; $7, 24, 25$ a ich násobky ($6, 8, 10$…).`,
   {tool:"pytagoras", kind:"uloha", ask:R`Strany $a = 5$ a $b = 12$. Nastav $\vd{c}$ tak, aby bol trojuholník pravouhlý.`,

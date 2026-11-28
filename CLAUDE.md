@@ -194,9 +194,16 @@ answer), changeable afterwards; "Skúsiť znova" hides it again (undo in the toa
   Editing an example's task or result gives it a new key (it starts again). STATE_V stays 4.
 - Shown: "n z m riešených príkladov spravených" under the theory head, `done/all` per subtopic in the side list, "n príkladov ✓"
   on the Teória tab.
-- A block can override the reading: `ans:[numbers]` (`ord:true` = in this order) or `ans:false`. `node dev/excheck.js`
-  (`LIST=1` checked ones with their numbers, `LIST=2` the rest) lists them; run it after writing examples and look at new
-  lines: numbers that repeat the task (`f(x) = 7 pre x = 3`) need an `ans`. In `res`, bold numbers win over the plain text.
+- A block can override the reading: `ans:[numbers]` (`ord:true` = in this order, `exact:true` = no rounding) or `ans:false`.
+  `node dev/excheck.js` (`LIST=1` checked ones with their numbers, `LIST=2` the hand-marked rest, `LIST=3` choices) lists them;
+  run it after writing examples and look at new lines: numbers that repeat the task (`f(x) = 7 pre x = 3`) need an `ans`.
+  In `res`, bold numbers win over the plain text.
+- **A choice** (the person, same day: "where a choice makes sense, a choice; where a number, a number"): `opts:["right", "wrong", …]`,
+  the **first is right**, shown shuffled per example key (`exOrder`). A wrong click is struck through, the right one at the
+  first try = ✓, later = ½. Options are Markdown with `$…$`. Every example whose answer is not a plain number has one
+  (interval, set, equation, yes/no, which formula…), unless it is a proof, construction or table (marked by the reader).
+  After 2026-11-28: 420 checked as numbers, 228 choices, 28 by the reader. Every new example gets `opts` or a numeric `res`.
+  `mathcheck` does not read `opts` (the wrong options are wrong on purpose).
 
 ### Topic tests (2026-11-21)
 

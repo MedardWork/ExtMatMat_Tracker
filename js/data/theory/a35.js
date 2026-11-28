@@ -102,6 +102,12 @@ THEORY.a35 = {
    steps:[
      [R`Vonkajší uhol $30^\circ$, vonkajšie uhly majú súčet $360^\circ$.`, R`n = \frac{360^\circ}{30^\circ} = 12`]
    ],
+   opts:[
+     "Dvanásťuholník",
+     "Desaťuholník",
+     "Osemuholník",
+     "Pätnásťuholník"
+   ],
    res:"Dvanásťuholník."},
   {tool:"utvary", kind:"uloha", ask:R`Nastav počet strán tak, aby mal mnohouholník 20 uhlopriečok.`,
    hint:R`$\frac{n(n - 3)}{2} = 20$, teda $n(n - 3) = 40$.`,

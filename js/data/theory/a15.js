@@ -44,11 +44,23 @@ THEORY.a15 = {
      ["Druhá.", R`D = 16 - 16 = 0`],
      ["Tretia.", R`D = 16 - 20 = -4 < 0`]
    ],
+   opts:[
+     "Dva, jeden a žiadny",
+     "Dva, dva a jeden",
+     "Dva, jeden a jeden",
+     "Jeden, jeden a žiadny"
+   ],
    res:"Dva, jeden a žiadny."},
   {ex:R`Pre aké $m$ má rovnica $x^2 + mx + 4 = 0$ dva rôzne korene?`,
    steps:[
      ["Podmienka.", R`D = m^2 - 16 > 0`],
      [R`$m^2 > 16$.`, R`|m| > 4`]
+   ],
+   opts:[
+     R`$m \in (-\infty;\ -4) \cup (4;\ \infty)$`,
+     R`$m \in (-4;\ 4)$`,
+     R`$m \in (4;\ \infty)$`,
+     R`$m \in (-\infty;\ -2) \cup (2;\ \infty)$`
    ],
    res:R`$m \in (-\infty;\ -4) \cup (4;\ \infty)$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vd{c}$ tak, aby mala rovnica $x^2 - 6x + c = 0$ práve jeden koreň.`,
@@ -76,11 +88,18 @@ THEORY.a15 = {
      ["Vzorec.", R`x_{1,2} = \frac{3 \pm 5}{4}`],
      ["Dva korene.", R`x_1 = 2,\quad x_2 = -\frac{1}{2}`]
    ],
+   ans:[-0.5, 2],
    res:R`$x \in \left\{-\dfrac{1}{2};\ 2\right\}$`},
   {ex:R`Vyrieš $x^2 + 2x - 1 = 0$ a $-x^2 + x + 6 = 0$.`,
    steps:[
      [R`$D = 4 + 4 = 8$, $\sqrt{8} = 2\sqrt{2}$.`, R`x_{1,2} = \frac{-2 \pm 2\sqrt{2}}{2} = -1 \pm \sqrt{2}`],
      [R`Druhú vynásob $-1$, aby bolo $a$ kladné.`, R`x^2 - x - 6 = 0,\quad D = 25,\quad x = \frac{1 \pm 5}{2}`]
+   ],
+   opts:[
+     R`$-1 \pm \sqrt{2}$ a $\{-2;\ 3\}$`,
+     R`$1 \pm \sqrt{2}$ a $\{-3;\ 2\}$`,
+     R`$-1 \pm \sqrt{2}$ a $\{-3;\ 2\}$`,
+     R`$-2 \pm \sqrt{2}$ a $\{-2;\ 3\}$`
    ],
    res:R`$-1 \pm \sqrt{2}$ a $\{-2;\ 3\}$.`},
   {tool:"graf", kind:"uloha", ask:R`Rovnica $x^2 + bx + 3 = 0$. Nastav $\vb{b}$ tak, aby mala korene 1 a 3.`,
@@ -108,6 +127,12 @@ THEORY.a15 = {
      ["Druhá.", R`x^2 = -9 \text{ nemá riešenie}`],
      ["Tretia: vyber $x$.", R`x(5x - 3) = 0 \;\Rightarrow\; x = 0 \vee x = \frac{3}{5}`]
    ],
+   opts:[
+     R`$\{\pm 2\}$; $\emptyset$; $\left\{0;\ \frac{3}{5}\right\}$`,
+     R`$\{2\}$; $\{\pm 3\}$; $\left\{\frac{3}{5}\right\}$`,
+     R`$\{\pm 2\}$; $\{\pm 3\}$; $\left\{0;\ \frac{5}{3}\right\}$`,
+     R`$\{\pm 4\}$; $\emptyset$; $\left\{0;\ \frac{3}{5}\right\}$`
+   ],
    res:R`$\{\pm 2\}$; $\emptyset$; $\left\{0;\ \frac{3}{5}\right\}$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vb{b}$ tak, aby mala rovnica $x^2 + bx = 0$ korene 0 a 3.`,
    hint:R`$x(x + b) = 0$, druhý koreň je $-b$.`,
@@ -126,6 +151,7 @@ THEORY.a15 = {
      ["Dve čísla so súčinom 12 a súčtom 7.", R`3 \cdot 4 = 12,\quad 3 + 4 = 7`],
      ["Rozklad.", R`(x - 3)(x - 4) = 0`]
    ],
+   ans:[3, 4],
    res:R`$x \in \{3;\ 4\}$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{m}$ a $\vb{n}$ tak, aby sa graf $y = (x - m)(x - n)$ zhodoval s čiarkovaným grafom $y = x^2 - 5x + 6$.`,
    hint:R`Dve čísla so súčinom 6 a súčtom 5.`,
@@ -143,12 +169,19 @@ THEORY.a15 = {
      ["Osamostatni štvorec.", R`(x - 2)^2 = 5`],
      ["Odmocni, dve možnosti.", R`x - 2 = \pm\sqrt{5} \;\Rightarrow\; x = 2 \pm \sqrt{5}`]
    ],
+   opts:[
+     R`$x = 2 \pm \sqrt{5}$`,
+     R`$x = -2 \pm \sqrt{5}$`,
+     R`$x = 2 \pm \sqrt{3}$`,
+     R`$x = 4 \pm \sqrt{5}$`
+   ],
    res:R`$x = 2 \pm \sqrt{5}$`},
   {ex:R`Vyrieš $x^4 - 5x^2 + 4 = 0$.`,
    steps:[
      [R`Substitúcia $t = x^2$.`, R`t^2 - 5t + 4 = 0 \;\Rightarrow\; (t - 1)(t - 4) = 0`],
      [R`Späť: $x^2 = 1$ alebo $x^2 = 4$.`, R`x = \pm 1,\quad x = \pm 2`]
    ],
+   ans:[-2, -1, 1, 2],
    res:R`Štyri korene $\{-2;\ -1;\ 1;\ 2\}$.`},
   {warn:R`Pri odmocnení $(x - 2)^2 = 5$ nezabudni na obe znamienka: $x - 2 = \pm\sqrt{5}$. Bez mínusu stratíš jeden koreň.`}
 ]

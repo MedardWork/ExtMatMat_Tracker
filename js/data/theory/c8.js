@@ -23,6 +23,12 @@ THEORY.c8 = {
      [R`$x^3$ has derivative $3x^2$, and $2x$ has derivative 2.`, R`F(x) = x^3 + 2x + C`],
      ["Check by differentiating.", R`F'(x) = 3x^2 + 2 = f(x)`]
    ],
+   opts:[
+     "$x^3 + 2x + C$",
+     "$6x + C$",
+     "$x^3 + 2 + C$",
+     "$3x^3 + 2x + C$"
+   ],
    res:R`$F(x) = x^3 + 2x + C$.`},
   {tool:"graf", kind:"uloha", ask:R`Choose $C$ so that the antiderivative $F(x) = \frac{x^2}{2} + C$ passes through the point $[2, 5]$.`,
    hint:"F(2) = 2 + C = 5.",
@@ -33,6 +39,12 @@ THEORY.c8 = {
    steps:[
      ["All antiderivatives.", R`F(x) = x^2 + C`],
      ["Condition.", R`F(1) = 1 + C = 4 \Rightarrow C = 3`]
+   ],
+   opts:[
+     "$x^2 + 3$",
+     "$x^2 + 4$",
+     "$x^2$",
+     "$2x^2 + 2$"
    ],
    res:R`$F(x) = x^2 + 3$.`},
   {warn:R`Always check an antiderivative by differentiating it. That is quicker than the integration and catches most mistakes (a wrong factor, a wrong sign).`}
@@ -49,11 +61,23 @@ THEORY.c8 = {
      ["Term by term.", R`\frac{4x^4}{4} - \frac{6x^2}{2} + x + C = x^4 - 3x^2 + x + C`],
      [R`Powers: $\sqrt{x} = x^{1/2}$, $\frac{1}{x^2} = x^{-2}$.`, R`\frac{x^{3/2}}{3/2} + \frac{x^{-1}}{-1} + C = \tfrac{2}{3}x\sqrt{x} - \frac{1}{x} + C`]
    ],
+   opts:[
+     R`$x^4 - 3x^2 + x + C$ and $\frac{2}{3}x\sqrt{x} - \frac{1}{x} + C$`,
+     R`$x^4 - 6x^2 + x + C$ and $\frac{2}{3}x\sqrt{x} + \frac{1}{x} + C$`,
+     R`$12x^2 - 6 + C$ and $\frac{1}{2\sqrt{x}} - \frac{2}{x^3} + C$`,
+     R`$x^4 - 3x^2 + x + C$ and $\frac{3}{2}x\sqrt{x} - \frac{1}{x} + C$`
+   ],
    res:R`$x^4 - 3x^2 + x + C$ and $\frac{2}{3}x\sqrt{x} - \frac{1}{x} + C$.`},
   {ex:R`Find $\int e^{2x}\,dx$ and $\int 3\cos x\,dx$.`,
    steps:[
      [R`$k = 2$.`, R`\tfrac{1}{2}e^{2x} + C`],
      ["Constant factor.", R`3\sin x + C`]
+   ],
+   opts:[
+     R`$\frac{1}{2}e^{2x} + C$ and $3\sin x + C$`,
+     R`$2e^{2x} + C$ and $3\sin x + C$`,
+     R`$\frac{1}{2}e^{2x} + C$ and $-3\sin x + C$`,
+     R`$e^{2x} + C$ and $-3\cos x + C$`
    ],
    res:R`$\frac{1}{2}e^{2x} + C$ and $3\sin x + C$.`},
   {warn:R`$\int \frac{1}{x}\,dx$ is not $\frac{x^0}{0}$: the power rule fails for $n = -1$, and the answer is $\ln|x|$. Also, $\int \sin x\,dx = -\cos x$, with a minus.`}

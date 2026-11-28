@@ -28,6 +28,7 @@ THEORY.a42 = {
      ["Kontrola súčtu.", R`12 + 28 + 36 + 16 + 8 = 100`],
      ["Priemer: každú známku krát jej početnosť ([[b40]]).", R`\bar{x} = \frac{1 \cdot 3 + 2 \cdot 7 + 3 \cdot 9 + 4 \cdot 4 + 5 \cdot 2}{25} = \frac{70}{25} = 2{,}8`]
    ],
+   ans:[12, 28, 36, 16, 8, 2.8], ord:true,
    res:"12 %, 28 %, 36 %, 16 %, 8 %; priemer 2,8."},
   {tool:"histogram", kind:"uloha", ask:R`Ťahaním stĺpcov nastav tabuľku: jednotku má 4 žiakov, dvojku 6, trojku 8, štvorku 2, päťku nikto.`,
    hint:"Ťahaj vrch každého stĺpca, kým nie je na správnej výške.",
@@ -53,6 +54,7 @@ THEORY.a42 = {
      [R`Trieda $\langle 180;\ 190)$: 183, 188.`, R`2`],
      ["Kontrola.", R`2 + 7 + 9 + 2 = 20`]
    ],
+   ans:[2, 7, 9, 2], ord:true,
    res:"Početnosti tried 2, 7, 9, 2. Najviac žiakov meria od 170 do 180 cm."},
   {tool:"histogram", ask:R`Zapni polygón početností: lomená čiara cez stredy vrchov stĺpcov.`,
    take:R`polygón ukazuje tvar rozdelenia rovnako ako histogram, ale dá sa doňho nakresliť aj druhý súbor na porovnanie.`,
@@ -110,6 +112,7 @@ THEORY.a42 = {
      ["Skutočné hodnoty.", R`920 \to 960`],
      ["Percentuálna zmena.", R`\frac{960 - 920}{920} \cdot 100\,\% \doteq 4{,}3\,\%`]
    ],
+   ans:[4.3478],
    res:"Len asi o 4,3 %. Stĺpce nad osou začínajúcou na 900 sú 20 a 60 vysoké, preto rozdiel vyzerá trojnásobný."},
   {warn:R`Os, ktorá nezačína nulou, zveličuje rozdiely. Výšky stĺpcov vtedy nemôžeš porovnávať pomerom, vždy čítaj čísla na osi.`}
 ]

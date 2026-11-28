@@ -38,6 +38,7 @@ THEORY.b19 = {
      ["Dosaď do vzorca.", R`(4 - 1)^2 + (y - 2)^2 = 25 \;\Rightarrow\; (y - 2)^2 = 16`],
      ["Dve možnosti.", R`y - 2 = \pm 4 \;\Rightarrow\; y = 6 \vee y = -2`]
    ],
+   ans:[6, -2],
    res:R`$y = 6$ alebo $y = -2$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Bod $A = [-3;\ -1]$ je pevný. Presuň $B$ tak, aby bola vzdialenosť $|AB| = 5$ a $B$ neležal na rovnakej vodorovnej ani zvislej priamke ako $A$.`,
    hint:R`Rozdiely súradníc 3 a 4 (v ľubovoľnom poradí a so znamienkami).`,

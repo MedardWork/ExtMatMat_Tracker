@@ -35,12 +35,19 @@ THEORY.a5 = {
      ["18 je deliteľné 3 aj 9.", R`3 \mid 7\,452,\quad 9 \mid 7\,452`],
      ["Posledné dvojčíslie 52 je deliteľné 4. Číslo je párne a deliteľné 3, teda aj 6.", R`4 \mid 7\,452,\quad 6 \mid 7\,452`]
    ],
+   opts:[
+     "Áno, všetkými štyrmi",
+     "Len 3 a 9",
+     "Len 3, 4 a 6",
+     "Len 4"
+   ],
    res:"Áno, všetkými štyrmi."},
   {ex:R`Akú číslicu treba doplniť za $x$, aby bolo číslo $5x8$ deliteľné deviatimi?`,
    steps:[
      ["Ciferný súčet.", R`5 + x + 8 = 13 + x`],
      [R`Najbližší násobok 9 je 18 (27 by potrebovalo $x = 14$).`, R`13 + x = 18 \;\Rightarrow\; x = 5`]
    ],
+   ans:[5],
    res:R`$x = 5$, číslo $558 = 9 \cdot 62$.`},
   {tool:"rozklad", kind:"uloha", ask:R`Nastav najmenšie trojciferné číslo, ktoré je deliteľné 2, 3 aj 5.`,
    hint:R`Je to násobok $2 \cdot 3 \cdot 5 = 30$.`,
@@ -61,7 +68,13 @@ THEORY.a5 = {
      [R`$\sqrt{97} \doteq 9{,}8$. Skús 2, 3, 5, 7: žiadne nedelí.`, R`97 \text{ je prvočíslo}`],
      [R`$\sqrt{221} \doteq 14{,}9$. Skús 2, 3, 5, 7, 11, 13.`, R`221 = 13 \cdot 17`]
    ],
-   res:"97 je prvočíslo, 221 je zložené.", ans:false},
+   opts:[
+     "97 je prvočíslo, 221 je zložené",
+     "Obe sú prvočísla",
+     "97 je zložené, 221 je prvočíslo",
+     "Obe sú zložené"
+   ],
+   res:"97 je prvočíslo, 221 je zložené."},
   {tool:"rozklad", kind:"uloha", ask:R`Nastav najmenšie prvočíslo väčšie než 100.`,
    hint:R`101: $\sqrt{101} \doteq 10$, skús 2, 3, 5, 7.`,
    goal:P => P.a === 101,
@@ -81,6 +94,7 @@ THEORY.a5 = {
      ["Deliteľmi boli 2, 2, 2, 3, 3, 5.", R`360 = 2^3 \cdot 3^2 \cdot 5`],
      ["Počet deliteľov.", R`(3 + 1)(2 + 1)(1 + 1) = 24`]
    ],
+   ans:[24],
    res:R`$360 = 2^3 \cdot 3^2 \cdot 5$, má 24 deliteľov.`},
   {tool:"rozklad", kind:"uloha", ask:R`Nastav číslo, ktorého prvočíselný rozklad je $2^2 \cdot 3 \cdot 5^2$.`,
    hint:R`$4 \cdot 3 \cdot 25$.`,
@@ -149,6 +163,7 @@ THEORY.a5 = {
      ["Počet kytíc musí deliť 48 aj 36, a má byť najväčší.", R`D(48, 36) = 12`],
      ["Ruže v jednej kytici.", R`48 : 12 = 4,\quad 36 : 12 = 3`]
    ],
+   ans:[12, 4, 3], ord:true,
    res:"12 kytíc, v každej 4 červené a 3 biele ruže."},
   {tool:"rozklad", ask:R`Pre úlohu s ružami: prečo $D$, a nie $n$?`,
    take:R`počet kytíc delí počet ruží, je menší než 48 aj 36. Spoločný násobok by bol väčší než počet ruží, ktoré máme.`,
@@ -158,13 +173,20 @@ THEORY.a5 = {
      ["Čas musí byť násobkom 12 aj 18, najmenší.", R`n(12, 18) = 36`],
      ["Pripočítaj k 8:00.", R`8{:}00 + 36 \text{ min} = 8{:}36`]
    ],
+   opts:[
+     "O 8:36",
+     "O 8:30",
+     "O 8:06",
+     "O 9:12"
+   ],
    res:"O 8:36."},
   {ex:R`Podlahu s rozmermi $360 \times 240$ cm treba pokryť rovnakými štvorcovými dlaždicami bez rezania. Aké najväčšie dlaždice sa dajú použiť a koľko ich treba?`,
    steps:[
      ["Strana dlaždice delí obe dĺžky.", R`D(360, 240) = 120`],
      ["Počet dlaždíc.", R`\frac{360}{120} \cdot \frac{240}{120} = 3 \cdot 2 = 6`]
    ],
-   res:"Dlaždice $120 \\times 120$ cm, treba ich 6.", ans:false},
+   ans:[120, 6], ord:true,
+   res:"Dlaždice $120 \\times 120$ cm, treba ich 6."},
   {tool:"rozklad", kind:"uloha", ask:R`Linka A chodí každých 12 minút. Nastav interval linky B (v minútach, iný než 60), aby sa obe linky prvýkrát znova stretli po 60 minútach.`,
    hint:R`Potrebuješ $n(12, b) = 60$. V $b$ musí byť päťka.`,
    goal:P => P.b !== 60 && lcm(12, P.b) === 60,

@@ -25,6 +25,12 @@ THEORY.c31 = {
      ["Start value.", R`b = \frac{12}{2^2} = 3`],
      ["Base e.", R`k = \ln 2 \approx 0{,}693:\quad f(x) = 3e^{0{,}693x}`]
    ],
+   opts:[
+     R`$f(x) = 3 \cdot 2^x = 3e^{0{,}693x}$`,
+     R`$f(x) = 2 \cdot 3^x = 2e^{1{,}099x}$`,
+     R`$f(x) = 3 \cdot 2^x = 3e^{2x}$`,
+     R`$f(x) = 1{,}5 \cdot 2^x$`
+   ],
    res:R`$f(x) = 3 \cdot 2^x = 3e^{0{,}693x}$.`},
   {tool:"graf", kind:"uloha", ask:R`Set $b$ and $a$ so that the graph passes through both marked points $[0;\ 2]$ and $[2;\ 8]$.`,
    hint:"b = f(0) = 2, then a² = 8/2 = 4.",

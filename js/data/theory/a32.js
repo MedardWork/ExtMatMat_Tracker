@@ -28,6 +28,12 @@ THEORY.a32 = {
      [R`b) $\alpha$, $\beta$ priliehajú k strane $c$.`, R`\text{usu}`],
      [R`c) $\beta$ leží oproti $b$, ktorá je väčšia.`, R`\text{Ssu}`]
    ],
+   opts:[
+     "a) sus, b) usu, c) Ssu",
+     "a) sss, b) usu, c) sus",
+     "a) sus, b) sus, c) Ssu",
+     "a) Ssu, b) usu, c) sus"
+   ],
    res:"sus, usu, Ssu."},
   {ex:R`Dokáž, že uhlopriečka rozdelí rovnobežník na dva zhodné trojuholníky.`,
    steps:[

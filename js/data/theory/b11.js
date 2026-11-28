@@ -38,17 +38,35 @@ THEORY.b11 = {
      [R`Z tabuľky: sínus $\frac{1}{2}$ má uhol $\frac{\pi}{6}$.`, R`x_1 = \frac{\pi}{6}`],
      [R`Druhé riešenie je zrkadlový bod v II. kvadrante.`, R`x_2 = \pi - \frac{\pi}{6} = \frac{5\pi}{6}`]
    ],
+   opts:[
+     R`$\frac{\pi}{6}$ a $\frac{5\pi}{6}$`,
+     R`$\frac{\pi}{6}$ a $\frac{7\pi}{6}$`,
+     R`$\frac{\pi}{3}$ a $\frac{2\pi}{3}$`,
+     R`len $\frac{\pi}{6}$`
+   ],
    res:R`$x \in \left\{\dfrac{\pi}{6};\ \dfrac{5\pi}{6}\right\}$, čiže $30^\circ$ a $150^\circ$.`},
   {ex:R`Vyrieš $\cos x = -\dfrac{\sqrt{2}}{2}$ v intervale $\langle 0;\ 2\pi)$.`,
    steps:[
      [R`Kosínus $\frac{\sqrt{2}}{2}$ má $\frac{\pi}{4}$. Záporný kosínus je v II. a III. kvadrante.`, R`x_1 = \pi - \frac{\pi}{4} = \frac{3\pi}{4}`],
      [R`Druhé riešenie podľa vzorca $2\pi - x_1$.`, R`x_2 = 2\pi - \frac{3\pi}{4} = \frac{5\pi}{4}`]
    ],
+   opts:[
+     R`$\frac{3\pi}{4}$ a $\frac{5\pi}{4}$`,
+     R`$\frac{\pi}{4}$ a $\frac{7\pi}{4}$`,
+     R`$\frac{3\pi}{4}$ a $\frac{7\pi}{4}$`,
+     R`$\frac{5\pi}{4}$ a $\frac{7\pi}{4}$`
+   ],
    res:R`$x \in \left\{\dfrac{3\pi}{4};\ \dfrac{5\pi}{4}\right\}$, čiže $135^\circ$ a $225^\circ$.`},
   {ex:R`Vyrieš $2 \sin x + 3 = 0$.`,
    steps:[
      [R`Osamostatni $\sin x$.`, R`\sin x = -\frac{3}{2}`],
      [R`Sínus nikdy nie je menší než $-1$.`, R`-\frac{3}{2} < -1`]
+   ],
+   opts:[
+     "Nemá riešenie",
+     R`$x = -\frac{\pi}{2} + 2k\pi$`,
+     R`$x = \frac{3\pi}{2}$`,
+     "Nekonečne veľa riešení"
    ],
    res:"Rovnica nemá riešenie."},
   {tool:"kruznica", kind:"uloha", ask:R`Nastav $\vc{c}$ tak, aby rovnica $\sin x = c$ mala v $\langle 0^\circ;\ 360^\circ)$ **práve jedno** riešenie.`,
@@ -71,11 +89,23 @@ THEORY.b11 = {
      [R`V jednej perióde: $\frac{\pi}{3}$ a $2\pi - \frac{\pi}{3} = \frac{5\pi}{3}$, čo je to isté ako $-\frac{\pi}{3}$.`, R`x_1 = \frac{\pi}{3},\quad x_2 = -\frac{\pi}{3}`],
      ["Pripočítaj periódu.", R`x = \pm\frac{\pi}{3} + 2k\pi,\quad k \in \mathbb{Z}`]
    ],
+   opts:[
+     R`$x = \pm\frac{\pi}{3} + 2k\pi$`,
+     R`$x = \frac{\pi}{3} + k\pi$`,
+     R`$x = \pm\frac{\pi}{6} + 2k\pi$`,
+     R`$x = \frac{\pi}{3} + 2k\pi$`
+   ],
    res:R`$x = \pm\dfrac{\pi}{3} + 2k\pi$, $k \in \mathbb{Z}$.`},
   {ex:R`Vyrieš v $\mathbb{R}$: $\sin 2x = \dfrac{\sqrt{3}}{2}$.`,
    steps:[
      [R`Označ $t = 2x$ a vyrieš $\sin t = \frac{\sqrt{3}}{2}$.`, R`t = \frac{\pi}{3} + 2k\pi \;\vee\; t = \frac{2\pi}{3} + 2k\pi`],
      [R`Vráť sa k $x = \frac{t}{2}$. Vydeľ **všetko**, aj periódu.`, R`x = \frac{\pi}{6} + k\pi \;\vee\; x = \frac{\pi}{3} + k\pi`]
+   ],
+   opts:[
+     R`$\frac{\pi}{6} + k\pi$ alebo $\frac{\pi}{3} + k\pi$`,
+     R`$\frac{\pi}{3} + 2k\pi$ alebo $\frac{2\pi}{3} + 2k\pi$`,
+     R`$\frac{\pi}{6} + 2k\pi$ alebo $\frac{\pi}{3} + 2k\pi$`,
+     R`$\frac{\pi}{6} + k\pi$`
    ],
    res:R`$x = \dfrac{\pi}{6} + k\pi$ alebo $x = \dfrac{\pi}{3} + k\pi$, $k \in \mathbb{Z}$.`},
   {ex:R`Vyrieš v $\mathbb{R}$: $2\cos^2 x - \cos x - 1 = 0$.`,
@@ -84,11 +114,23 @@ THEORY.b11 = {
      [R`Dve hodnoty, obe z $\langle -1;\ 1 \rangle$.`, R`\cos x = 1 \;\vee\; \cos x = -\frac{1}{2}`],
      [R`$\cos x = 1$: špeciálny prípad. $\cos x = -\frac{1}{2}$: $\frac{2\pi}{3}$ a $\frac{4\pi}{3}$.`, R`x = 2k\pi \;\vee\; x = \frac{2\pi}{3} + 2k\pi \;\vee\; x = \frac{4\pi}{3} + 2k\pi`]
    ],
+   opts:[
+     R`$2k\pi$, $\frac{2\pi}{3} + 2k\pi$, $\frac{4\pi}{3} + 2k\pi$`,
+     R`$2k\pi$ a $\frac{\pi}{3} + 2k\pi$`,
+     R`$\pi + 2k\pi$ a $\pm\frac{\pi}{3} + 2k\pi$`,
+     R`$2k\pi$ a $\frac{2\pi}{3} + k\pi$`
+   ],
    res:R`$x = 2k\pi$, $x = \dfrac{2\pi}{3} + 2k\pi$ alebo $x = \dfrac{4\pi}{3} + 2k\pi$, $k \in \mathbb{Z}$.`},
   {ex:R`Vyrieš v $\mathbb{R}$: $\sin x = \cos x$.`,
    steps:[
      [R`Ak by $\cos x = 0$, bol by $\sin x = \pm 1$ a rovnosť by neplatila. Môžeš teda deliť $\cos x$.`, R`\frac{\sin x}{\cos x} = 1 \;\Rightarrow\; \tg x = 1`],
      [R`Tangens má periódu $\pi$.`, R`x = \frac{\pi}{4} + k\pi`]
+   ],
+   opts:[
+     R`$\frac{\pi}{4} + k\pi$`,
+     R`$\frac{\pi}{4} + 2k\pi$`,
+     R`$\pm\frac{\pi}{4} + 2k\pi$`,
+     R`$\frac{\pi}{2} + k\pi$`
    ],
    res:R`$x = \dfrac{\pi}{4} + k\pi$, $k \in \mathbb{Z}$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nastav $\vc{c}$ tak, aby jedným z riešení rovnice $\tg x = c$ bol uhol $135^\circ$. Ktoré ďalšie riešenie potom vidíš?`,
@@ -114,6 +156,12 @@ THEORY.b11 = {
      [R`Prvá skupina: $k = 0$ dá zápornú hodnotu, $k = 1$ už patrí do intervalu.`, R`-\frac{\pi}{6} + 2\pi = \frac{11\pi}{6}`],
      [R`Druhá skupina: $k = 0$.`, R`\frac{7\pi}{6}`]
    ],
+   opts:[
+     R`$\frac{7\pi}{6}$ a $\frac{11\pi}{6}$`,
+     R`$\frac{5\pi}{6}$ a $\frac{7\pi}{6}$`,
+     R`$-\frac{\pi}{6}$ a $\frac{7\pi}{6}$`,
+     R`$\frac{4\pi}{3}$ a $\frac{5\pi}{3}$`
+   ],
    res:R`$x \in \left\{\dfrac{7\pi}{6};\ \dfrac{11\pi}{6}\right\}$, čiže $210^\circ$ a $330^\circ$.`},
   {ex:R`Vyrieš $\cos 2x = 0$ v intervale $\langle 0;\ \pi \rangle$.`,
    steps:[
@@ -127,6 +175,7 @@ THEORY.b11 = {
      [R`$0{,}3$ je medzi $-1$ a $1$, v jednej perióde sú dve riešenia, obe v $(0;\ \pi)$.`, R`x_1 \doteq 0{,}305,\quad x_2 = \pi - x_1 \doteq 2{,}837`],
      [R`Interval $\langle 0;\ 4\pi \rangle$ obsahuje dve celé periódy. Hranice $0$ a $4\pi$ riešením nie sú, lebo $\sin 0 = 0 \neq 0{,}3$.`, R`2 \cdot 2 = 4`]
    ],
+   ans:[4],
    res:"Štyri riešenia."},
   {tool:"kruznica", kind:"uloha", ask:R`Nastav $\vc{c}$ tak, aby jedným z riešení rovnice $\cos x = c$ v $\langle -360^\circ;\ 360^\circ)$ bol uhol $-60^\circ$.`,
    hint:R`Kosínus je párna funkcia: $\cos(-60^\circ) = \cos 60^\circ$.`,
@@ -153,17 +202,35 @@ THEORY.b11 = {
      [R`Hranice z rovnice $\sin x = \frac{1}{2}$.`, R`x_1 = \frac{\pi}{6},\quad x_2 = \frac{5\pi}{6}`],
      [R`Sínus je väčší medzi nimi, na hornom oblúku. Pri $\geq$ hranice patria.`, R`x \in \left\langle \frac{\pi}{6} + 2k\pi;\ \frac{5\pi}{6} + 2k\pi \right\rangle`]
    ],
+   opts:[
+     R`$\left\langle \frac{\pi}{6} + 2k\pi;\ \frac{5\pi}{6} + 2k\pi \right\rangle$`,
+     R`$\left\langle \frac{\pi}{6} + k\pi;\ \frac{5\pi}{6} + k\pi \right\rangle$`,
+     R`$\left\langle \frac{\pi}{3} + 2k\pi;\ \frac{2\pi}{3} + 2k\pi \right\rangle$`,
+     R`$\left\langle -\frac{\pi}{6} + 2k\pi;\ \frac{\pi}{6} + 2k\pi \right\rangle$`
+   ],
    res:R`$x \in \left\langle \dfrac{\pi}{6} + 2k\pi;\ \dfrac{5\pi}{6} + 2k\pi \right\rangle$, $k \in \mathbb{Z}$.`},
   {ex:R`Vyrieš v $\mathbb{R}$: $\cos x < 0$ a $\cos x > \dfrac{\sqrt{2}}{2}$.`,
    steps:[
      [R`Kosínus je záporný vľavo od osi $y$, v II. a III. kvadrante.`, R`\cos x < 0:\ x \in \left(\frac{\pi}{2} + 2k\pi;\ \frac{3\pi}{2} + 2k\pi\right)`],
      [R`$\cos x = \frac{\sqrt{2}}{2}$ pri $\pm\frac{\pi}{4}$. Väčší je na oblúku okolo nuly.`, R`\cos x > \tfrac{\sqrt{2}}{2}:\ x \in \left(-\frac{\pi}{4} + 2k\pi;\ \frac{\pi}{4} + 2k\pi\right)`]
    ],
+   opts:[
+     R`$\left(\frac{\pi}{2} + 2k\pi;\ \frac{3\pi}{2} + 2k\pi\right)$ a $\left(-\frac{\pi}{4} + 2k\pi;\ \frac{\pi}{4} + 2k\pi\right)$`,
+     R`$\left(\frac{\pi}{2} + k\pi;\ \pi + k\pi\right)$ a $\left(-\frac{\pi}{4} + 2k\pi;\ \frac{\pi}{4} + 2k\pi\right)$`,
+     R`$\left(\frac{\pi}{2} + 2k\pi;\ \frac{3\pi}{2} + 2k\pi\right)$ a $\left(\frac{\pi}{4} + 2k\pi;\ \frac{3\pi}{4} + 2k\pi\right)$`,
+     R`$\left(\pi + 2k\pi;\ 2\pi + 2k\pi\right)$ a $\left(-\frac{\pi}{4} + k\pi;\ \frac{\pi}{4} + k\pi\right)$`
+   ],
    res:R`$\left(\dfrac{\pi}{2} + 2k\pi;\ \dfrac{3\pi}{2} + 2k\pi\right)$ a $\left(-\dfrac{\pi}{4} + 2k\pi;\ \dfrac{\pi}{4} + 2k\pi\right)$, $k \in \mathbb{Z}$.`},
   {ex:R`Vyrieš v $\mathbb{R}$: $\tg x \geq 1$.`,
    steps:[
      [R`$\tg x = 1$ pri $\frac{\pi}{4}$. Tangens na vetve $\left(-\frac{\pi}{2};\ \frac{\pi}{2}\right)$ rastie.`, R`\tg x \geq 1 \text{ pre } x \in \left\langle \tfrac{\pi}{4};\ \tfrac{\pi}{2} \right)`],
      [R`Pri $\frac{\pi}{2}$ tangens neexistuje, zátvorka je otvorená. Perióda je $\pi$.`, R`x \in \left\langle \frac{\pi}{4} + k\pi;\ \frac{\pi}{2} + k\pi \right)`]
+   ],
+   opts:[
+     R`$\left\langle \frac{\pi}{4} + k\pi;\ \frac{\pi}{2} + k\pi \right)$`,
+     R`$\left\langle \frac{\pi}{4} + k\pi;\ \frac{\pi}{2} + k\pi \right\rangle$`,
+     R`$\left\langle \frac{\pi}{4} + 2k\pi;\ \frac{3\pi}{4} + 2k\pi \right)$`,
+     R`$\left(-\frac{\pi}{2} + k\pi;\ \frac{\pi}{4} + k\pi \right\rangle$`
    ],
    res:R`$x \in \left\langle \dfrac{\pi}{4} + k\pi;\ \dfrac{\pi}{2} + k\pi \right)$, $k \in \mathbb{Z}$.`},
   {tool:"kruznica", kind:"uloha", ask:R`Nastav $\vc{c}$ tak, aby nerovnica $\sin x < c$ platila v $\langle 0^\circ;\ 360^\circ)$ práve pre $x \in (210^\circ;\ 330^\circ)$.`,

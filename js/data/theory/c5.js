@@ -25,6 +25,12 @@ THEORY.c5 = {
      ["Slope 12.", R`3x^2 = 12 \Rightarrow x = \pm 2`],
      ["Points.", R`[2, 8],\ [-2, -8]`]
    ],
+   opts:[
+     "Slope 3; slope 12 at $[2, 8]$ and $[-2, -8]$",
+     "Slope $-3$; slope 12 only at $[2, 8]$",
+     "Slope 3; slope 12 at $[4, 64]$",
+     "Slope 3; slope 12 at $[2, 8]$ and $[-2, 8]$"
+   ],
    res:R`Slope 3 at $x = -1$; slope 12 at $[2, 8]$ and $[-2, -8]$.`},
   {tool:"derivacia", kind:"uloha", ask:R`$f(x) = x^2 - 3x + 1$. Move $x_0$ to the point where the tangent has slope 1.`,
    hint:"2x − 3 = 1.",
@@ -50,11 +56,23 @@ THEORY.c5 = {
      ["Slope.", R`f'(x) = 2x - 3,\quad f'(2) = 1`],
      ["Tangent.", R`y = 1 \cdot (x - 2) + (-1) = x - 3`]
    ],
+   opts:[
+     "$y = x - 3$",
+     "$y = x - 1$",
+     "$y = -x + 1$",
+     "$y = 2x - 3$"
+   ],
    res:R`$y = x - 3$.`},
   {ex:R`Find the tangents to $f(x) = e^x$ at $x_0 = 0$ and to $g(x) = \ln x$ at $x_0 = 1$.`,
    steps:[
      [R`$f(0) = 1$, $f'(0) = e^0 = 1$.`, R`y = 1 \cdot (x - 0) + 1 = x + 1`],
      [R`$g(1) = 0$, $g'(1) = \frac{1}{1} = 1$.`, R`y = 1 \cdot (x - 1) + 0 = x - 1`]
+   ],
+   opts:[
+     "$y = x + 1$ and $y = x - 1$",
+     "$y = x$ and $y = x$",
+     "$y = x + 1$ and $y = x + 1$",
+     R`$y = ex$ and $y = \frac{x}{e}$`
    ],
    res:R`$y = x + 1$ and $y = x - 1$ (the two graphs are mirror images in $y = x$, so are the tangents).`},
   {ex:R`Find the tangent to $f(x) = x^2$ that is parallel to the line $y = 4x - 1$.`,
@@ -62,6 +80,12 @@ THEORY.c5 = {
      ["Parallel: same slope 4.", R`f'(x) = 2x = 4 \Rightarrow x_0 = 2`],
      ["Point.", R`f(2) = 4`],
      ["Tangent.", R`y = 4(x - 2) + 4 = 4x - 4`]
+   ],
+   opts:[
+     "$y = 4x - 4$",
+     "$y = 4x - 1$",
+     "$y = 4x + 4$",
+     "$y = 2x - 1$"
    ],
    res:R`$y = 4x - 4$.`},
   {tool:"derivacia", kind:"uloha", ask:R`$f(x) = x^2 + 1$. Find a tangent that passes through the origin $[0, 0]$, i.e. whose equation has the constant term 0.`,

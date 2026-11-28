@@ -26,11 +26,18 @@ THEORY.a3 = {
      ["Desatiny: za jednotkou je 4. Tri platné číslice: 3, 1, 4, za nimi 1.", R`3{,}14159 \approx 3{,}1 \qquad 3{,}14159 \approx 3{,}14`],
      ["Platné číslice začínajú štvorkou: 4, 5, za nimi 0.", R`0{,}004\,507 \approx 0{,}0045`]
    ],
+   ans:[38000, 38500, 3.1, 3.14, 0.0045], ord:true, exact:true,
    res:R`$38\,000$; $38\,500$; $3{,}1$; $3{,}14$; $0{,}0045$.`},
   {ex:R`Zaokrúhli $2{,}996$ na stotiny.`,
    steps:[
      ["Za stotinami (9) je 6, zaokrúhľuje sa nahor.", R`2{,}99 + 0{,}01 = 3{,}00`],
      ["Nuly na konci nechaj: ukazujú, že výsledok je presný na stotiny.", R`2{,}996 \approx 3{,}00`]
+   ],
+   opts:[
+     "$3{,}00$",
+     "$3$",
+     "$2{,}99$",
+     "$3{,}0$"
    ],
    res:R`$3{,}00$ (nie $3$).`},
   R`Opačná otázka: ktoré čísla sa zaokrúhlia na $3{,}7$? Všetky, ktoré sú bližšie k $3{,}7$ než k $3{,}6$ alebo $3{,}8$. Na číselnej osi je to interval.`,
@@ -67,6 +74,11 @@ THEORY.a3 = {
    steps:[
      ["Relatívna chyba dĺžky.", R`\frac{0{,}05}{12} \doteq 0{,}0042 = 0{,}42\,\%`],
      ["Relatívna chyba hrúbky.", R`\frac{0{,}5}{2} = 0{,}25 = 25\,\%`]
+   ],
+   opts:[
+     "Meranie dĺžky",
+     "Meranie hrúbky",
+     "Obe sú rovnako presné"
    ],
    res:"Presnejšie je meranie dĺžky, hoci jeho absolútna chyba je stokrát väčšia."},
   {tool:"os", kind:"uloha", ask:R`Výsledok zaokrúhlený na celé čísla je 12. Nastav najväčšiu možnú vzdialenosť $\va{r}$ presnej hodnoty od 12.`,
@@ -107,6 +119,12 @@ THEORY.a3 = {
    steps:[
      ["Čas = dráha : rýchlosť.", R`t = \frac{1{,}5 \cdot 10^8}{3 \cdot 10^5} = 0{,}5 \cdot 10^3 = 500 \text{ s}`],
      ["Na minúty.", R`500 : 60 \doteq 8{,}3 \text{ min}`]
+   ],
+   opts:[
+     "Asi 500 s (8 min 20 s)",
+     "Asi 50 s",
+     "Asi 5 000 s (1 h 23 min)",
+     "Asi $0{,}002$ s"
    ],
    res:"Asi 500 s, čiže približne 8 minút a 20 sekúnd."},
   R`| predpona | giga | mega | kilo | mili | mikro | nano |

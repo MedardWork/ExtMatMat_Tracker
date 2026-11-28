@@ -140,6 +140,12 @@ THEORY.a21 = {
      [R`Dosaď bod $[1;\ 2]$ do $y = 3x + q$.`, R`2 = 3 \cdot 1 + \vb{q} \;\Rightarrow\; \vb{q} = -1`],
      [R`Skúška bodom $[3;\ 8]$.`, R`3 \cdot 3 - 1 = 8 \ \checkmark`]
    ],
+   opts:[
+     "$y = 3x - 1$",
+     "$y = 3x + 1$",
+     "$y = 2x$",
+     R`$y = \frac{1}{3}x + \frac{5}{3}$`
+   ],
    res:"$y = 3x - 1$"},
   {warn:R`V čitateli aj v menovateli odčítavaj v rovnakom poradí. Ak hore počítaš $y_2 - y_1$ a dole $x_1 - x_2$, vyjde smernica s opačným znamienkom.`}
 ],
@@ -157,6 +163,7 @@ THEORY.a21 = {
      ["Zisti, kedy stoja rovnako.", R`0{,}8x + 2 = 0{,}5x + 5 \;\Rightarrow\; 0{,}3x = 3 \;\Rightarrow\; x = 10`],
      ["B má menšiu smernicu, takže za týmto bodom rastie pomalšie.", R`A(10) = \vc{B}(10) = 10\ \text{€}`]
    ],
+   ans:[10],
    res:"Taxi B sa oplatí pri jazdách dlhších ako 10 km."},
   (() => {
     const meet = P => { if(P.ka === P.kb) return NaN; const x = (P.qb - P.qa) / (P.ka - P.kb); return x > 0 && x <= 20 ? round2(x) : NaN; };

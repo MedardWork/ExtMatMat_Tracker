@@ -23,6 +23,7 @@ THEORY.a24 = {
      [R`Pre $x = 0$ je to vždy 1.`, R`2^0 = 1`],
      [R`Pre záporné $x$ delíš dvojkou.`, R`2^{-1} = \tfrac{1}{2},\quad 2^{-2} = \tfrac{1}{4}`]
    ],
+   ans:[0.25, 0.5, 1, 2, 4, 8], ord:true,
    res:R`Každý krok doprava hodnotu zdvojnásobí, každý krok doľava ju zmenší na polovicu:
 
 | $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
@@ -75,12 +76,19 @@ THEORY.a24 = {
      [R`$3^x$ nadobúda všetky kladné hodnoty. Odčítaním 2 sa posunú o 2 nadol.`, R`3^x > 0 \;\Rightarrow\; 3^x - 2 > -2`],
      [R`Priesečník s osou $y$: dosaď $x = 0$.`, R`3^0 - 2 = 1 - 2 = -1`]
    ],
+   opts:[
+     R`$H(f) = (-2;\ \infty)$, priesečník $[0;\ -1]$`,
+     R`$H(f) = (0;\ \infty)$, priesečník $[0;\ 1]$`,
+     R`$H(f) = (-2;\ \infty)$, priesečník $[0;\ -2]$`,
+     R`$H(f) = \langle -2;\ \infty)$, priesečník $[0;\ 1]$`
+   ],
    res:R`$H(f) = (-2;\ \infty)$, priesečník $[0;\ -1]$.`},
   {ex:R`Bez kalkulačky rozhodni, ktoré číslo je väčšie: $0{,}7^5$ alebo $0{,}7^3$.`,
    steps:[
      [R`Základ $0{,}7$ je menší ako 1, funkcia $y = 0{,}7^x$ je klesajúca.`, R`0 < 0{,}7 < 1`],
      ["Pri klesajúcej funkcii patrí väčšiemu exponentu menšia hodnota.", R`5 > 3 \;\Rightarrow\; 0{,}7^5 < 0{,}7^3`]
    ],
+   opts:[R`$0{,}7^3$`, R`$0{,}7^5$`, "Sú rovnaké"],
    res:R`Väčšie je $0{,}7^3$.`},
   {tip:"To, že exponenciálna funkcia je prostá, je základ riešenia exponenciálnych rovníc: keď dostaneš na oboch stranách rovnaký základ, porovnáš exponenty. Viac v téme [[b2]].", label:"Súvislosť"}
 ],

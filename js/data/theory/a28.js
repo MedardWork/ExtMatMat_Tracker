@@ -39,6 +39,7 @@ THEORY.a28 = {
      ["Od vrcholu sú to dve tretiny ťažnice.", R`|AT| = \tfrac{2}{3} \cdot 9 = 6\ \text{cm}`],
      ["Od stredu strany jedna tretina.", R`|TA_1| = \tfrac{1}{3} \cdot 9 = 3\ \text{cm}`]
    ],
+   ans:[6, 3], ord:true,
    res:"Od vrcholu 6 cm, od stredu strany 3 cm."},
   {h:"Ťažisko zo súradníc"},
   "Ak poznáš súradnice vrcholov, ťažisko je ich priemer. Každú súradnicu spriemeruješ zvlášť.",
@@ -117,6 +118,7 @@ THEORY.a28 = {
      ["Obvod.", R`o = 3 + 4 + 5 = 12\ \text{cm}`],
      [R`Pôvodný trojuholník je pravouhlý ($6^2 + 8^2 = 10^2$), jeho obsah je $\tfrac{1}{2} \cdot 6 \cdot 8 = 24$. Priečkový má štvrtinu.`, R`S = \dfrac{24}{4} = 6\ \text{cm}^2`]
    ],
+   ans:[12, 6], ord:true,
    res:R`Obvod 12 cm, obsah $6\ \text{cm}^2$.`},
   {warn:"Nezamieňaj si strednú priečku s ťažnicou. Priečka spája dva stredy strán. Ťažnica spája vrchol so stredom strany."}
 ],

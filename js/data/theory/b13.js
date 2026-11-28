@@ -27,6 +27,7 @@ THEORY.b13 = {
      [R`Hľadáš exponent, na ktorý treba umocniť 2.`, R`\log_2 1 = 0,\quad \log_2 2 = 1,\quad \log_2 4 = 2,\quad \log_2 8 = 3`],
      [R`Pre čísla medzi 0 a 1 vyjde záporný exponent.`, R`\log_2 \tfrac{1}{2} = -1,\quad \log_2 \tfrac{1}{4} = -2`]
    ],
+   ans:[-2, -1, 0, 1, 2, 3], ord:true,
    res:R`Keď sa $x$ zdvojnásobí, hodnota stúpne o 1:
 
 | $x$ | $\tfrac14$ | $\tfrac12$ | $1$ | $2$ | $4$ | $8$ |
@@ -63,6 +64,7 @@ THEORY.b13 = {
      ["Prepíš podľa definície logaritmu.", R`a^2 = 9`],
      [R`Základ musí byť kladný.`, R`a = 3`]
    ],
+   ans:[3],
    res:R`$a = 3$, funkcia je $y = \log_3 x$.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav základ $\va{a}$ tak, aby graf $y = \log_a x$ prechádzal bodom $[4;\ 2]$.`,
    hint:R`Potrebuješ $\log_a 4 = 2$, teda $a^2 = 4$.`,
@@ -77,6 +79,11 @@ THEORY.b13 = {
    steps:[
      [R`Základ $0{,}5$ je menší ako 1, funkcia je klesajúca.`, R`0 < 0{,}5 < 1`],
      ["Väčšiemu číslu patrí menšia hodnota.", R`3 < 5 \;\Rightarrow\; \log_{0{,}5} 3 > \log_{0{,}5} 5`]
+   ],
+   opts:[
+     R`$\log_{0{,}5} 3$`,
+     R`$\log_{0{,}5} 5$`,
+     "Sú rovnaké"
    ],
    res:R`Väčšie je $\log_{0{,}5} 3$.`},
   {warn:R`Logaritmus nuly a záporného čísla neexistuje, ale samotný logaritmus záporný byť môže: $\log_2 \tfrac{1}{8} = -3$. Zakázané je záporné **číslo pod logaritmom**, nie výsledok.`}
@@ -103,6 +110,12 @@ THEORY.b13 = {
      ["Argument musí byť kladný.", R`3 - x > 0`],
      [R`Pripočítaj $x$.`, R`3 > x`]
    ],
+   opts:[
+     R`$(-\infty;\ 3)$`,
+     R`$(3;\ \infty)$`,
+     R`$(-\infty;\ 3 \rangle$`,
+     R`$\mathbb{R} - \{3\}$`
+   ],
    res:R`$D(f) = (-\infty;\ 3)$. Graf je zrkadlovo otočený, asymptota je $x = 3$.`,
    fig:{tool:"graf", cfg:{view:[-7, 2, 5, -3], tick:1, fns:[{f:"log(3-x)", lhs:"f(x)"}],
      show:[{vline:3, color:"b"}, {pt:[2, 0], color:"ink", label:"[2; 0]", at:"bl"}],
@@ -111,6 +124,12 @@ THEORY.b13 = {
    steps:[
      ["Podmienka.", R`x^2 - 4 > 0`],
      [R`Nulové body výrazu sú $\pm 2$. Parabola $x^2 - 4$ je otvorená nahor, kladná je mimo nich.`, R`x < -2 \text{ alebo } x > 2`]
+   ],
+   opts:[
+     R`$(-\infty;\ -2) \cup (2;\ \infty)$`,
+     R`$(2;\ \infty)$`,
+     R`$(-2;\ 2)$`,
+     R`$(4;\ \infty)$`
    ],
    res:R`$D(f) = (-\infty;\ -2) \cup (2;\ \infty)$. Graf má dve oddelené vetvy.`,
    fig:{tool:"graf", cfg:{view:[-6, 2, 6, -3], tick:1, fns:[{f:"log(x^2-4)", lhs:"f(x)"}, GH("x^2-4")],
@@ -165,6 +184,12 @@ THEORY.b13 = {
      ["Podľa definície logaritmu.", R`y = \log_2(x - 1)`],
      [R`Definičný obor inverznej = obor hodnôt pôvodnej. Pôvodná má $H(f) = (1;\ \infty)$.`, R`x - 1 > 0 \;\Rightarrow\; x > 1`]
    ],
+   opts:[
+     R`$f^{-1}(x) = \log_2(x - 1)$, $D = (1;\ \infty)$`,
+     R`$f^{-1}(x) = \log_2 x - 1$, $D = (0;\ \infty)$`,
+     R`$f^{-1}(x) = \log_2(x + 1)$, $D = (-1;\ \infty)$`,
+     R`$f^{-1}(x) = 2^{-x} - 1$, $D = \mathbb{R}$`
+   ],
    res:R`$f^{-1}(x) = \log_2(x - 1)$, $D(f^{-1}) = (1;\ \infty)$.`,
    fig:{tool:"graf", cfg:{view:[-4, 6, 7, -4], tick:1, fns:[{f:"2^x+1", lhs:"f(x)"}, {f:"ln(x-1)/ln(2)", color:"c", lhs:"f^{-1}(x)"}, GH("x")],
      show:[{hline:1, color:"soft"}, {vline:1, color:"soft"}, {pt:[0, 2], color:"a", label:"[0; 2]", at:"tl"}, {pt:[2, 0], color:"c", label:"[2; 0]", at:"br"}],
@@ -174,6 +199,7 @@ THEORY.b13 = {
      [R`Hľadáš exponent, na ktorý treba umocniť 2, aby vyšlo 5. To je presne logaritmus.`, R`x = \log_2 5`],
      ["Na kalkulačke pomocou zmeny základu.", R`x = \dfrac{\log 5}{\log 2} \doteq \dfrac{0{,}699}{0{,}301} \doteq 2{,}32`]
    ],
+   ans:[2.32192809],
    res:R`$x = \log_2 5 \doteq 2{,}32$. Výsledok sedí: $2^2 = 4 < 5 < 8 = 2^3$.`},
   {tool:"graf", kind:"uloha", ask:R`Posúvaj bod $\vd{s}$ po krivke $y = 2^x$. Nájdi ten, ktorého obraz na krivke $y = \log_2 x$ má $x$-ovú súradnicu 8.`,
    hint:R`Obraz bodu $[s;\ 2^s]$ je $[2^s;\ s]$. Potrebuješ $2^s = 8$.`,

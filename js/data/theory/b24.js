@@ -25,11 +25,23 @@ THEORY.b24 = {
      ["Dosaď do vzorca.", R`(x - 2)^2 + (y + 3)^2 = 16`],
      ["Over bod.", R`0 + 16 = 16 \ \checkmark`]
    ],
+   opts:[
+     "$(x - 2)^2 + (y + 3)^2 = 16$, bod na nej leží",
+     "$(x + 2)^2 + (y - 3)^2 = 16$, bod na nej neleží",
+     "$(x - 2)^2 + (y + 3)^2 = 4$, bod na nej neleží",
+     "$(x - 2)^2 + (y - 3)^2 = 16$, bod na nej leží"
+   ],
    res:R`$(x - 2)^2 + (y + 3)^2 = 16$, bod na nej leží.`},
   {ex:R`Napíš rovnicu kružnice s priemerom $AB$, $A\,[-1;\ 2]$, $B\,[5;\ 10]$.`,
    steps:[
      ["Stred je stred úsečky.", R`S = [2;\ 6]`],
      ["Polomer je polovica $|AB|$.", R`|AB| = \sqrt{36 + 64} = 10,\ r = 5`]
+   ],
+   opts:[
+     "$(x - 2)^2 + (y - 6)^2 = 25$",
+     "$(x - 2)^2 + (y - 6)^2 = 100$",
+     "$(x + 1)^2 + (y - 2)^2 = 100$",
+     "$(x - 3)^2 + (y - 4)^2 = 25$"
    ],
    res:R`$(x - 2)^2 + (y - 6)^2 = 25$`},
   {warn:R`Pri $(x + 3)^2$ je súradnica stredu $-3$, nie $3$. A na pravej strane je $r^2$: kružnica $(x - 1)^2 + y^2 = 9$ má polomer 3.`}
@@ -48,6 +60,12 @@ THEORY.b24 = {
    steps:[
      ["Doplň.", R`(x + 1)^2 + (y - 2)^2 = -10 + 1 + 4 = -5`],
      ["Súčet štvorcov nemôže byť záporný.", R`\text{nie je kružnica}`]
+   ],
+   opts:[
+     "Nie, nespĺňa ju žiadny bod",
+     R`Áno, stred $[-1;\ 2]$, polomer $\sqrt{10}$`,
+     R`Áno, stred $[1;\ -2]$, polomer $\sqrt{5}$`,
+     R`Spĺňa ju jediný bod $[-1;\ 2]$`
    ],
    res:"Rovnicu nespĺňa žiadny bod."},
   {warn:R`Čo pridáš na ľavú stranu pri dopĺňaní, musíš pridať aj na pravú. A kladné $r^2$ je podmienka: pri nule je to bod, pri zápornom čísle nič.`}
@@ -71,6 +89,7 @@ THEORY.b24 = {
      ["Vzdialenosť stredu $[0;\\ 0]$ od $x - y + q = 0$.", R`\frac{|q|}{\sqrt{2}} = \sqrt{8}`],
      ["Vyrieš.", R`|q| = 4`]
    ],
+   ans:[4, -4],
    res:R`$q = 4$ alebo $q = -4$.`},
   {warn:R`Po dosadení do kružnice nezabudni dopočítať druhú súradnicu. Priesečník je bod, nie len $x$.`}
 ],
@@ -88,6 +107,12 @@ THEORY.b24 = {
    steps:[
      ["Stredy a polomery.", R`S_1 = [0;\ 0],\ r_1 = 3;\quad S_2 = [4;\ 3],\ r_2 = 2`],
      ["Vzdialenosť stredov.", R`d = \sqrt{16 + 9} = 5 = r_1 + r_2`]
+   ],
+   opts:[
+     "Dotýkajú sa zvonku",
+     "Dotýkajú sa zvnútra",
+     "Pretínajú sa v dvoch bodoch",
+     "Nemajú spoločný bod"
    ],
    res:"Dotýkajú sa zvonku."},
   {tool:"graf", kind:"uloha", ask:R`Pri polomere druhej kružnice $\vb{r} = 2$ nastav vzdialenosť stredov $\vd{d}$ tak, aby sa kružnice dotýkali zvnútra.`,

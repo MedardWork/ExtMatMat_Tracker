@@ -24,6 +24,7 @@ THEORY.c11 = {
      ["Factorise.", R`(x - 2)(x + 1) = 0`],
      ["Points.", R`x = -1:\ [-1, 1],\qquad x = 2:\ [2, 4]`]
    ],
+   ans:[-1, 1, 2, 4], ord:true,
    res:R`$[-1, 1]$ and $[2, 4]$.`},
   {tool:"integral", kind:"uloha", ask:R`The limits are now set by hand. Move $a$ and $b$ to the intersection points of $f(x) = x + 2$ and $g(x) = x^2$.`,
    hint:"x² = x + 2 at x = −1 and x = 2.",
@@ -53,6 +54,7 @@ THEORY.c11 = {
      ["f on top (check x = 0).", R`A = \int_{-2}^{2} (8 - 2x^2)\,dx = \left[8x - \tfrac{2x^3}{3}\right]_{-2}^{2}`],
      ["Evaluate.", R`\left(16 - \tfrac{16}{3}\right) - \left(-16 + \tfrac{16}{3}\right) = 32 - \tfrac{32}{3} = \tfrac{64}{3}`]
    ],
+   ans:[21.3333333],
    res:R`$A = \frac{64}{3} \approx 21{,}33$; half of the region lies below the $x$-axis, and that does not matter.`},
   {tool:"integral", ask:R`$f(x) = x^3$ and $g(x) = x$ meet three times. Look at which graph is on top in each part.`,
    take:R`on $[-1, 0]$ the cubic is on top, on $[0, 1]$ the line. Each part has area $\frac{1}{4}$, total $\frac{1}{2}$, while $\int_{-1}^{1}(x^3 - x)\,dx = 0$.`,

@@ -37,6 +37,12 @@ THEORY.a41 = {
      ["Aspoň jeden.", R`A \cup B = \{2, 4, 5, 6\}`],
      ["Opačný jav k A.", R`A' = \{1, 3, 5\}`]
    ],
+   opts:[
+     R`$A \cap B = \{6\}$, $A \cup B = \{2, 4, 5, 6\}$, $A' = \{1, 3, 5\}$`,
+     R`$A \cap B = \{5, 6\}$, $A \cup B = \{2, 4, 5, 6\}$, $A' = \{1, 3, 5\}$`,
+     R`$A \cap B = \{6\}$, $A \cup B = \{2, 4, 6\}$, $A' = \{1, 3\}$`,
+     R`$A \cap B = \{2, 4, 5, 6\}$, $A \cup B = \{6\}$, $A' = \{1, 3, 5\}$`
+   ],
    res:R`$A \cap B = \{6\}$, $A \cup B = \{2, 4, 5, 6\}$, $A' = \{1, 3, 5\}$.`},
   {tool:"pravdepodobnost", kind:"uloha", ask:R`Klikaním na steny vytvor jav „padne prvočíslo“.`,
    hint:"Prvočísla na kocke sú 2, 3, 5. Jednotka nie je prvočíslo.",

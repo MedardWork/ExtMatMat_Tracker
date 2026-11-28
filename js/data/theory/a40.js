@@ -51,12 +51,14 @@ THEORY.a40 = {
      ["Jana a Peter ako jeden „blok“: zoraďujeme 5 objektov.", R`5! = 120`],
      ["V bloku môžu stáť dvoma spôsobmi (JP, PJ).", R`2 \cdot 120 = 240`]
    ],
+   ans:[720, 240], ord:true,
    res:"720 poradí, z toho 240 s Janou a Petrom vedľa seba."},
   {ex:R`Koľko „slov“ (aj nezmyselných) vznikne preusporiadaním písmen slova KNIHA? Koľko z nich sa začína na K?`,
    steps:[
      ["Päť rôznych písmen.", R`5! = 120`],
      ["K je pevne na začiatku, zvyšné 4 písmená ľubovoľne.", R`4! = 24`]
    ],
+   ans:[120, 24], ord:true,
    res:"120 slov, 24 z nich sa začína na K."},
   {warn:R`Pri podmienke „vedľa seba“ nezabudni na poradie vnútri bloku. A pri slovách s opakovanými písmenami (MAMA) je poradí menej, to je [[b36]].`}
 ],

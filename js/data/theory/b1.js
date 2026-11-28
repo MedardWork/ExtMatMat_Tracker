@@ -99,6 +99,12 @@ THEORY.b1 = {
      ["Podiel a súčin.", R`\log x^3 + \log \sqrt{y} - \log z^2`],
      [R`Exponenty pred logaritmus, $\sqrt{y} = y^{\frac{1}{2}}$.`, R`3\log x + \tfrac{1}{2}\log y - 2\log z`]
    ],
+   opts:[
+     R`$3\log x + \frac{1}{2}\log y - 2\log z$`,
+     R`$\log 3x + \log \frac{y}{2} - \log 2z$`,
+     R`$3\log x - \frac{1}{2}\log y - 2\log z$`,
+     R`$\frac{3\log x \cdot \frac{1}{2}\log y}{2\log z}$`
+   ],
    res:R`$3\log x + \frac{1}{2}\log y - 2\log z$`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\va{k}$ tak, aby bol graf $y = \log(kx)$ oproti $y = \log x$ posunutý presne o 1 hore.`,
    hint:R`$\log k = 1$.`,

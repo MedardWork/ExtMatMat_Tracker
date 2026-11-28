@@ -25,6 +25,12 @@ THEORY.c24 = {
      [R`Point: from $y$, $t = 2$.`, R`x = 5,\ z = -2\ \checkmark`],
      [R`$xy$-plane: $z = 0$.`, R`t = 1 \Rightarrow (3, 1, 0) = B`]
    ],
+   opts:[
+     "$X = (1, 0, 2) + t(2, 1, -2)$; the point lies on it; it meets the $xy$-plane at $B$",
+     "$X = (1, 0, 2) + t(2, 1, -2)$; the point does not lie on it; it meets the $xy$-plane at $(2, 0{,}5, 1)$",
+     "$X = (3, 1, 0) + t(1, 0, 2)$; the point lies on it; it meets the $xy$-plane at $B$",
+     "$X = (1, 0, 2) + t(4, 1, 2)$; the point does not lie on it; it never meets the $xy$-plane"
+   ],
    res:R`$X = (1, 0, 2) + t(2, 1, -2)$; the point lies on it ($t = 2$); it meets the $xy$-plane at $B$.`},
   {tool:"vektory3d", kind:"uloha", ask:R`The line $X = (-3, -2, -2) + t(1, 2, 1)$. Set $t$ so that the point lies in the $xy$-plane ($z = 0$).`,
    hint:"z = −2 + t = 0.",
@@ -36,6 +42,12 @@ THEORY.c24 = {
      ["Directions are not multiples: not parallel.", R`(1, 1, 0) \neq k(1, -1, 0)`],
      ["Common point? Compare z.", R`0 = 1`],
      ["Impossible: no common point.", R`\text{skew}`]
+   ],
+   opts:[
+     "Skew",
+     "Intersecting",
+     "Parallel",
+     "Identical"
    ],
    res:"The lines are skew."},
   {warn:R`When looking for a common point of two lines, use two parameters ($t$ and $s$) and check **all three** coordinates: two equations can always be solved, the third decides.`}
@@ -53,6 +65,12 @@ THEORY.c24 = {
      ["Complete the squares.", R`(x - 1)^2 - 1 + (y + 2)^2 - 4 + (z - 3)^2 - 9 - 2 = 0`],
      ["Rearrange.", R`(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 16`],
      ["Distance of Q from C(1, −2, 3).", R`\sqrt{4 + 16 + 0} = \sqrt{20} \approx 4{,}47 > 4`]
+   ],
+   opts:[
+     "Centre $(1, -2, 3)$, radius 4; $Q$ outside",
+     "Centre $(-1, 2, -3)$, radius 4; $Q$ outside",
+     "Centre $(1, -2, 3)$, radius 16; $Q$ inside",
+     "Centre $(1, -2, 3)$, radius 4; $Q$ on the sphere"
    ],
    res:R`Centre $(1, -2, 3)$, radius 4; $Q$ lies outside.`},
   {tool:"vektory3d", kind:"uloha", ask:R`The sphere has centre $C(1, 1, 1)$ and radius 3. Move $Q$ so that it lies on the sphere.`,

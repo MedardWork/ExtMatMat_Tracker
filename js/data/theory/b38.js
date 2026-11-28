@@ -105,6 +105,7 @@ THEORY.b38 = {
      ["Prvá červená, potom ostane 4 červené zo 7.", R`\frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56} = \frac{5}{14}`],
      ["Rôzne farby: červená–modrá alebo modrá–červená.", R`\frac{5}{8} \cdot \frac{3}{7} + \frac{3}{8} \cdot \frac{5}{7} = \frac{30}{56} = \frac{15}{28}`]
    ],
+   ans:[0.357142857, 0.535714286], ord:true,
    res:R`$\frac{5}{14} \doteq 0{,}357$ a $\frac{15}{28} \doteq 0{,}536$. Rovnaký výsledok dá výpočet cez kombinačné čísla ([[a41]]).`},
   {steps:[
     {t:"„a“ (oba, za sebou)", d:"Násob. Pri nezávislých javoch priamo, pri ťahaní bez vrátenia so zmenenou druhou pravdepodobnosťou."},

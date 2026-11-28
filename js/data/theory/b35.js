@@ -22,6 +22,10 @@ THEORY.b35 = {
      ["Rad štyroch štvorcov sa zroluje do „plášťa“.", R`4 \text{ bočné steny}`],
      ["Dva štvorce nad tým istým štvorcom by sa po zložení prekryli a jedna podstava by chýbala.", R`\text{nie je sieť}`]
    ],
+   opts:[
+     "Nie",
+     "Áno"
+   ],
    res:"Nie. Podstavy musia byť na opačných stranách radu (jedna hore, jedna dole)."},
   {warn:R`Šesť štvorcov ešte nie je sieť kocky. Napríklad šesť štvorcov v jednom rade sa nedá zložiť. Over, či sa po zložení žiadne dve steny neprekrývajú.`}
 ],
@@ -40,6 +44,7 @@ THEORY.b35 = {
      ["Ihlan: 1 podstava + 6 trojuholníkov.", R`s = 7,\quad h = 12,\quad v = 7`],
      ["Eulerov vzťah $v - h + s = 2$.", R`12 - 18 + 8 = 2,\quad 7 - 12 + 7 = 2`]
    ],
+   ans:[8, 18, 12, 7, 12, 7], ord:true,
    res:"Hranol 8, 18, 12; ihlan 7, 12, 7."},
   {tool:"telesa", kind:"uloha", ask:R`Nastav počet strán podstavy ihlana tak, aby mala sieť spolu 7 mnohouholníkov.`,
    hint:R`Jedna podstava a $n$ trojuholníkov.`,
@@ -59,6 +64,12 @@ THEORY.b35 = {
    steps:[
      ["Rad.", R`1 \leftrightarrow 3,\quad 2 \leftrightarrow 4`],
      ["Zvyšné dva štvorce sú podstavy.", R`5 \leftrightarrow 6`]
+   ],
+   opts:[
+     "1–3, 2–4, 5–6",
+     "1–4, 2–3, 5–6",
+     "1–3, 2–5, 4–6",
+     "1–2, 3–4, 5–6"
    ],
    res:"Dvojice 1–3, 2–4, 5–6."},
   {tool:"telesa", ask:R`Prepínaj čísla sietí $\vd{s}$ od 1 po 11. Rovnakou farbou sú protiľahlé steny. Čo sa stane pri čísle 12?`,

@@ -33,6 +33,12 @@ THEORY.b7 = {
      [R`Dosaď $[1;\ 2]$.`, R`2 - 2 + 1 = 1 > 0 \ \checkmark`],
      [R`Dosaď $[-1;\ 0]$.`, R`-2 - 0 + 1 = -1 > 0 \ \text{neplatí}`]
    ],
+   opts:[
+     R`$[1;\ 2]$ áno, $[-1;\ 0]$ nie`,
+     "Oba áno",
+     R`$[1;\ 2]$ nie, $[-1;\ 0]$ áno`,
+     "Ani jeden"
+   ],
    res:R`$[1;\ 2]$ áno, $[-1;\ 0]$ nie.`},
   {tool:"graf", kind:"uloha", ask:R`Nastav $\vb{q}$ tak, aby bod $[2;\ 1]$ ležal na hranici polroviny $y \geq x + q$.`,
    hint:R`Bod na hranici spĺňa rovnosť $1 = 2 + q$.`,
@@ -62,11 +68,23 @@ THEORY.b7 = {
      [R`Hranica cez $[0;\ -3]$ a $[2;\ 0]$, čiarkovane.`, R`y = 1{,}5x - 3`],
      [R`Kontrola $[0;\ 0]$: $0 < 6$ platí.`, R`\text{polrovina nad priamkou, s počiatkom}`]
    ],
+   opts:[
+     "Nad čiarkovanou priamkou $y = 1{,}5x - 3$",
+     "Pod čiarkovanou priamkou $y = 1{,}5x - 3$",
+     "Nad plnou priamkou $y = 1{,}5x - 3$",
+     "Pod čiarkovanou priamkou $y = -1{,}5x + 3$"
+   ],
    res:"Polrovina nad čiarkovanou priamkou $y = 1{,}5x - 3$."},
   {ex:R`Zakresli $x \geq 2$ a $y < -1$.`,
    steps:[
      ["Neznáma $y$ chýba: hranica je zvislá priamka.", R`x = 2,\ \text{polrovina vpravo, s hranicou}`],
      ["Neznáma $x$ chýba: hranica je vodorovná.", R`y = -1,\ \text{polrovina pod ňou, bez hranice}`]
+   ],
+   opts:[
+     "Vpravo od plnej $x = 2$ a pod čiarkovanou $y = -1$",
+     "Vpravo od čiarkovanej $x = 2$ a pod plnou $y = -1$",
+     "Vľavo od plnej $x = 2$ a pod čiarkovanou $y = -1$",
+     "Vpravo od plnej $x = 2$ a nad čiarkovanou $y = -1$"
    ],
    res:"Polrovina vpravo od $x = 2$ (plná čiara) a pod $y = -1$ (čiarkovaná)."},
   {warn:R`Pri vyjadrovaní $y$ z $3x - 2y < 6$ sa delí záporným číslom $-2$ a znak sa otočí. Kto to prehliadne, vyfarbí opačnú polrovinu. Kontrolný bod chybu odhalí.`}
@@ -83,6 +101,7 @@ THEORY.b7 = {
      ["Hranice sú osi a priamka $x + y = 4$.", R`[0;\ 0],\ [4;\ 0],\ [0;\ 4]`],
      [R`Celočíselné body po riadkoch $y = 0, 1, 2, 3, 4$.`, R`5 + 4 + 3 + 2 + 1 = 15`]
    ],
+   ans:[15],
    res:"Trojuholník s vrcholmi $[0; 0]$, $[4; 0]$, $[0; 4]$, obsahuje 15 bodov s celými súradnicami."},
   {ex:R`Na oblasti $x \geq 0$, $y \geq 0$, $x + y \leq 4$ nájdi najväčšiu hodnotu výrazu $x + 2y$.`,
    steps:[

@@ -70,6 +70,7 @@ THEORY.b36 = {
      ["Každá cesta je slovo zo 4 písmen V a 3 písmen H.", R`n = 7`],
      ["Permutácie s opakovaním.", R`\frac{7!}{4!\,3!} = \frac{5\,040}{24 \cdot 6} = 35`]
    ],
+   ans:[35],
    res:R`35 ciest. Je to aj $\binom{7}{3}$: vyberáme, ktoré 3 zo 7 krokov idú hore.`},
   {tool:"strom", kind:"uloha", ask:R`Poradia slova ANNA. Klikni na poradie, ktoré je palindróm (číta sa rovnako odpredu aj odzadu).`,
    hint:"ANNA a NAAN.",

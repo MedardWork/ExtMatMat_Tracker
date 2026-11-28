@@ -33,6 +33,12 @@ THEORY.b31 = {
      [R`$AB$ leží v rovine $ABFE$, $CH$ v rovnobežnej rovine $DCGH$. Spoločný bod nemajú.`, R`AB \cap CH = \emptyset`],
      [R`Smery nie sú rovnaké: $AB$ je vodorovná, $CH$ ide šikmo hore.`, R`AB \nparallel CH`]
    ],
+   opts:[
+     "$AG$ a $BH$ rôznobežky, $AB$ a $CH$ mimobežky",
+     "Obe dvojice sú mimobežky",
+     "$AG$ a $BH$ mimobežky, $AB$ a $CH$ rovnobežky",
+     "$AG$ a $BH$ rôznobežky, $AB$ a $CH$ rovnobežky"
+   ],
    res:R`$AG$ a $BH$ sú rôznobežky, $AB$ a $CH$ sú mimobežky.`},
   {tool:"poloha", kind:"uloha", ask:R`Priamka $p = AB$ je pevná. Klikaním na dva vrcholy vyber priamku $q$, ktorá je s ňou mimobežná.`,
    hint:"Hľadaj priamku v protiľahlej stene DCGH alebo v hornej stene, ktorá nemá smer AB. Napríklad CG.",
@@ -57,6 +63,7 @@ THEORY.b31 = {
      [R`Body priamky $AG$ majú tvar $[4t, 4t, 4t]$. Dosadíme do rovnice roviny.`, R`12t = 4 \Rightarrow t = \tfrac{1}{3}`],
      ["Priesečník.", R`X = \left[\tfrac{4}{3}, \tfrac{4}{3}, \tfrac{4}{3}\right]`]
    ],
+   ans:[1.33333333, 1.33333333, 1.33333333], ord:true,
    res:R`$X = \left[\frac{4}{3}, \frac{4}{3}, \frac{4}{3}\right]$, rovina odreže tretinu uhlopriečky $AG$.`},
   {tool:"poloha", kind:"uloha", ask:R`Rovina $\varrho = BDE$ je pevná. Vyber dvoma vrcholmi priamku, ktorá je s ňou rovnobežná a neleží v nej.`,
    hint:"Hľadaj priamku rovnobežnú s niektorou stranou trojuholníka BDE, napríklad FH je rovnobežná s BD.",
@@ -79,6 +86,12 @@ THEORY.b31 = {
      [R`Rovina $ABG$ obsahuje aj $H$, lebo $GH \parallel AB$. Je to obdĺžnik $ABGH$.`, R`ABG = ABGH`],
      [R`Rovina $BCE$ obsahuje aj $H$, lebo $EH \parallel BC$. Je to obdĺžnik $BCHE$.`, R`BCE = BCHE`],
      [R`Spoločné body sú $B$ a $H$.`, R`ABG \cap BCE = BH`]
+   ],
+   opts:[
+     "Telesová uhlopriečka $BH$",
+     "Hrana $BC$",
+     "Stenová uhlopriečka $BG$",
+     "Telesová uhlopriečka $AG$"
    ],
    res:R`Priesečnica je telesová uhlopriečka $BH$.`},
   {tool:"poloha", kind:"uloha", ask:R`Rovina $\varrho = BDE$ je pevná. Vyber tromi vrcholmi rovinu $\sigma$, ktorá je s ňou rovnobežná.`,

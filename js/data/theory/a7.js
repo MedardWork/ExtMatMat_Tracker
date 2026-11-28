@@ -30,6 +30,12 @@ THEORY.a7 = {
      ["c) Tvrdenie o všetkých $x$.", R`\text{výrok, hodnota } 1`],
      ["d) Závisí od $x$, je to len výroková forma.", R`\text{nie je výrok}`]
    ],
+   opts:[
+     "a) a c)",
+     "a), c) a d)",
+     "len a)",
+     "a) a b)"
+   ],
    res:"Výroky sú a) a c)."},
   {warn:R`„$x > 3$“ samo osebe nie je výrok, kým nie je jasné, čo je $x$. Výrokom sa stane po dosadení ($5 > 3$) alebo s kvantifikátorom („pre každé $x$…“, pozri [[a8]]).`}
 ],
@@ -51,6 +57,12 @@ THEORY.a7 = {
      ["b) Stačí jedna pravdivá časť.", R`1 \vee 0 = 1`],
      ["c) Predpoklad je nepravdivý.", R`0 \Rightarrow 0 = 1`],
      ["d) Rôzne hodnoty.", R`1 \Leftrightarrow 0 = 0`]
+   ],
+   opts:[
+     "b) a c)",
+     "len b)",
+     "b), c) a d)",
+     "a) a b)"
    ],
    res:"Pravdivé sú b) a c)."},
   {warn:R`„Alebo“ v matematike nie je vylučovacie: $A \vee B$ platí aj vtedy, keď platia obe. A implikácia s nepravdivým predpokladom je vždy pravdivá, aj keď znie nezmyselne.`}

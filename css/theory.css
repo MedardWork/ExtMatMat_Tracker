@@ -447,3 +447,13 @@
 .ex-sum b{font-weight:600;margin-left:6px} .ex-sum .ex-ok{color:var(--l4)} .ex-sum .ex-part{color:var(--l2)} .ex-sum .ex-bad{color:var(--l1)}
 .th-toc-ex{margin-left:auto;padding-left:6px;font:600 11px/1 var(--sans);color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 .th-toc-ex.full{color:var(--l4)}
+/* a choice: options as rows with a letter */
+.ex-opts{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:6px}
+.ex-opt{appearance:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;text-align:left;padding:8px 11px;border:1.5px solid var(--rule);
+  border-radius:8px;background:var(--paper);color:var(--ink);font:500 15px/1.4 var(--sans);min-width:0;overflow-x:auto}
+.ex-opt > b{flex:0 0 auto;font:700 12px/1 var(--sans);color:var(--ink-soft);border:1.5px solid var(--ink-soft);border-radius:50%;width:22px;height:22px;
+  display:grid;place-items:center;transform:translateY(-1px)}
+.ex-opt:hover{border-color:var(--ink-soft);background:var(--panel)}
+.ex-opt.bad{cursor:default;opacity:.55;border-color:color-mix(in srgb, var(--l1) 55%, var(--rule));background:var(--l1-bg);text-decoration:line-through;text-decoration-color:var(--l1)}
+.ex-opt.bad > b{color:var(--l1);border-color:var(--l1)}
+.ex-chosen{color:var(--ink);font-weight:600}

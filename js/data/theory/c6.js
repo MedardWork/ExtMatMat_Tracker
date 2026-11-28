@@ -31,6 +31,12 @@ THEORY.c6 = {
      ["Zeros.", R`x = -1,\quad x = 3`],
      [R`Signs: test $x = -2$, $0$, $4$.`, R`f'(-2) = 15 > 0,\ f'(0) = -9 < 0,\ f'(4) = 15 > 0`]
    ],
+   opts:[
+     R`Increasing on $]-\infty, -1]$ and $[3, \infty[$, decreasing on $[-1, 3]$`,
+     R`Decreasing on $]-\infty, -1]$ and $[3, \infty[$, increasing on $[-1, 3]$`,
+     R`Increasing on $]-\infty, -3]$ and $[1, \infty[$, decreasing on $[-3, 1]$`,
+     "Increasing everywhere"
+   ],
    res:R`Increasing on $]-\infty, -1]$ and $[3, \infty[$, decreasing on $[-1, 3]$.`},
   {warn:R`$f'(x_0) = 0$ at a single point does not stop $f$ from increasing: $x^3$ is increasing everywhere although $(x^3)' = 0$ at 0.`}
 ],
@@ -50,6 +56,12 @@ THEORY.c6 = {
      [R`At $-1$.`, R`f''(-1) = -12 < 0:\ \text{max},\quad f(-1) = 7`],
      [R`At $3$.`, R`f''(3) = 12 > 0:\ \text{min},\quad f(3) = -25`]
    ],
+   opts:[
+     "Maximum $[-1, 7]$, minimum $[3, -25]$",
+     "Maximum $[3, -25]$, minimum $[-1, 7]$",
+     "Maximum $[-1, 7]$, minimum $[3, -16]$",
+     "Maximum $[1, -9]$, minimum $[3, -25]$"
+   ],
    res:R`Local maximum $[-1, 7]$, local minimum $[3, -25]$.`},
   {tool:"derivacia", ask:R`$f(x) = x^3$. The tangent at 0 is horizontal. Is it an extremum?`,
    take:R`no: $f' = 3x^2$ is positive on both sides of 0, so $f$ keeps rising. Such a point is a saddle (horizontal inflection) point.`,
@@ -59,6 +71,12 @@ THEORY.c6 = {
      ["Product and chain rule.", R`f'(x) = e^{-x} - x e^{-x} = (1 - x)e^{-x}`],
      [R`$e^{-x} > 0$, so the sign is that of $1 - x$.`, R`f' > 0 \text{ for } x < 1,\quad f' < 0 \text{ for } x > 1`],
      ["Maximum.", R`f(1) = e^{-1} \approx 0{,}368`]
+   ],
+   opts:[
+     R`Maximum $\left[1, \frac{1}{e}\right]$`,
+     R`Minimum $\left[1, \frac{1}{e}\right]$`,
+     "Maximum $[0, 0]$",
+     "Maximum $[-1, -e]$"
    ],
    res:R`Local (and global) maximum $\left[1, \frac{1}{e}\right]$.`},
   {warn:R`A local maximum need not be the largest value overall. On a closed interval compare the local extrema with the values at the **endpoints**.`}
@@ -86,12 +104,19 @@ THEORY.c6 = {
      [R`Zeros: $x = 6$ (outside) and $x = 2$. $V'$ changes from $+$ to $-$.`, R`x = 2`],
      ["Volume.", R`V(2) = 2 \cdot 8^2 = 128`]
    ],
+   ans:[2, 128], ord:true,
    res:R`Cut squares of side 2 cm; the box holds $128\ \text{cm}^3$.`},
   {ex:R`A rectangular field along a wall is fenced on three sides with 40 m of fence. Find the largest area.`,
    steps:[
      [R`Sides perpendicular to the wall: $x$; the side parallel: $40 - 2x$; $0 < x < 20$.`, R`A(x) = x(40 - 2x) = 40x - 2x^2`],
      ["Derivative.", R`A'(x) = 40 - 4x = 0 \Rightarrow x = 10`],
      [R`$A'' = -4 < 0$: maximum.`, R`A(10) = 10 \cdot 20 = 200`]
+   ],
+   opts:[
+     R`$10 \times 20$ m, area $200\ \text{m}^2$`,
+     R`$13{,}3 \times 13{,}3$ m, area $178\ \text{m}^2$`,
+     R`$10 \times 10$ m, area $100\ \text{m}^2$`,
+     R`$5 \times 30$ m, area $150\ \text{m}^2$`
    ],
    res:R`$10 \times 20$ m, area $200\ \text{m}^2$.`},
   {ex:R`A closed cylindrical can must hold 1 litre ($1000\ \text{cm}^3$). Which radius uses the least metal?`,
@@ -101,6 +126,7 @@ THEORY.c6 = {
      ["Derivative.", R`O'(r) = 4\pi r - \frac{2000}{r^2} = 0 \Rightarrow r^3 = \frac{500}{\pi}`],
      ["Radius and height.", R`r = \sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42\ \text{cm},\quad h = 2r \approx 10{,}84\ \text{cm}`]
    ],
+   ans:[5.41926],
    res:R`$r \approx 5{,}42$ cm and $h \approx 10{,}84$ cm (height = diameter), surface about $554\ \text{cm}^2$.`},
   {warn:R`The function must have **one** variable. Use the condition (fixed fence length, fixed volume) to get rid of the second one before you differentiate.`}
 ]

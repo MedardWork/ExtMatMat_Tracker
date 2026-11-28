@@ -24,6 +24,7 @@ THEORY.b37 = {
      ["Kraje sú jednotky, vnútri súčty susedov.", R`1,\ 1 + 5,\ 5 + 10,\ 10 + 10,\ 10 + 5,\ 5 + 1,\ 1`],
      ["Riadok.", R`1,\ 6,\ 15,\ 20,\ 15,\ 6,\ 1`]
    ],
+   ans:[1, 6, 15, 20, 15, 6, 1], ord:true,
    res:R`$1, 6, 15, 20, 15, 6, 1$, teda $\binom{6}{0}$ až $\binom{6}{6}$.`},
   {tool:"pascal", kind:"uloha", ask:R`Klikni v trojuholníku na číslo $\binom{7}{3}$.`,
    hint:"Riadky aj pozície sa číslujú od 0: v riadku 7 je to štvrté číslo zľava.",
@@ -43,6 +44,7 @@ THEORY.b37 = {
      ["Súčet susedov v riadku 8.", R`\binom{8}{3} + \binom{8}{4} = \binom{9}{4}`],
      ["Výpočet.", R`\binom{9}{4} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126`]
    ],
+   ans:[126],
    res:R`$126$ (skúška: $56 + 70 = 126$).`},
   {ex:R`Rieš rovnicu $\binom{n}{n - 2} = 28$.`,
    steps:[
@@ -78,6 +80,12 @@ THEORY.b37 = {
      ["Výpočet.", R`16x^4 + 96x^3 + 216x^2 + 216x + 81`],
      [R`Skúška: pre $x = 1$ má vyjsť $5^4$.`, R`16 + 96 + 216 + 216 + 81 = 625`]
    ],
+   opts:[
+     "$16x^4 + 96x^3 + 216x^2 + 216x + 81$",
+     "$16x^4 + 81$",
+     "$2x^4 + 24x^3 + 108x^2 + 216x + 81$",
+     "$16x^4 + 96x^3 + 216x^2 + 96x + 81$"
+   ],
    res:R`$16x^4 + 96x^3 + 216x^2 + 216x + 81$.`},
   {tool:"pascal", ask:R`Rozvoj $(px + q)^n$. Nastav $n = 4$, $p = 2$, $q = 3$ a over príklad vyššie. Potom skús záporné $q$.`,
    take:R`pri zápornom $q$ sa znamienka členov striedajú, lebo $q^k$ je záporné pre nepárne $k$.`,
@@ -91,6 +99,12 @@ THEORY.b37 = {
    steps:[
      [R`Tretí člen má $k = 2$ (počítame od 0).`, R`T_2 = \binom{5}{2} x^{3} (-2)^2`],
      ["Výpočet.", R`10 \cdot 4 \cdot x^3 = 40x^3`]
+   ],
+   opts:[
+     "$40x^3$",
+     "$-40x^3$",
+     "$10x^3$",
+     "$-80x^2$"
    ],
    res:R`$40x^3$.`},
   {ex:R`Nájdi člen bez $x$ v rozvoji $\left(x + \frac{1}{x}\right)^6$.`,

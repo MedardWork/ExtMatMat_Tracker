@@ -48,6 +48,7 @@ THEORY.c29 = {
      ["Upper half 11, 12, 12, 15, 19.", R`Q_3 = 12`],
      ["Ends and IQR.", R`\min = 3,\ \max = 19,\quad \text{IQR} = 6`]
    ],
+   ans:[3, 6, 9, 12, 19], ord:true,
    res:"3; 6; 9; 12; 19 (IQR 6)."},
   {tool:"boxplot", ask:R`Two classes, A and B, with the same number of pupils. Compare their box plots.`,
    take:R`the medians are 17 and 18 and the boxes almost equal ($14{,}5$–$20{,}5$), but B has a much longer range (9 to 27).`,

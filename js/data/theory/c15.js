@@ -27,6 +27,12 @@ THEORY.c15 = {
      ["Integrate.", R`\ln|y| = \frac{x^2}{2} + C`],
      ["Solve for y (the constant changes name).", R`y = K e^{x^2/2}`]
    ],
+   opts:[
+     "$y = Ke^{x^2/2}$",
+     "$y = Ke^{x}$",
+     R`$y = \frac{x^2}{2} + K$`,
+     "$y = Kxe^{x}$"
+   ],
    res:R`$y = K e^{x^2/2}$ (with $K = 0$ the constant solution $y = 0$).`},
   {tool:"smerpole", ask:R`$y' = x \cdot y$. Drag $A$ and watch the solutions $y = K e^{x^2/2}$.`,
    take:R`the solutions are valleys (for $K > 0$) or hills (for $K < 0$), symmetric about the $y$-axis, with a horizontal tangent at $x = 0$.`,
@@ -36,6 +42,12 @@ THEORY.c15 = {
      ["Separate.", R`y\,dy = -x\,dx`],
      ["Integrate.", R`\frac{y^2}{2} = -\frac{x^2}{2} + C`],
      ["Rearrange.", R`x^2 + y^2 = 2C = R^2`]
+   ],
+   opts:[
+     "Circles centred at the origin",
+     "Straight lines through the origin",
+     "Hyperbolas $xy = C$",
+     R`Parabolas $y = -\frac{x^2}{2} + C$`
    ],
    res:R`The solution curves are circles centred at the origin (each half-circle is one solution).`},
   {warn:R`Do not forget the constant, and add it **before** solving for $y$: $\ln|y| = \frac{x^2}{2} + C$ gives $y = Ke^{x^2/2}$, a factor, not $e^{x^2/2} + C$.`}
@@ -56,6 +68,12 @@ THEORY.c15 = {
      ["Condition.", R`0 + 9 = R^2`],
      [R`$y_0 = 3 > 0$: the upper half.`, R`y = \sqrt{9 - x^2},\quad -3 < x < 3`]
    ],
+   opts:[
+     R`$y = \sqrt{9 - x^2}$`,
+     R`$y = 3 - \frac{x^2}{2}$`,
+     R`$y = \sqrt{x^2 + 9}$`,
+     "$y = 3e^{-x}$"
+   ],
    res:R`$y = \sqrt{9 - x^2}$.`},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = -\frac{x}{y}$. Drag $A$ so that the solution is part of the circle with radius 4.`,
    hint:"A must lie at distance 4 from the origin, e.g. [0; 4] or [0; −4].",
@@ -67,6 +85,12 @@ THEORY.c15 = {
      ["Particular solution.", R`y = 2e^{x^2/2}`],
      ["Second equation.", R`y = Ke^{0{,}2x},\quad K = 500:\ y = 500e^{0{,}2x}`]
    ],
+   opts:[
+     "$y = 2e^{x^2/2}$ and $y = 500e^{0{,}2x}$",
+     "$y = e^{x^2/2} + 1$ and $y = 500 + 0{,}2x$",
+     "$y = 2e^{x^2}$ and $y = 500e^{0{,}2x}$",
+     R`$y = 2e^{x}$ and $y = 500 \cdot 0{,}2^x$`
+   ],
    res:R`$y = 2e^{x^2/2}$ and $y = 500e^{0{,}2x}$.`},
   {tool:"graf", ask:R`The particular solution $y = 2e^{x^2/2}$ from the example as a graph. Compare with the slope field of $y' = xy$ through $[0, 2]$.`,
    take:R`the same valley through $[0, 2]$, horizontal at 0 and steep for larger $|x|$.`,
@@ -76,6 +100,12 @@ THEORY.c15 = {
      ["Separate.", R`\frac{1}{y - 1}\,dy = 2x\,dx`],
      ["Integrate.", R`\ln|y - 1| = x^2 + C \Rightarrow y = 1 + Ke^{x^2}`],
      ["Condition.", R`3 = 1 + K \Rightarrow K = 2`]
+   ],
+   opts:[
+     "$y = 1 + 2e^{x^2}$",
+     "$y = 3e^{x^2}$",
+     "$y = 1 + 2e^{2x}$",
+     "$y = 3 + e^{x^2}$"
    ],
    res:R`$y = 1 + 2e^{x^2}$.`},
   {warn:R`Determine the constant from the condition **after** integrating, never before; and when the solution has two branches (like $\pm\sqrt{\ }$), the sign of $y_0$ decides which one.`}
