@@ -1,16 +1,47 @@
-/* The standard differential equations: y′ = ky, y′ = b − ay, logistic growth (Danish Matematik A) */
+/* The standard differential equations: y′ = f(x), y′ = ky, y′ = b − ay, logistic growth (Danish Matematik A) */
 (() => {
 const L = v => ({v, lock:true});
 
 THEORY.c14 = {
   mins:30,
   brief:[
+    R`$y' = f(x)$: $y = F(x) + C$, where $F$ is an antiderivative of $f$.`,
     R`$y' = k \cdot y$: $y = C e^{kx}$. Growth ($k > 0$) or decay ($k < 0$) in proportion to the size.`,
     R`$y' = b - a \cdot y$: $y = \frac{b}{a} + C e^{-ax}$. Every solution approaches the equilibrium $\frac{b}{a}$ (Newton's law of cooling).`,
     R`Logistic $y' = a \cdot y \cdot (M - y)$: $y = \frac{M}{1 + C e^{-aMx}}$. Growth levels off at the carrying capacity $M$.`,
-    R`These solution formulas are in the formula booklet; $C$ comes from the initial condition.`
+    R`The solution formulas of the last three are in the formula booklet; $C$ comes from the initial condition.`
   ],
   subs:{
+
+"y′ = f(x)":[
+  R`The simplest differential equation has no $y$ on the right-hand side: the rate of change depends only on $x$ (a speed given as a function of time, a flow of water that changes during the day). Then $y$ is simply an **antiderivative** of $f$ ([[c8]]), and one known value fixes the constant $C$.`,
+  {def:"The equation y′ = f(x)", tex:R`y' = \va{f(x)} \iff y = \int \va{f(x)}\,dx = F(x) + C`,
+   note:"F is any antiderivative of f. An initial condition y(x₀) = y₀ fixes C."},
+  {tool:"smerpole", ask:R`$y' = \cos x$. The slope depends only on $x$. Drag $A$ up and down.`,
+   take:R`all slopes in one column are equal, so every solution is the same curve $y = \sin x + C$ shifted up or down; $A$ only chooses $C$.`,
+   cfg:{f:"cos(x)", en:true, start:[0, 0], view:[-1, 3, 7, -3]}},
+  {ex:R`Solve $y' = 6x^2 - 4$ with $y(1) = 3$ and find $y(2)$.`,
+   steps:[
+     ["Antiderivative.", R`y = 2x^3 - 4x + C`],
+     ["y(1) = 3.", R`2 - 4 + C = 3 \Rightarrow C = 5`],
+     ["Value at 2.", R`y(2) = 16 - 8 + 5 = 13`]
+   ],
+   ans:[13],
+   res:"y = 2x³ − 4x + 5, so y(2) = 13."},
+  {ex:R`Water flows into a tank at the rate $V'(t) = 20 - 2t$ litres per minute for $0 \leq t \leq 10$. At $t = 0$ the tank holds 100 litres. Find $V(t)$ and the volume after 5 minutes.`,
+   steps:[
+     ["Antiderivative.", R`V(t) = 20t - t^2 + C`],
+     ["V(0) = 100.", R`C = 100`],
+     ["After 5 minutes.", R`V(5) = 100 - 25 + 100 = 175\ \text{litres}`]
+   ],
+   ans:[175],
+   res:"V(t) = 100 + 20t − t², V(5) = 175 litres."},
+  {tool:"smerpole", kind:"uloha", ask:R`$y' = x$. Drag $A$ so that the solution through it passes through the point $[2, 1]$.`,
+   hint:"The solutions are y = x²/2 + C. The point [2, 1] gives C, and any point of that curve works for A.",
+   goal:(P, st) => { const s = st.h && st.h.sp; return !!s && Math.abs(s.y0 - s.x0 * s.x0 / 2 + 1) < 1e-9; },
+   cfg:{f:"x", en:true, start:[0, 1], view:[-3, 4, 4, -3]}},
+  {warn:R`With no $y$ on the right, do not reach for $y = Ce^{kx}$: integrate instead. And keep the $+\,C$: without it you have only one solution, usually not the one through the given point.`}
+],
 
 "y′ = k · y":[
   R`If a quantity grows in proportion to its own size (bacteria, money with continuous interest, radioactive decay with $k < 0$), its rate of change is $k \cdot y$. The solutions are exactly the exponential functions.`,

@@ -110,7 +110,7 @@ c10:["Integrál súčtu a násobku a integrovanie substitúciou, čo je opak re�
 c11:["Obsah plochy medzi dvoma grafmi je integrál z (horná − dolná) funkcia medzi ich priesečníkmi.","Aký je obsah plochy medzi y = x a y = x²?"],
 c12:["V = π ∫ f(x)² dx: objem telesa, ktoré vznikne otočením grafu okolo osi x.","Odvoď objem gule otočením polkružnice okolo osi x."],
 c13:["Rovnica, v ktorej je neznámou funkcia a vystupuje v nej aj jej derivácia; správanie riešenia sa dá čítať aj bez výpočtu.","Je y = e²ˣ riešením rovnice y′ = 2y?"],
-c14:["Tri typy, ktorých všeobecné riešenie je vo formulári: exponenciálny rast, ohraničený rast a logistický rast.","Nájdi riešenie y′ = 0,3y, pre ktoré y(0) = 5."],
+c14:["Najjednoduchší typ y′ = f(x) sa rieši integrovaním. Ďalšie tri typy majú všeobecné riešenie vo formulári: exponenciálny rast, ohraničený rast a logistický rast.","Nájdi riešenie y′ = 0,3y, pre ktoré y(0) = 5."],
 c15:["Presunúť všetko s y na jednu stranu a všetko s x na druhú, potom obe strany zintegrovať.","Vyrieš y′ = x · y."],
 c16:["Numerické riešenie po malých krokoch: yₙ₊₁ = yₙ + h · f(xₙ, yₙ).","Urob dva kroky Eulerovej metódy s krokom h = 0,1."],
 c17:["Graf z malých úsečiek, ktoré ukazujú smernicu y′ v každom bode; z neho sa dá odhadnúť tvar riešení.","Ktoré smerové pole patrí k rovnici y′ = x − y?"],
@@ -126,7 +126,7 @@ c26:["Veličina s náhodnou hodnotou, tabuľka jej rozdelenia, stredná hodnota 
 c27:["P(X = k) = (n nad k) · pᵏ · (1 − p)ⁿ⁻ᵏ: počet úspechov v n nezávislých opakovaniach.","Test má 10 otázok so 4 možnosťami. Aká je pravdepodobnosť, že tipovaním trafíš presne 3?"],
 c28:["Zvonovitá krivka s priemerom μ a smerodajnou odchýlkou σ a pravidlo 68 – 95 – 99,7 %.","Výška mužov má priemer 180 cm a σ = 7 cm. Koľko % mužov je vyšších ako 187 cm?"],
 c29:["Dáta rozdelené do intervalov, súčtová (kumulatívna) krivka, krabicový graf, kvartily a percentily.","Z krabicového grafu odčítaj medián a kvartilové rozpätie."],
-c30:["Overenie hypotézy: je výsledok taký nezvyčajný, že už nie je pravdepodobné, že ide o náhodu?","Na minci padlo 16 hláv z 20 hodov. Je minca falošná na hladine 5 %?"],
+c30:["Odhad pravdepodobnosti p podielom vo výbere (p̂ = x/n) a overenie hypotézy: je výsledok taký nezvyčajný, že už nie je pravdepodobné, že ide o náhodu?","Na minci padlo 16 hláv z 20 hodov. Je minca falošná na hladine 5 %?"],
 c31:["Exponenciálne modely b · aˣ a b · eᵏˣ, čas zdvojnásobenia a polčas rozpadu.","Za ako dlho sa zdvojnásobí vklad pri 4 % ročnom úroku?"],
 c32:["y = b · xᵃ: keď x vzrastie o pevné percento, y vzrastie tiež o pevné (iné) percento.","Ako sa zmení objem gule, keď polomer vzrastie o 10 %?"],
 c33:["Periodické javy (príliv, teplota počas roka) modelované funkciou A · sin(ωx + φ) + d s amplitúdou, periódou a posunom.","Z tabuľky výšky prílivu urči amplitúdu a periódu modelu."],
@@ -138,5 +138,7 @@ c38:["Práca s tabuľkou dát a jej prenesenie do CAS.","Načítaj dáta z Excel
 c39:["Oficiálny zošit vzorcov na skúšku: vedieť, čo v ňom je a kde to rýchlo nájsť.","Nájdi vo formulári riešenie logistickej rovnice."],
 c40:["Desatinná čiarka, typické formulácie zadaní a čo presne sa od teba v odpovedi čaká.","Aký je rozdiel medzi „bestem ved beregning“ (vypočítaj) a „aflæs“ (odčítaj z grafu)?"],
 c41:["Prvá časť písomky, v ktorej sa všetko počíta ručne, s pomocou jedine formulára: derivácie, rovnice, jednoduché integrály.","Bez CAS zderivuj funkciu a urči, kde rastie a kde klesá."],
-c42:["Súbor dôkazov (napr. derivácia súčinu alebo vzorec pre obsah pod grafom), ktoré treba vedieť predviesť na ústnej skúške.","Dokáž, že derivácia x² je 2x."]
+c42:["Súbor dôkazov (napr. derivácia súčinu alebo vzorec pre obsah pod grafom), ktoré treba vedieť predviesť na ústnej skúške.","Dokáž, že derivácia x² je 2x."],
+c43:["Funkcia daná viacerými predpismi na rôznych intervaloch (gaffelforskrift): výpočet hodnoty, graf, spojitosť v bode zlomu a modely ako taxík, paušál alebo daň.","Taxík stojí 40 kr za prvé 2 km a potom 12 kr za km. Zapíš cenu ako funkciu a vypočítaj cenu za 10 km."],
+c44:["Dejiny matematiky ako doplnkové učivo na ústnu skúšku: vznik diferenciálneho a integrálneho počtu, pravdepodobnosti a štatistiky a dánski matematici.","Ako rozdelili Pascal a Fermat vklad prerušenej hry?"]
 };

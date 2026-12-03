@@ -125,7 +125,7 @@ const T = [
 {id:"c12",t:"c", area:"dkInt", n:"Volume of solids of revolution", dk:"Volumen af omdrejningslegemer", pre:["c9"]},
 
 {id:"c13",t:"c", area:"dkLig", n:"First-order differential equations and qualitative analysis", dk:"Differentialligninger af 1. orden", pre:["c8"]},
-{id:"c14",t:"c", area:"dkLig", n:"The set forms y′ = k · y, y′ = b − a · y, and logistic y′ = a · y · (M − y)", dk:"De faste typer", pre:["c13"]},
+{id:"c14",t:"c", area:"dkLig", n:"The set forms y′ = f(x), y′ = k · y, y′ = b − a · y, and logistic y′ = a · y · (M − y)", dk:"De faste typer", pre:["c13"]},
 {id:"c15",t:"c", area:"dkLig", n:"Separation of variables", dk:"Separation af variable", pre:["c10"]},
 {id:"c16",t:"c", area:"dkLig", n:"Euler's method", dk:"Eulers metode", pre:["c13"]},
 {id:"c17",t:"c", area:"dkLig", n:"Slope fields — reading and interpreting them", dk:"Hældningsfelter", pre:["c13"]},
@@ -143,7 +143,7 @@ const T = [
 {id:"c27",t:"c", area:"dkSta", n:"The binomial distribution", dk:"Binomialfordelingen", pre:["c26"]},
 {id:"c28",t:"c", area:"dkSta", n:"The normal distribution", dk:"Normalfordelingen", pre:["c27"]},
 {id:"c29",t:"c", area:"dkSta", n:"Grouped data: cumulative frequency curve, box plot, quartiles, percentiles", dk:"Grupperede data", pre:["b40"], m:"Not examined in writing, but it is taught and can come up orally."},
-{id:"c30",t:"c", area:"dkSta", n:"Hypothesis testing on a binomial, significance level, p-value", dk:"Hypotesetest i binomialfordelingen", pre:["c27"], m:"Also kept out of the written paper — oral only."},
+{id:"c30",t:"c", area:"dkSta", n:"Estimating p and hypothesis testing on a binomial: significance level, p-value", dk:"Estimation og hypotesetest i binomialfordelingen", pre:["c27"], m:"Also kept out of the written paper — oral only."},
 
 {id:"c31",t:"c", area:"dkFun", n:"b · aˣ and b · e^(k·x), doubling and halving constants", dk:"Fordoblings- og halveringskonstant", pre:["a24"]},
 {id:"c32",t:"c", area:"dkFun", n:"Power functions and percent-to-percent growth", dk:"Potensfunktioner og procent-procentvækst", pre:["a23"]},
@@ -151,13 +151,15 @@ const T = [
 {id:"c34",t:"c", area:"dkFun", n:"Semi-log and log-log coordinate systems", dk:"Enkelt- og dobbeltlogaritmisk koordinatsystem", pre:["b13"]},
 {id:"c35",t:"c", area:"dkFun", n:"Regression: linear, exponential, power, quadratic, trigonometric", dk:"Regression"},
 {id:"c36",t:"c", area:"dkFun", n:"Judging a model: absolute and relative deviation, systematic variation", dk:"Modelkritik", pre:["c35"]},
+{id:"c43",t:"c", area:"dkFun", n:"Piecewise functions: reading, graphs, continuity, models", dk:"Gaffelforskrift", pre:["a18"]},
 
 {id:"c37",t:"c", area:"dkVrk", n:"CAS software — TI-Nspire, Maple or GeoGebra", dk:"CAS-værktøj", m:"Banned on the Slovak maturita, required in Denmark."},
 {id:"c38",t:"c", area:"dkVrk", n:"Spreadsheets, and importing data from Excel", dk:"Regneark og dataimport", pre:["c37"]},
 {id:"c39",t:"c", area:"dkVrk", n:"The official Matematik A formula booklet", dk:"Formelsamlingen"},
 {id:"c40",t:"c", area:"dkVrk", n:"Exam wording and notation — decimal comma, \"find by calculation\" vs \"read off\"", dk:"„bestem ved beregning“ vs. „aflæs“"},
 {id:"c41",t:"c", area:"dkVrk", n:"Part 1 of the written paper: 3 hours, no tools, everything by hand", dk:"Delprøve 1 uden hjælpemidler", pre:["c39"]},
-{id:"c42",t:"c", area:"dkVrk", n:"Proofs prepared for the oral exam", dk:"Beviser til den mundtlige prøve", pre:["a9"]}
+{id:"c42",t:"c", area:"dkVrk", n:"Proofs prepared for the oral exam", dk:"Beviser til den mundtlige prøve", pre:["a9"]},
+{id:"c44",t:"c", area:"dkVrk", n:"Mathematics in history", dk:"Matematikhistoriske perspektiver", m:"Supplementary material (at least 10 % of the teaching); it can come up at the oral exam."}
 ];
 
 const BY_ID = Object.fromEntries(T.map(x=>[x.id,x]));

@@ -59,7 +59,7 @@ model it runs on; it cannot switch itself, the person picks the model when start
 **Trial verdict (2026-11-13):** the person checked b12–b15, the first batch written by Opus, and was happy with it.
 The split stays: theory by Opus, new tools by Fable.
 
-## Ongoing job: theory + tools for all 126 topics
+## Ongoing job: theory + tools for all 128 topics
 
 Decided with the person, don't reopen:
 
@@ -78,6 +78,10 @@ Decided with the person, don't reopen:
 ### Done
 
 Theory, all 126 topics (finished 2026-11-15): a1–a17, b1–b7 (Základy), a18 a19 a20 a21 a22 a23 a24 a25 a26 b8 b9 b10 b11 b12 b13 b14 b15 (Funkcie), a27–a35, b16–b28 (Planimetria), a36 a37 b29–b35 (Stereometria), a38–a42 b36–b42 (KPŠ), c1–c42 (Danish, English).
+Added 2026-12-03 after comparing with the stx Matematik A curriculum of 2024 (UVM's guidance of November 2025): c43 piecewise
+functions (gaffelforskrift), c44 mathematics in history (supplementary material), and the subtopics c14 "y′ = f(x)",
+c30 "Estimating p" and c42 "Proofs named in the curriculum" (vertex formula, sine and cosine rules, area formula, K(n, r),
+binomial formula, sum rule). Nothing else in the 2024 core content is missing from the app.
 Tools (each file starts with its options and its `presets`; `topics` in each says where it belongs):
 
 | Tool | For | What it does |

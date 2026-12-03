@@ -1,4 +1,4 @@
-/* Binomial hypothesis test (Danish Matematik A) */
+/* Estimating p, binomial hypothesis test (Danish Matematik A) */
 (() => {
 const L = v => ({v, lock:true});
 const Rz = st => st.h && st.h.roz;
@@ -6,12 +6,54 @@ const Rz = st => st.h && st.h.roz;
 THEORY.c30 = {
   mins:25,
   brief:[
+    R`Estimate of $p$ from a sample: $\hat p = \frac{x}{n}$, the share of successes among the $n$ asked.`,
     R`Null hypothesis $H_0$: a claimed value of $p$ (the coin is fair: $p = 0{,}5$). The test asks whether the data contradict it.`,
     R`Significance level $\alpha$ (often 5 %): the risk we accept of rejecting a true $H_0$.`,
     R`$p$-value: the probability, if $H_0$ is true, of a result at least as extreme as the observed one.`,
     R`$p$-value $\leq \alpha$: reject $H_0$. Otherwise we cannot reject it (which does not prove it true).`
   ],
   subs:{
+
+"Estimating p":[
+  R`Often $p$ is simply unknown: the share of all voters who support a party, how often a machine makes a faulty part. We ask $n$ randomly chosen ones; if $x$ of them have the property, the natural **estimate** of the basic probability $p$ is the share in the sample. A test (below) then asks whether a claimed $p$ fits the data.`,
+  {def:"Estimate of the basic probability", tex:R`\hat p = \frac{\va{x}}{\vd{n}} \qquad X \sim b(\vd{n}, p):\ E(X) = np \qquad \sigma(X) = \sqrt{np(1 - p)}`,
+   note:"p̂ is a result of one sample: another sample gives a slightly different p̂. The larger n, the closer p̂ usually lies to p."},
+  {tool:"rozdelenie", ask:R`$X \sim b(n;\ 0{,}3)$, the number of successes in a sample of $n$. The coloured bars are the counts with a share between 0,2 and 0,4 (for $n = 10$: 2 to 4). Set $n = 20$ with 4 to 8, then $n = 40$ with 8 to 16.`,
+   take:R`the chance that the estimate lands within 0,1 of the true $p = 0{,}3$ grows with the sample: about 70 % for $n = 10$, 78 % for $n = 20$ and 88 % for $n = 40$.`,
+   cfg:{typ:"binom", en:true, n:{v:10, min:10, max:40, step:10}, p:L(.3), a:{v:2}, b:{v:4}}},
+  {ex:R`In a poll, 132 of 400 asked will vote for party A. Estimate the share $p$ of A-voters, and how many A-voters you expect among 50 people.`,
+   steps:[
+     ["Estimate.", R`\hat p = \frac{132}{400} = 0{,}33`],
+     ["Expected number among 50.", R`E(X) = 50 \cdot 0{,}33 = 16{,}5`]
+   ],
+   ans:[0.33, 16.5], ord:true,
+   res:"p̂ = 0,33; about 16,5 A-voters among 50."},
+  {ex:R`A quality check finds 6 faulty parts in a sample of 200. Estimate $p$ and use the estimate to find the probability that a box of 20 parts holds at least one faulty part.`,
+   steps:[
+     ["Estimate.", R`\hat p = \frac{6}{200} = 0{,}03`],
+     ["None faulty in 20.", R`P(X = 0) = 0{,}97^{20} \approx 0{,}544`],
+     ["At least one.", R`P(X \geq 1) = 1 - 0{,}97^{20} \approx 0{,}456`]
+   ],
+   ans:[0.03, 0.456205657], ord:true,
+   res:"p̂ = 0,03; P(at least one faulty) ≈ 0,456."},
+  {ex:R`A drawing pin is dropped 20 times and lands point up 13 times. Estimate $p$. Do the data show, at the 5 % level, that $p \neq 0{,}5$?`,
+   steps:[
+     ["Estimate.", R`\hat p = \frac{13}{20} = 0{,}65`],
+     ["Right tail under p = 0,5.", R`P(X \geq 13) \approx 0{,}132`],
+     ["Two-sided p-value.", R`p\text{-value} = 2 \cdot P(X \geq 13) \approx 0{,}263 > 0{,}05`]
+   ],
+   opts:[
+     R`$\hat p = 0{,}65$, but the data do not show that $p \neq 0{,}5$`,
+     R`$\hat p = 0{,}65$, so $p \neq 0{,}5$ is shown at the 5 % level`,
+     R`$\hat p = 0{,}35$, and $p \neq 0{,}5$ is shown at the 5 % level`
+   ],
+   res:"p̂ = 0,65, but the p-value 0,263 is above 5 %: 20 drops are too few to show that p ≠ 0,5."},
+  {tool:"rozdelenie", kind:"uloha", ask:R`$n = 40$, $p = 0{,}3$. Set the range so that the coloured bars are exactly the counts whose share $\frac{X}{40}$ lies between 0,2 and 0,4.`,
+   hint:"0,2 · 40 and 0,4 · 40.",
+   goal:P => P.a === 8 && P.b === 16,
+   cfg:{typ:"binom", en:true, n:L(40), p:L(.3), a:{v:5}, b:{v:10}}},
+  {warn:R`$\hat p$ is an estimate, not the true $p$: write "we estimate $p \approx 0{,}33$", not "$p = 0{,}33$". And the share is out of those **asked** ($n$), not out of the whole population.`}
+],
 
 "Null hypothesis and significance level":[
   R`A coin gives 15 heads in 20 tosses. Is it unfair, or was it chance? A **hypothesis test** starts from the **null hypothesis** $H_0$ (the coin is fair, $p = 0{,}5$) and asks how surprising the data would be if $H_0$ were true. The **alternative hypothesis** says in which direction we look: $p \neq 0{,}5$ (two-sided), $p > 0{,}5$ or $p < 0{,}5$ (one-sided).`,
