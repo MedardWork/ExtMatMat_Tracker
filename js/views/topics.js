@@ -24,6 +24,7 @@ VIEWS.temy = {
   title: () => "Témy",
   render(host){
     ui.tab = ui.route.tab;
+    if(!FILTERS.some(F => F.f === ui.filter)) ui.filter = "all";   /* a filter remembered by an older version */
     host.innerHTML = `<div class="page topics">
       <nav class="tabs" role="tablist" id="tabs"></nav>
       <div class="intro" id="intro"></div>

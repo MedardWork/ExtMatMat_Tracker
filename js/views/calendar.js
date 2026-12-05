@@ -3,6 +3,7 @@
    and the study diary (notes per day and per topic) in the same place.
    Routes: #/kalendar[/m|t[/<iso>[/p]]]   m month, t week (the one containing <iso>);
                                           p = Poznámky (diary) instead of Témy (the plan)
+           #/kalendar alone: the pane and view it was left on (navMem in js/core.js), the day last shown.
            #/dennik… (old links) land on the diary week of that entry.
    A topic's state is its level in the app (no separate ticks); a review counts as done once
    the diary has a note about its topic, or a scored topic test of it, from that week on; the plan's tests
@@ -441,7 +442,7 @@ function notesWeek(anchor, map){
    ============================================================ */
 function calAnchor(r){
   const t = todayIso();
-  return r.d || (r.notes || PLAN_NONE || inPlan(t) ? t : t < PLAN_START ? PLAN_START : PLAN_EXAM);
+  return r.d || calDay() || (r.notes || PLAN_NONE || inPlan(t) ? t : t < PLAN_START ? PLAN_START : PLAN_EXAM);
 }
 function calTitle(r, a){
   if(r.mode === "t"){ const m = mondayOf(a), s = addDays(m, 6); return `${fmtD(m)} – ${fmtD(s)} ${dateOf(s).getFullYear()}`; }

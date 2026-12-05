@@ -305,6 +305,21 @@ icons in the nav, five level buttons, dense rows) and rejected an Apple-like res
   missing to the next mark); the pace card explains the red mark only on Stav plánu. Topic content (O čom to je) is not folded.
 - Not wanted (asked 2026-11-26): a map of all topics by points, a "road to the exam" of weeks, a points-per-hour chart.
 
+### Where things were left, and back (2026-12-05)
+
+The person asked that the app remember where each view was left and that "←" go back where they came from
+(calendar → topic → back landed on the topic list). All in js/core.js ("where each part of the app was left"):
+
+- `navMem` (localStorage `maturita-nav`, per device, not in backups): the calendar's pane + view (a bare `#/kalendar`, i.e. the
+  nav tab, opens them; the day last shown is kept for 3 hours of this run, `calDay()`), the topic list's tab, filter and switches,
+  per topic the tab it was left on (a bare `#/tema/<id>` opens it; **link Podtémy as `#/tema/<id>/podtemy`**, `paneSuffix`) and the
+  subtopic last read in its theory (Teória opens there). `navKeep()` runs after every render and every `data-act` click.
+- `ui.from` = where the open topic was entered from (`originOf`): its "←" and Esc go there (`topicBack`, `goBack`) and the
+  page's scroll position comes back (`scrollMem`, `navBack`). Every history entry gets `{nav, from}` as its state, so browser
+  back / forward restores scroll and origin too; pass `history.state` to any `replaceState`. From the calendar's Témy, ‹ › walk the
+  plan's order ("z plánu"). The desktop app (no browser buttons) takes Cmd+[ / Cmd+], Alt+← / Alt+→ and the mouse side buttons (main.js).
+- The app still starts on Prehľad.
+
 ### Tools on their own page (2026-11-16, Fable)
 
 The person found the tools awkward to use standalone. What the engine (`js/tools/core.js`) offers for that now,

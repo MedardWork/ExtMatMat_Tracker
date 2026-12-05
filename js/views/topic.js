@@ -5,7 +5,7 @@
    Precvičovanie (the topic's tests, past tasks of the external part, "Téma v maturitách"), Poznámky (notes, diary).
    All sections are drawn, the tab only shows its own (data-tp, css/topic.css).
    Keys (when not typing): ← → previous / next topic, same tab · ↑ ↓ pick a subtopic · 0–4 its level (Podtémy)
-                           N new note · T new test (each opens its tab) · Esc back to list
+                           N new note · T new test (each opens its tab) · Esc back where the topic was opened from (ui.from)
    ============================================================ */
 const nf = {t:null, sub:null, lv:null};   /* note filter on the open topic: subtopic key, note level */
 
@@ -16,7 +16,7 @@ function topicPane(r = ui.route){
   if(r.note){ const n = findNote(r.id, r.note); return n && isTask(r.id, n) ? "precvic" : "poznamky"; }
   return "subs";
 }
-const paneSuffix = p => p === "subs" ? "" : "/" + p;
+const paneSuffix = p => p === "subs" ? "/podtemy" : "/" + p;   /* explicit: a bare #/tema/<id> opens the tab it was left on */
 
 VIEWS.tema = {
   title: r => shortName(BY_ID[r.id]),
@@ -30,7 +30,7 @@ VIEWS.tema = {
     if(ui.route.tab === "teoria"){ renderTheory(host); return; }
     /* a fresh note or test asked for from elsewhere opens on its own tab */
     const want = ui.pendingNew === id ? "poznamky" : ui.pendingTest && ui.pendingTest.t === id ? "precvic" : null;
-    if(want && topicPane() !== want){ history.replaceState(null, "", `#/tema/${id}/${want}`); ui.route = parseRoute(); }
+    if(want && topicPane() !== want){ history.replaceState(history.state, "", `#/tema/${id}/${want}`); ui.route = parseRoute(); }
     const pane = topicPane();
     if(ui.pendingNew === id){
       ui.pendingNew = null;
@@ -93,7 +93,7 @@ VIEWS.tema = {
       /* reading: arrows still walk the topics (staying in theory), Esc goes back to the notes side */
       if(e.key === "ArrowLeft" && prev){ e.preventDefault(); go(`#/tema/${prev}/teoria`); }
       else if(e.key === "ArrowRight" && next){ e.preventDefault(); go(`#/tema/${next}/teoria`); }
-      else if(e.key === "Escape"){ go(`#/tema/${id}`); }
+      else if(e.key === "Escape"){ go(`#/tema/${id}/podtemy`); }
       return;
     }
     const subs = subsOf(id), pane = topicPane();
@@ -115,7 +115,7 @@ VIEWS.tema = {
     }
     else if(e.key === "n" || e.key === "N"){ e.preventDefault(); ACTIONS["note-new"](); }
     else if(e.key === "t" || e.key === "T"){ e.preventDefault(); ACTIONS["test-new"](); }
-    else if(e.key === "Escape"){ go(`#/temy/${tabOf(BY_ID[id])}`); }
+    else if(e.key === "Escape"){ goBack(topicBack(id).hash); }
   }
 };
 
@@ -129,12 +129,12 @@ function drawTNav(){
   const id = ui.route.id, x = BY_ID[id];
   const [prev, next] = neighbours(id);
   const pos = ui.seq.indexOf(id);
-  const tab = paneSuffix(topicPane());
+  const tab = paneSuffix(topicPane()), back = topicBack(id);
   const arrow = (to, cls, label, key) => to
     ? `<a class="t-step ${cls}" href="#/tema/${to}${tab}" title="${esc(BY_ID[to].n)} (${key})"><span>${label}</span><b>${esc(shortName(BY_ID[to]))}</b></a>`
     : `<span class="t-step ${cls} off"><span>${label}</span></span>`;
   $("#tNav").innerHTML = `
-    <a class="t-back" href="#/temy/${tabOf(x)}" title="Späť na zoznam (Esc)">← ${TAB_LABEL[tabOf(x)]}</a>
+    <a class="t-back" href="${back.hash}" data-act="nav-back" title="Späť, odkiaľ si tému otvoril (Esc)">← ${esc(back.label)}</a>
     <span class="t-pos">${pos + 1} / ${ui.seq.length}${ui.seqLabel ? ` · ${ui.seqLabel}` : ""}</span>
     <span class="t-steps">${arrow(prev, "prev", "‹ Predošlá", "←")}${arrow(next, "next", "Ďalšia ›", "→")}</span>`;
 }

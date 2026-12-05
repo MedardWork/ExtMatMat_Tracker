@@ -10,7 +10,7 @@ function topicTabs(id, cur){
   const past = ecTasksOf(id).length, tests = testsOf(id).length, notes = topicNotes(id).length, exs = exDoneOf(id);
   const pr = [past ? `${past} ${skTasks(past)}` : "", tests ? `${tests} ${plural(tests, "test", "testy", "testov")}` : ""].filter(Boolean).join(", ");
   const a = (k, path, label, small) => `<a href="#/tema/${id}${path}"${cur === k ? ` aria-current="page"` : ""}>${label}${small ? ` <small>${small}</small>` : ""}</a>`;
-  return `<nav class="t-tabs" aria-label="Zobrazenie témy">${a("subs", "", "Podtémy")}${a("teoria", "/teoria", "Teória", hasTheory(id) ? exs ? `${exs} ${plural(exs, "príklad", "príklady", "príkladov")} ✓` : "" : "pripravuje sa")}${a("precvic", "/precvic", "Precvičovanie", pr)}${a("poznamky", "/poznamky", "Poznámky", notes ? String(notes) : "")}</nav>`;
+  return `<nav class="t-tabs" aria-label="Zobrazenie témy">${a("subs", "/podtemy", "Podtémy")}${a("teoria", "/teoria", "Teória", hasTheory(id) ? exs ? `${exs} ${plural(exs, "príklad", "príklady", "príkladov")} ✓` : "" : "pripravuje sa")}${a("precvic", "/precvic", "Precvičovanie", pr)}${a("poznamky", "/poznamky", "Poznámky", notes ? String(notes) : "")}</nav>`;
 }
 /* the tabs again after notes or tests changed (their counts) */
 function drawTTabs(){
@@ -63,18 +63,21 @@ function drawTheory(ok){
 
   /* highlight in the list whichever subtopic is being read */
   const mark = k => $$("#thToc a").forEach(a => a.toggleAttribute("aria-current", a.dataset.k === k));
-  mark(ui.route.sub && secs.some(s => s.k === ui.route.sub) ? ui.route.sub : secs[0] && secs[0].k);
+  /* no subtopic in the link: open where the theory was left (navMem.sub), unless coming back to a scroll position */
+  const has = k => k && secs.some(s => s.k === k), left = navMem.sub[id];
+  const want = has(ui.route.sub) ? ui.route.sub : !ui.route.sub && !navRestoring && has(left) && left !== secs[0].k ? left : null;
+  mark(want || secs[0] && secs[0].k);
   if("IntersectionObserver" in window){
     const seen = {};
     thSpy = new IntersectionObserver(es => {
       es.forEach(en => { seen[en.target.dataset.k] = en.isIntersecting; });
       const cur = secs.find(s => seen[s.k]);
-      if(cur) mark(cur.k);
+      if(cur){ mark(cur.k); if(navMem.sub[id] !== cur.k){ navMem.sub[id] = cur.k; navSave(); } }
     }, {rootMargin:"-25% 0px -60% 0px"});
     $$("#thMain .th-sec").forEach(s => thSpy.observe(s));
   }
   exSecCounts();
-  if(ui.route.sub) setTimeout(() => { const el = $(`#th-${ui.route.sub}`); if(el) el.scrollIntoView({block:"start"}); }, 0);
+  if(want) setTimeout(() => { const el = $(`#th-${want}`); if(el) el.scrollIntoView({block:"start"}); }, 0);
 }
 
 /* a level changed (here, in another tab, or by key): update the buttons and dots without touching the tools */

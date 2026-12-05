@@ -26,9 +26,25 @@ document.addEventListener("keydown", e => {
   if(v.key) v.key(e);
 });
 
+/* ---------- back / forward in the desktop app, which has no browser buttons ----------
+   Cmd+[ / Cmd+], Alt+← / Alt+→ and the mouse's side buttons, as in a browser (where it does this itself) */
+if(location.protocol === "app:"){
+  document.addEventListener("keydown", e => {
+    if(pal || e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const back = (e.metaKey && e.key === "[") || (e.altKey && e.key === "ArrowLeft");
+    const fwd = (e.metaKey && e.key === "]") || (e.altKey && e.key === "ArrowRight");
+    if(back || fwd){ e.preventDefault(); e.stopImmediatePropagation(); back ? history.back() : history.forward(); }
+  }, true);
+  document.addEventListener("mouseup", e => {
+    if(e.button === 3){ e.preventDefault(); history.back(); }
+    else if(e.button === 4){ e.preventDefault(); history.forward(); }
+  });
+}
+
 /* ---------- go ---------- */
 load().then(() => {
   ui.route = parseRoute();
+  history.replaceState({nav:0, from:null}, "");
   render();
 });
 setInterval(() => { renderMiniClock(); if(ui.route.view === "prehlad") renderClock(); }, 60*60*1000);
