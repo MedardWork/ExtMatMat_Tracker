@@ -522,16 +522,19 @@ ${F}
 `;
 }
 
+/* an item's status in words, for the AI texts (planAiText, sessionStatusText) */
+function planItemSt(x){
+  const k = itemKind(x);
+  if(k === "test") return planScore(x.id) != null ? `napísaný, ${planScore(x.id)}/${planTestMax(x.id)} b.` : "nenapísaný";
+  if(k === "rev") return planStatus(x) === 2 ? "hotové" : "nezačaté";
+  return `${planStatus(x) === 2 ? "hotové" : "nehotové"} (${LV[lv(x.id)].label})`;
+}
+
 function planAiText(){
   ensurePlan();
   if(PLAN_NONE) return planCreateText();
   const def = planOrdered(planDef()), t = todayIso(), pc = planPace();
-  const st = x => {
-    const k = itemKind(x);
-    if(k === "test") return planScore(x.id) != null ? `napísaný, ${planScore(x.id)}/${planTestMax(x.id)} b.` : "nenapísaný";
-    if(k === "rev") return planStatus(x) === 2 ? "hotové" : "nezačaté";
-    return `${planStatus(x) === 2 ? "hotové" : "nehotové"} (${LV[lv(x.id)].label})`;
-  };
+  const st = planItemSt;
   const weeks = PLAN_WEEKS.map(w => {
     const its = PLAN_ITEMS.filter(x => x.w === w.id);
     return its.length ? `  - ${fmtD(w.from)} – ${fmtD(w.to)}: ${its.map(x => `${x.id} ${st(x)}`).join("; ")}` : null;

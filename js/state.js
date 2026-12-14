@@ -6,11 +6,12 @@
      slvAt:  { "topicId/subKey": timestamp },   when that level last changed
      subs:   { topicId: [ {id, n, c, u} ] },    subtopics you added yourself
      rel:    { topicId: {off, at} },            off = moved to "Nerelevantné", left out of the estimate
-     notes:  { topicId: [ {id, title, body, c, u, lv, sub, test?, res?} ] }
+     notes:  { topicId: [ {id, title, body, c, u, lv, sub, test?, res?, min?} ] }
                                                 named notes; c = created, u = updated,
                                                 lv = how well you understand it (0 = not set), sub = subtopic key;
                                                 test = id of the topic test it belongs to (a task of that test),
-                                                res = how that task went: "ok" | "part" | "bad" | "" (not marked)
+                                                res = how that task went: "ok" | "part" | "bad" | "" (not marked),
+                                                min = minutes from the task being posted to the first answer (from a zápis)
      tests:  { topicId: [ {id, d:"YYYY-MM-DD", n, s, m, c, u} ] }
                                                 short tests on a topic: d = the day it was written, n = name (optional),
                                                 s, m = a score typed by hand (only tests from the first version; null now:
@@ -20,8 +21,10 @@
                                                 "bad" | "" (solution open, not marked), a = the answer typed, h = solution steps
                                                 shown first, n = tries, u = when; a reset leaves the tombstone del["ex:" + key]
      upd:    { topicId: timestamp },            last change to levels or notes
-     log:    [ {id, d:"YYYY-MM-DD", text, ts, u, links:[{t, n?}]} ]
-                                                study diary; links point at topics / notes
+     log:    [ {id, d:"YYYY-MM-DD", text, ts, u, k?, m?, from?, to?, links:[{t, n?}]} ]
+                                                study diary; links point at topics / notes. k = "day" (note about the day),
+                                                "t" (about one topic that day), "s" (a study session from a zápis log); none = old.
+                                                m = minutes studied, from / to = "HH:MM" (a session)
      del:    { noteOrEntryId: timestamp },      tombstones, so a deletion survives merging
      epoch:  timestamp,                         bumped by import / reset: a newer epoch wins outright
      recent: [ topicId ],                       last opened topics, newest first
@@ -59,6 +62,9 @@ if(hasClaudeStore)   store = "claude";
 else if(hasLocal)    store = "local";
 
 const isObj = o => o && typeof o === "object" && !Array.isArray(o);
+/* minutes of a session or a task: a whole number from 1 to 24 h; "9:05" → "09:05" */
+const logMinOk = v => v !== "" && v != null && isFinite(+v) && Math.round(+v) >= 1 && +v <= 1440;
+const hhmm = v => { const m = /^(\d{1,2}):(\d\d)$/.exec(String(v || "").trim()); return m && +m[1] < 24 && +m[2] < 60 ? m[1].padStart(2, "0") + ":" + m[2] : ""; };
 
 /* subtopics: the list in SUBS, each keyed by its name */
 const subKey = name => norm(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
@@ -113,14 +119,17 @@ function tidy(s){
         id: String(n.id || uid()), title: String(n.title || ""), body: String(n.body || ""),
         c: +n.c || Date.now(), u: +n.u || +n.c || Date.now(),
         lv: n.lv >= 1 && n.lv <= 4 ? +n.lv : 0, sub: String(n.sub || ""),
-        ...(n.test ? {test: String(n.test), res: TASK_RES.includes(n.res) ? n.res : ""} : {})
+        ...(n.test ? {test: String(n.test), res: TASK_RES.includes(n.res) ? n.res : ""} : {}),
+        ...(logMinOk(n.min) ? {min: Math.round(+n.min)} : {})
       }));
     }
     if(list.length && BY_ID[id]) s.notes[id] = list; else delete s.notes[id];
   }
   s.log = s.log.filter(e => isObj(e) && typeof e.d === "string").map(e => ({
     id: String(e.id || uid()), d: e.d, text: String(e.text || ""), ts: +e.ts || Date.now(), u: +e.u || +e.ts || Date.now(),
-    ...(e.k === "day" || e.k === "t" ? {k: e.k} : {}),
+    ...(e.k === "day" || e.k === "t" || e.k === "s" ? {k: e.k} : {}),
+    ...(logMinOk(e.m) ? {m: Math.round(+e.m)} : {}),
+    ...(hhmm(e.from) ? {from: hhmm(e.from)} : {}), ...(hhmm(e.to) ? {to: hhmm(e.to)} : {}),
     links: Array.isArray(e.links)
       ? e.links.filter(l => isObj(l) && BY_ID[l.t]).map(l => l.n ? {t:l.t, n:String(l.n)} : {t:l.t})
       : []
@@ -651,6 +660,13 @@ function addLog(d, text, links){
   return e;
 }
 const findLog = id => state.log.find(e => e.id === id);
+/* minutes studied by the diary (sessions from a zápis log) in the last n days, today included: {min, n} */
+function logMinutes(days){
+  const from = addDays(todayIso(), 1 - days);
+  const es = state.log.filter(e => e.m && e.d >= from && e.d <= todayIso());
+  return {min: es.reduce((a, e) => a + e.m, 0), n: es.length};
+}
+const minTxt = m => m >= 90 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`;
 function updateLog(id, patch){
   const e = findLog(id);
   if(e) Object.assign(e, patch, {u:Date.now()});

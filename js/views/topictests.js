@@ -114,7 +114,7 @@ const bareTask = n => !n.title.trim() && !n.body.trim() && !n.sub;
 function taskHtml(tid, n, i){
   if(ui.editing && ui.editing.n === n.id) return noteEditorHtml(tid, n);
   if(bareTask(n)) return `<div class="task-chip r-${n.res || "no"}" id="note-${n.id}">
-    <span class="tk-no">Úloha ${i + 1}</span>${taskResSeg(n, true)}
+    <span class="tk-no">Úloha ${i + 1}${n.min ? ` · ~${n.min} min` : ""}</span>${taskResSeg(n, true)}
     <span class="tk-acts"><button data-act="note-edit" data-n="${n.id}" title="Pripísať k úlohe poznámku">✎</button><button class="danger" data-act="note-del" data-n="${n.id}" title="Zmazať úlohu">×</button></span>
   </div>`;
   const folded = ui.collapsed.has(n.id);
@@ -124,7 +124,7 @@ function taskHtml(tid, n, i){
       <button class="note-fold" data-act="note-fold" data-n="${n.id}" aria-expanded="${!folded}" title="${folded ? "Rozbaliť" : "Zbaliť"}">▾</button>
       <div class="note-hd">
         <h4 class="note-title">${inline(taskTitle(n, i))}</h4>
-        ${sn ? `<div class="note-date"><span class="note-sub">${esc(sn)}</span></div>` : ""}
+        ${sn || n.min ? `<div class="note-date">${sn ? `<span class="note-sub">${esc(sn)}</span>` : ""}${n.min ? `<span class="note-min" title="Od zadania po prvú odpoveď">~${n.min} min</span>` : ""}</div>` : ""}
         ${taskResSeg(n)}
       </div>
       <div class="note-acts">

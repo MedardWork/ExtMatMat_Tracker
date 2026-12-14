@@ -300,7 +300,7 @@ function drawTNotes(){
         <button class="note-fold" data-act="note-fold" data-n="${n.id}" aria-expanded="${!folded}" title="${folded ? "Rozbaliť" : "Zbaliť"}">▾</button>
         <div class="note-hd">
           <h3 class="note-title">${inline(noteTitle(n))}</h3>
-          <div class="note-date">${sn ? `<button class="note-sub" data-act="sub-filter" data-k="${n.sub}" title="Poznámky k tejto podtéme">${esc(sn)}</button>` : ""}${fmtIso(isoOf(n.c))} · ${weekdayOf(isoOf(n.c))}${edited}${logs.length ? ` · <a href="#/dennik/${logs.sort(byLogDesc)[0].id}">v denníku ${logs.length}×</a>` : ""}</div>
+          <div class="note-date">${sn ? `<button class="note-sub" data-act="sub-filter" data-k="${n.sub}" title="Poznámky k tejto podtéme">${esc(sn)}</button>` : ""}${fmtIso(isoOf(n.c))} · ${weekdayOf(isoOf(n.c))}${n.min ? ` · <span class="note-min" title="Od zadania po prvú odpoveď">~${n.min} min</span>` : ""}${edited}${logs.length ? ` · <a href="#/dennik/${logs.sort(byLogDesc)[0].id}">v denníku ${logs.length}×</a>` : ""}</div>
           ${noteLvSeg(n)}
         </div>
         <div class="note-acts">
@@ -542,8 +542,8 @@ function drawTSide(){
         <a class="btn small ghost" href="${calHash("t", today, true)}">Otvoriť deň</a>
       </div>
     </div>
-    ${logs.length ? `<h3 class="t-log-h">Skôr</h3><ul class="side-log">${logs.slice(0, 12).map(e => `<li><a href="${calHash("t", e.d, true)}">
-        <span class="sl-date">${fmtAgo(e.d)}</span>
+    ${logs.length ? `<h3 class="t-log-h">Z denníka</h3><ul class="side-log">${logs.slice(0, 12).map(e => `<li><a href="${calHash("t", e.d, true)}">
+        <span class="sl-date">${fmtAgo(e.d)}${e.m ? ` · ${minTxt(e.m)}` : ""}${e.k === "s" ? " · sedenie" : ""}</span>
         <span class="sl-text">${inline(plainText(e.text, 120))}</span>
       </a></li>`).join("")}</ul>` : ""}
   </section>`;

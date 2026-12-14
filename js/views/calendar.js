@@ -392,6 +392,7 @@ function dayTopics(d){
   for(const key in state.slvAt) if(isoOf(state.slvAt[key]) === d) add(key.split("/")[0], "lv");
   for(const t in state.notes) for(const n of state.notes[t]) if(!isTask(t, n) && (isoOf(n.c) === d || isoOf(n.u) === d)) add(t, "note").notes.push(n);
   for(const e of dayNotes(d)) if(e.k === "t" && e.links[0]) add(e.links[0].t, "log");
+  for(const e of dayNotes(d)) if(e.k === "s") e.links.forEach(l => add(l.t, "ses"));
   for(const r of testsOnDay(d)) add(r.t, "test");
   return out;
 }
@@ -503,8 +504,8 @@ function notesCell(map){
       const dn = dayNote(d), tops = dayTopics(d).filter(r => !(r.why.size === 1 && (r.why.has("plan") || r.why.has("rev"))));
       if(dn) body += `<div class="nt-day">${esc(plainText(dn.text, 70))}</div>`;
       if(tops.length) body += `<div class="nt-dots">${tops.map(r => `<i class="dot l${lv(r.t)}" title="${esc(BY_ID[r.t].n)}"></i>`).join("")}</div>`;
-      const cnt = dayNotes(d).filter(e => e.text.trim()).length;
-      if(cnt) body += `<span class="nt-cnt">✎ ${cnt}</span>`;
+      const cnt = dayNotes(d).filter(e => e.text.trim()).length, mins = dayNotes(d).reduce((a, e) => a + (e.m || 0), 0);
+      if(cnt || mins) body += `<span class="nt-cnt">${cnt ? `✎ ${cnt}` : ""}${cnt && mins ? " · " : ""}${mins ? `${minTxt(mins)}` : ""}</span>`;
       const tests = testsOnDay(d);
       if(tests.length) body += `<div class="nt-tests">${tests.map(r => testBadge(r.t, r.x)).join("")}</div>`;
     }
@@ -525,6 +526,7 @@ function notesWeek(anchor, map){
       continue;
     }
     const dn = dayNote(d), tops = dayTopics(d);
+    const sessions = dayNotes(d).filter(e => e.k === "s").sort((a, b) => (a.from || "").localeCompare(b.from || "") || a.ts - b.ts);
     const legacy = dayNotes(d).filter(e => !e.k || (e.k === "day" && e !== dn) || (e.k === "t" && e !== topicNote(d, e.links[0] && e.links[0].t)));
     const rows = tops.map(r => {
       const tn = topicNote(d, r.t), v = lv(r.t);
@@ -532,6 +534,7 @@ function notesWeek(anchor, map){
       if(r.why.has("plan")) tags.push("podľa plánu");
       if(r.why.has("rev")) tags.push("opakovanie podľa plánu");
       if(r.why.has("lv")) tags.push(`ohodnotené: ${LV[v].label}`);
+      if(r.why.has("ses")) tags.push("na sedení");
       const tests = testsOf(r.t).filter(x => x.d === d).sort((a, b) => a.c - b.c).map(x => {
         const p = pctTxt(r.t, x);
         return `<a class="cn-test ${testCls(r.t, x)}" href="${testHref(r.t, x)}" title="${esc(testTitle(r.t, x))}">${esc(testName(r.t, x))} <b>${scoreTxt(r.t, x)}</b>${p ? ` · ${p}` : ""}</a>`;
@@ -549,8 +552,14 @@ function notesWeek(anchor, map){
       ${noteField(`cn|e|${e.id}`, e.text, "+ text záznamu")}
       ${e.links.length ? `<div class="chips">${e.links.map(l => linkChip(l)).join("")}</div>` : ""}
       <button class="cn-del" data-act="cn-del" data-id="${e.id}" title="Zmazať záznam">×</button></div>`).join("");
+    const ses = sessions.map(e => `<div class="cn-old cn-ses" id="cn-${e.id}">
+      <div class="cn-sh"><b>Sedenie${e.from && e.to ? ` ${e.from}–${e.to}` : ""}</b>${e.m ? ` · ${minTxt(e.m)}` : ""}</div>
+      ${noteField(`cn|e|${e.id}`, e.text, "+ text záznamu")}
+      ${e.links.length ? `<div class="chips">${e.links.map(l => linkChip(l)).join("")}</div>` : ""}
+      <button class="cn-del" data-act="cn-del" data-id="${e.id}" title="Zmazať záznam">×</button></div>`).join("");
     html += `<section class="card cn-day${d === t ? " today" : ""}" ${dn ? `id="cn-${dn.id}"` : ""}>${head}
       <div class="cn-dnote"><span class="cn-label">Deň</span>${noteField(`cn|day|${d}`, dn ? dn.text : "", "+ poznámka k celému dňu")}</div>
+      ${ses ? `<div class="cn-olds"><span class="cn-label">${sessions.length > 1 ? "Sedenia" : "Sedenie"}</span>${ses}</div>` : ""}
       ${rows ? `<div class="cn-topics">${rows}</div>` : `<p class="muted cn-plan">V tento deň nie je nič v pláne ani ohodnotené.</p>`}
       ${old ? `<div class="cn-olds"><span class="cn-label">Záznamy</span>${old}</div>` : ""}
       <div class="cn-adds"><button class="chip add" data-act="cn-topic" data-d="${d}">+ Pridať tému</button>

@@ -186,7 +186,7 @@ action("zapis-apply", () => {
   const r = zapisApply(zapisPending);
   zapisPending = null;
   save(); render();
-  const what = [r.tests ? `${r.tests} ${plural(r.tests, "test", "testy", "testov")}` : "", r.notes ? `${r.notes} ${plural(r.notes, "poznámka", "poznámky", "poznámok")}` : "", r.removed ? `zmazané ${r.removed} ${plural(r.removed, "poznámka", "poznámky", "poznámok")} s testami` : ""].filter(Boolean).join(", ");
+  const what = [r.tests ? `${r.tests} ${plural(r.tests, "test", "testy", "testov")}` : "", r.notes ? `${r.notes} ${plural(r.notes, "poznámka", "poznámky", "poznámok")}` : "", r.logs ? `${r.logs} ${plural(r.logs, "záznam", "záznamy", "záznamov")} v denníku` : "", r.removed ? `zmazané ${r.removed} ${plural(r.removed, "poznámka", "poznámky", "poznámok")} s testami` : ""].filter(Boolean).join(", ");
   toast(`Pridané do postupu${what ? `: ${what}` : ""}.`, () => { state = migrate(JSON.parse(before)); newEpoch(); save(); render(); });
 });
 action("zapis-cancel", () => { zapisPending = null; $("#zapisCheck").innerHTML = ""; });
@@ -217,6 +217,7 @@ function planCardHtml(){
       : foldTxt("Plán zmeníš cez AI (Claude, ChatGPT…).", "Keď si napred alebo pozadu, skopíruj plán pre AI, napíš, čo treba zmeniť, a celú odpoveď vlož späť. Appka plán skontroluje a ukáže zmeny. Mení sa len plán: hodnotenia, poznámky a body z testov zostanú.", "muted")}
     <div class="tools">
       <button class="btn ${PLAN_NONE ? "" : "ghost"}" data-act="plan-copy">${PLAN_NONE ? "Vytvoriť plán s AI" : "Skopírovať pre AI"}</button>
+      <button class="btn ghost" data-act="ses-copy" title="Krátky stav (plán, tempo, úrovne) na začiatok sedenia s AI">Stav pre sedenie</button>
       ${PLAN_NONE ? "" : `<button class="btn ghost" data-act="plan-copy-raw" title="Len údaje plánu (JSON), bez pokynov pre AI">Skopírovať len plán</button>`}
       <button class="btn ghost" data-act="plan-paste">Vložiť plán</button>
       ${PLAN_NONE ? "" : `<button class="btn ghost" data-act="plan-download">Stiahnuť plán</button>`}
@@ -298,7 +299,7 @@ function downloadText(text, name){
 }
 async function copyOr(txt, ok){
   try{ await navigator.clipboard.writeText(txt); toast(ok); }
-  catch(err){ const o = $("#planOut"); o.hidden = false; o.value = txt; o.select(); toast("Skopíruj text z poľa nižšie."); }
+  catch(err){ const o = $("#planOut") || $("#sesOut"); o.hidden = false; o.value = txt; o.select(); toast("Skopíruj text z poľa nižšie."); }
 }
 action("plan-copy", () => { ensurePlan(); copyOr(planAiText(), PLAN_NONE ? "Text je v schránke. Vlož ho do chatu s AI a odpovedz na jej otázky." : "Plán je v schránke. Vlož ho do chatu s AI a napíš, čo treba zmeniť."); });
 action("plan-copy-raw", () => { ensurePlan(); const d = planDef(); if(d) copyOr(planText(d), "Plán (bez pokynov pre AI) je v schránke."); });

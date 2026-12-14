@@ -257,6 +257,65 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
   await wait(150);
   check(!/nová poznámka/.test(await ev(() => document.querySelector("#zapisCheck").innerText)), "the same zápis again adds no note twice");
   await page.click('[data-act="zapis-cancel"]');
+
+  /* ---------- zápis log: a diary entry with minutes (and minutes per task / note) ---------- */
+  const zap3 = await ev(d => "```json\n" + JSON.stringify({format:"maturita-zapis-1", date:d,
+    log:{text:"Opakovanie podielových nerovníc, 5 úloh; chyba E1 znova pri úlohe 2.", from:"16:18", to:"17:26", minutes:62, topics:["b4", "zz9"]},
+    topics:[{topic:"b4", tests:[{date:d, name:"Mini test", tasks:[{res:"ok", title:"A1: podiel", text:"…", min:7}, {res:"part", title:"A2: znamienka", text:"…"}]}],
+      notes:[{title:"E1: delenie záporným", text:"Pri delení záporným číslom sa otočí znak.", level:"slabo", min:12}]}]}) + "\n```", d2);
+  await page.goto(BASE + "#/nastavenia");
+  await wait(200);
+  if(await ev(() => !document.querySelector("#importArea").offsetParent)) await page.click('[data-act="import-toggle"]');
+  await page.fill("#importArea", zap3);
+  await page.click('[data-act="import"]');
+  await wait(150);
+  const prev3 = await ev(() => document.querySelector("#zapisCheck").innerText);
+  check(/Denník .*: 1 záznam, 62 min \(16:18–17:26\)/.test(prev3) && /„zz9“ sa v appke nenašla/.test(prev3), "zápis log: the preview shows the diary entry with its minutes and the unknown topic");
+  await page.click('[data-act="zapis-apply"]');
+  await wait(150);
+  const logOk = () => ev(d => {
+    const es = state.log.filter(e => e.k === "s");
+    const t = testTasks("b4", (state.tests.b4 || [])[0].id), n = topicNotes("b4").find(x => x.title === "E1: delenie záporným");
+    return es.length === 1 && es[0].d === d && es[0].m === 62 && es[0].from === "16:18" && es[0].to === "17:26" && JSON.stringify(es[0].links) === '[{"t":"b4"}]'
+      && t.find(x => x.title === "A1: podiel").min === 7 && !("min" in t.find(x => x.title === "A2: znamienka")) && n && n.min === 12;
+  }, d2);
+  check(await logOk(), "zápis log added: one session entry on its day, linked to b4, 62 min; minutes kept on the task and the note");
+  await page.goto(BASE + "#/nastavenia");
+  await wait(200);
+  if(await ev(() => !document.querySelector("#importArea").offsetParent)) await page.click('[data-act="import-toggle"]');
+  await page.fill("#importArea", zap3);
+  await page.click('[data-act="import"]');
+  await wait(150);
+  check(/Denník .*: tento záznam už v appke je/.test(await ev(() => document.querySelector("#zapisCheck").innerText)), "the same zápis again: the diary entry is not added twice");
+  await page.click('[data-act="zapis-cancel"]');
+  await page.reload();
+  await wait(400);
+  check(await logOk(), "kept after reload: m, from, to, min");
+  await page.goto(BASE + `#/kalendar/t/${d2}/p`);
+  await wait(250);
+  check(await ev(() => { const s = document.querySelector(".cn-ses"); return !!s && /Sedenie 16:18–17:26 · 62 min/.test(s.innerText) && /podielových/.test(s.innerText); }), "the calendar's day shows the session with its minutes");
+  await page.goto(BASE + `#/kalendar/m/${d2}/p`);
+  await wait(200);
+  check(await ev(d => /62 min/.test(document.querySelector(`.cal-cell[data-d="${d}"]`).innerText), d2), "the month's cell shows the day's minutes");
+  await page.goto(BASE + "#/tema/b4/poznamky");
+  await wait(250);
+  check(await ev(() => /62 min · sedenie/.test(document.querySelector(".t-log").innerText) && /~12 min/.test(document.querySelector("#tNotes").innerText)), "the topic's Poznámky tab shows the session with minutes and the note's ~12 min");
+  await page.goto(BASE + "#/tema/b4/precvic");
+  await wait(250);
+  check(await ev(() => /~7 min/.test(document.querySelector("#tTests").innerText)), "the task shows ~7 min");
+  await page.goto(BASE + "#/kalendar/s");
+  await wait(250);
+  check(await ev(() => /62 min za 7 dní/.test(document.querySelector("#planForecast").innerText)), "Stav plánu: minutes of the last 7 and 21 days (Skutočné tempo)");
+
+  /* ---------- Stav pre sedenie: the short status for the tutor ---------- */
+  const ses = await ev(() => sessionStatusText());
+  check(ses.length <= 1600 && /^STAV Z APPKY/.test(ses) && /zápis: log ✓/.test(ses) && /Týždeň /.test(ses) && /Tempo: /.test(ses) && /62 min za 7 dní/.test(ses) && /Namerané tempo: /.test(ses) && /\n3: .*\bb4\b|\b[0-4]: .*\bb4\b/.test(ses),
+    `Stav pre sedenie: date, version, week, pace, minutes, levels, ${ses.length} characters`);
+  await page.goto(BASE + "#/");
+  await wait(200);
+  await page.click('#planToday [data-act="ses-copy"]');
+  await wait(150);
+  check(await ev(() => /STAV Z APPKY/.test(document.querySelector("#sesOut").value) || document.querySelector("#sesOut").hidden), "Stav pre sedenie on Prehľad: copied (or shown to copy by hand)");
   /* in the topic page: one task to the notes (with undo), then the whole test undone into notes */
   const u2 = await ev(() => {
     const x = state.tests.a12[0];

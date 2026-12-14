@@ -38,7 +38,9 @@ function renderPlanToday(){
   html += `<div class="resume-acts">
     ${PLAN_NONE ? `<a class="btn" href="#/kalendar/s" data-act="plan-goto">Vytvoriť plán</a>` : ""}
     <a class="btn${PLAN_NONE ? " ghost" : ""}" href="${calHash("t", t, true)}">✎ Poznámky k dnešku</a>
-    ${PLAN_NONE ? "" : `<a class="btn ghost" href="${calHash("t", d || t, false)}">Týždeň v kalendári</a>`}</div>`;
+    ${PLAN_NONE ? "" : `<a class="btn ghost" href="${calHash("t", d || t, false)}">Týždeň v kalendári</a>`}
+    <button class="btn ghost" data-act="ses-copy" title="Krátky stav (plán, tempo, úrovne) na začiatok sedenia s AI">Stav pre sedenie</button></div>
+    <textarea id="sesOut" class="plan-out" readonly hidden></textarea>`;
   host.innerHTML = html;
 }
 
