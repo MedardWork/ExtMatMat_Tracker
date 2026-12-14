@@ -38,12 +38,14 @@ const calHash = (mode, d, notes) => `#/kalendar/${mode === "g" && !notes ? "m" :
 const planDaysOf = x => Object.keys(PLAN_BY_DAY).filter(d => PLAN_BY_DAY[d].some(p => p.it === x)).sort();
 
 /* ---------- state of a plan item, from the app's own data ---------- */
-/* 0 not started, 1 started, 2 done */
+/* 0 not started, 1 started, 2 done. A review (opak:<topic>) is done by a diary note about its topic, a scored
+   test of it, or a note of its own (not a test's task) written in its week or later */
 function planStatus(x){
   if(PLAN_REVIEW[x.id]){
     const w = PLAN_WEEKS.find(w => w.id === x.w), t = PLAN_REVIEW[x.id];
     return state.log.some(e => e.d >= w.from && e.links.some(l => l.t === t) && (e.text.trim() || !e.k))
-      || testsOf(t).some(y => y.d >= w.from && hasScore(t, y)) ? 2 : 0;
+      || testsOf(t).some(y => y.d >= w.from && hasScore(t, y))
+      || topicNotes(t).some(n => isoOf(n.c) >= w.from && ((n.title || "").trim() || (n.body || "").trim())) ? 2 : 0;
   }
   if(isPlanTest(x)) return planScore(x.id) != null ? 2 : 0;
   const v = lv(x.id);

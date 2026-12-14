@@ -152,7 +152,7 @@ Reworked the same day on their request:
   last study day (replaced "Pokračuj"), pace, milestones, rules.
 - No separate ticks: a topic is done at level "ide to" or more (a lower level says nothing about work done: people rate
   topics "neviem" long before the plan reaches them); a review (`PLAN_REVIEW`)
-  is done once the diary has a note about its topic from that week on; test scores live in `state.plan.tests`
+  is done once the diary or the topic's own notes (not test tasks; `n.c`, non-empty) have a note about its topic from that week on; test scores live in `state.plan.tests`
   (merged per test by `at`, see `tidy` and `mergeStates` in state.js).
 - **Pace** (`planPace` in calendar.js, 2026-11-20): only finished items count. The plan wants an item finished once
   `planEndOf(x)` is past: its last planned day; a test its date; an item with blocks in `PLAN_OVER` the end of the next week

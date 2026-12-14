@@ -242,7 +242,7 @@ sessions each needs (1 session = 2 blocks of 45 minutes), plus day templates (sc
 with their time blocks. The app fills each week's maths blocks with its topics in order; what does not fit goes
 into the reserve blocks of the reserve days, and anything left is shown as a warning. A topic counts as done at
 level *ide to* or better and as started at *neviem* / *slabo*, so there is nothing to tick off by hand; a review counts
-once you write a note about its topic or a scored test on it that week; a test counts once its score is typed into its
+once you write a note about its topic (in the diary or among the topic's notes) or a scored test on it that week or later; a test counts once its score is typed into its
 day in the calendar.
 
 The plan is part of your saved progress: *Skopírovať / Stiahnuť postup* include it, and *Stiahnuť plán* saves the
