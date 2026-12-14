@@ -13,12 +13,12 @@ const PLAN_FORMAT = "maturita-plan-1";
 const PLAN_KIND = {math:"blok na tému z plánu", rev:"opakovanie", test:"test na čas", dses:"príprava na iný predmet (napríklad ústnu skúšku)",
   school:"škola alebo stáž", food:"jedlo", flex:"škola alebo rezerva; sem idú témy, ktoré sa nezmestia", free:"voľno", break:"prestávka"};
 const PLAN_WD = ["Ne","Po","Ut","St","Št","Pi","So"];   /* keys of def.weekdays, by Date.getDay() */
-const PLAN_TOP = ["format","start","exam","weeks","tests","day_texts","events","milestones","weekdays","periods","reserve_days","changes","days","rules"];
+const PLAN_TOP = ["format","start","exam","end","exams","weeks","tests","day_texts","events","milestones","weekdays","periods","reserve_days","changes","days","rules"];
 
 let PLAN;                 /* the def compiled last (undefined before the first compile; null = no plan) */
 let PLAN_ERR = null;      /* errors of a stored def that could not be used (then the default is shown) */
 let PLAN_NONE = false;    /* no plan at all: nothing pasted and no default */
-let PLAN_START, PLAN_EXAM, PLAN_WEEKS, PLAN_ITEMS, PLAN_TESTS, PLAN_PHASE2, PLAN_MILESTONES, PLAN_DAYS,
+let PLAN_START, PLAN_EXAM, PLAN_END, PLAN_EXAMS, PLAN_TRACKS, PLAN_WEEKS, PLAN_ITEMS, PLAN_TESTS, PLAN_PHASE2, PLAN_MILESTONES, PLAN_DAYS,
     PLAN_EVENTS, PLAN_RULES, PLAN_REVIEW, PLAN_SLOTS, PLAN_OVER, PLAN_BY_DAY, PLAN_TOTAL, planDayType;
 
 const planDef = () => state.plan.def || PLAN_DEFAULT;
@@ -36,12 +36,12 @@ function ensurePlan(){
   }
   if(!P && PLAN_DEFAULT) P = compilePlan(PLAN_DEFAULT);
   PLAN_NONE = !P;
-  usePlan(P || {start:"", exam:"", weeks:[], items:[], tests:[], texts:[], milestones:[], days:{}, events:[], rules:[], review:{},
+  usePlan(P || {start:"", exam:"", end:"", exams:[], tracks:[], weeks:[], items:[], tests:[], texts:[], milestones:[], days:{}, events:[], rules:[], review:{},
     slots:{}, over:{}, byDay:{}, total:0, dayType:() => null});
   PLAN = def;
 }
 function usePlan(P){
-  ({start:PLAN_START, exam:PLAN_EXAM, weeks:PLAN_WEEKS, items:PLAN_ITEMS, tests:PLAN_TESTS, texts:PLAN_PHASE2,
+  ({start:PLAN_START, exam:PLAN_EXAM, end:PLAN_END, exams:PLAN_EXAMS, tracks:PLAN_TRACKS, weeks:PLAN_WEEKS, items:PLAN_ITEMS, tests:PLAN_TESTS, texts:PLAN_PHASE2,
     milestones:PLAN_MILESTONES, days:PLAN_DAYS, events:PLAN_EVENTS, rules:PLAN_RULES, review:PLAN_REVIEW,
     slots:PLAN_SLOTS, over:PLAN_OVER, byDay:PLAN_BY_DAY, total:PLAN_TOTAL, dayType:planDayType} = P);
 }
@@ -50,28 +50,32 @@ const planAddDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n);
 
 /* ---------- def → tables. Internal shapes (short keys) are what calendar.js and plancards.js use. ---------- */
 function compilePlan(def){
-  const P = {start:def.start, exam:def.exam};
+  /* end: the plan's last day (after the maturita when other exams follow); exam stays the maturita */
+  const P = {start:def.start, exam:def.exam, end:def.end || def.exam};
+  P.exams = (def.exams || []).map(e => ({d:e.date, n:e.name, tr:e.track || ""}));
   P.weeks = def.weeks.map((w, i) => ({id:"w" + i, from:w.from, to:w.to, cap:w.capacity, phase:w.phase === 2 ? 2 : 0, notes:w.notes || []}));
-  P.tests = (def.tests || []).map(t => ({id:t.id, d:t.date, y:t.year == null ? "" : String(t.year), n:t.name}));
+  P.tests = (def.tests || []).map(t => ({id:t.id, d:t.date, y:t.year == null ? "" : String(t.year), n:t.name, day:t.day || "test", m:t.points || 30}));
   const testBy = Object.fromEntries(P.tests.map(t => [t.id, t]));
   P.review = {};
   P.items = def.weeks.flatMap((w, i) => (w.items || []).map(it => {
     const rev = it.id.startsWith("opak:") ? it.id.slice(5) : null;
     if(rev) P.review[it.id] = rev;
     const n = it.name || (rev ? `Opakovanie: ${shortName(BY_ID[rev])}` : BY_ID[it.id] ? BY_ID[it.id].n : testBy[it.id].n);
-    return {id:it.id, w:"w" + i, s:+it.sessions, n};
+    return {id:it.id, w:"w" + i, s:+it.sessions, n, tr:it.track || ""};
   }));
+  P.tracks = [...new Set(P.items.map(x => x.tr).filter(Boolean))];
   P.texts = (def.day_texts || []).map(p => ({d:p.date, to:p.to, w:p.text}));
   P.events = (def.events || []).map(e => ({d:e.date, to:e.to, n:e.name, note:e.note, k:e.kind}));
   P.milestones = (def.milestones || []).map(m => ({d:m.date, t:m.text, ids:m.ids && m.ids.length ? m.ids : null, exam:!!m.exam}));
   P.days = Object.fromEntries(Object.entries(def.days).map(([k, v]) => [k, {n:v.name, note:v.note || "", s:v.slots}]));
   P.rules = (def.rules || []).map(r => [r.title, r.points || []]);
 
-  /* which template a date follows: a test that day → "test"; else the first period it falls in; else its weekday */
-  const testDays = new Set(P.tests.map(t => t.d));
+  /* which template a date follows: a test that day → its own template (day, default "test"); else the first
+     period it falls in; else its weekday */
+  const testDay = Object.fromEntries(P.tests.filter(t => P.days[t.day]).map(t => [t.d, t.day]));
   P.dayType = d => {
     const wd = dateOf(d).getDay();
-    if(testDays.has(d) && P.days.test) return "test";
+    if(testDay[d]) return testDay[d];
     for(const p of def.periods || []) if(d >= p.from && d <= p.to && !(p.weekdays_only && (wd === 0 || wd === 6))) return p.day;
     return def.weekdays[PLAN_WD[wd]];
   };
@@ -79,7 +83,7 @@ function compilePlan(def){
   const changes = {};
   for(const c of def.changes || []) (changes[c.date] ||= []).push(c);
   const daySlots = d => {
-    let s = P.days[P.dayType(d)].s.map(([f, t, k, l]) => ({f, t, k, l}));
+    let s = P.days[P.dayType(d)].s.map(([f, t, k, l, tr]) => ({f, t, k, l, tr:tr || ""}));
     for(const c of changes[d] || []){
       const out = [];
       for(const x of s){
@@ -87,16 +91,19 @@ function compilePlan(def){
         if(x.f < c.from) out.push({...x, t:c.from});
         if(x.t > c.to) out.push({...x, f:c.to});
       }
-      out.push({f:c.from, t:c.to, k:c.kind, l:c.label || ""});
+      out.push({f:c.from, t:c.to, k:c.kind, l:c.label || "", tr:c.track || ""});
       s = out.sort((a, b) => a.f.localeCompare(b.f));
     }
     return s;
   };
 
   /* the week's items put into its maths blocks, in order (1 block = half a session); what does not fit
-     goes into the flex blocks of the reserve days; what still does not fit is listed in P.over */
+     goes into the flex blocks of the reserve days; what still does not fit is listed in P.over.
+     A block with a track (5th element of a slot, or a change's track) takes only items of that track;
+     a block without one takes anything: first each track fills its own blocks, then whatever is left
+     (untracked items and what did not fit into its track's blocks) fills the untracked blocks, in plan order. */
   P.slots = {}; P.over = {};
-  for(let d = P.start; d <= P.exam; d = planAddDays(d, 1)) P.slots[d] = daySlots(d);
+  for(let d = P.start; d <= P.end; d = planAddDays(d, 1)) P.slots[d] = daySlots(d);
   const reserve = new Set(def.reserve_days || []);
   for(const w of P.weeks){
     const items = P.items.filter(x => x.w === w.id);
@@ -105,24 +112,33 @@ function compilePlan(def){
       const slot = (P.slots[testBy[x.id].d] || []).find(s => s.k === "test");
       if(slot) Object.assign(slot, {it:x, n:1, of:1});
     }
-    const free = items.filter(x => !testBy[x.id]);
-    const need = free.reduce((a, x) => a + Math.round(x.s * 2), 0);
+    const pieces = items.filter(x => !testBy[x.id]).flatMap(x => {
+      const of = Math.round(x.s * 2);
+      return Array.from({length:of}, (_, k) => ({x, n:k + 1, of}));
+    });
     const cand = [];
     for(let d = w.from; d <= w.to; d = planAddDays(d, 1)){
       const type = P.dayType(d);
-      if(type === "test" || !P.slots[d]) continue;
+      if(testDay[d] || !P.slots[d]) continue;
       for(const s of P.slots[d]) if(s.k === "math" || (s.k === "flex" && reserve.has(type))) cand.push(s);
     }
-    let extra = need - cand.filter(s => s.k === "math").length;
-    const use = cand.filter(s => s.k === "math" || extra-- > 0);
-    let i = 0;
-    for(const x of free){
-      const of = Math.round(x.s * 2);
-      for(let n = 1; n <= of; n++){
-        if(i < use.length){ Object.assign(use[i++], {it:x, n, of}); continue; }
-        const o = P.over[w.id] ||= [], last = o[o.length - 1];
-        if(last && last.it === x) last.blocks++; else o.push({it:x, blocks:1});
-      }
+    /* pieces into blocks: every maths block, and as many flex blocks as the maths ones lack; returns what is left */
+    const fill = (ps, slots) => {
+      let extra = ps.length - slots.filter(s => s.k === "math").length;
+      const use = slots.filter(s => s.k === "math" || extra-- > 0);
+      ps.forEach((p, i) => { if(i < use.length) Object.assign(use[i], {it:p.x, n:p.n, of:p.of}); });
+      return ps.slice(use.length);
+    };
+    const tracks = new Set(cand.map(s => s.tr).filter(Boolean)), left = new Set();
+    for(const tr of tracks) fill(pieces.filter(p => p.x.tr === tr), cand.filter(s => s.tr === tr)).forEach(p => left.add(p));
+    for(const p of fill(pieces.filter(p => !tracks.has(p.x.tr) || left.has(p)), cand.filter(s => !s.tr))){
+      const o = P.over[w.id] ||= [], last = o[o.length - 1];
+      if(last && last.it === p.x) last.blocks++; else o.push({it:p.x, blocks:1});
+    }
+    /* an item split between its track's blocks and untracked ones: number its blocks by time again */
+    if(tracks.size){
+      const k = new Map();
+      for(const s of cand) if(s.it){ k.set(s.it, (k.get(s.it) || 0) + 1); s.n = k.get(s.it); }
     }
   }
   /* per day: which items, how many blocks, whether the item starts / ends that day */
@@ -159,7 +175,19 @@ function validatePlan(def){
   if(def.format !== PLAN_FORMAT) err("format", `musí byť "${PLAN_FORMAT}"`);
   date(def.start, "start"); date(def.exam, "exam");
   if(iso(def.start) && iso(def.exam) && def.start >= def.exam) err("exam", "musí byť po start");
-  const inside = x => !iso(def.start) || !iso(def.exam) || (x >= def.start && x <= def.exam);
+  if(def.end != null){ date(def.end, "end"); if(iso(def.end) && iso(def.exam) && def.end < def.exam) err("end", "posledný deň plánu nesmie byť pred maturitou (exam); keď sa nelíšia, end vynechaj"); }
+  const end = iso(def.end) ? def.end : def.exam, span = def.end != null ? "start – end" : "start – exam";
+  const inside = x => !iso(def.start) || !iso(end) || (x >= def.start && x <= end);
+  const trk = x => typeof x === "string" && /^[a-z0-9_]+$/.test(x);
+  const trkErr = (x, path) => { if(x != null && !trk(x)) err(path, `stopa musí byť krátky názov z malých písmen bez diakritiky, číslic a _ (napr. "uva"), je ${JSON.stringify(x)}`); };
+  const slotTracks = new Set();
+  arr(def.exams, "exams").forEach((e, i) => {
+    const q = `exams[${i}]`;
+    if(!isObj(e)){ err(q, "musí byť objekt {date, name, track?}"); return; }
+    date(e.date, q + ".date");
+    if(!str(e.name)) err(q + ".name", "chýba názov");
+    trkErr(e.track, q + ".track");
+  });
 
   /* day templates */
   const days = isObj(def.days) ? def.days : (err("days", "chýba objekt so šablónami dní"), {});
@@ -174,8 +202,10 @@ function validatePlan(def){
     let prev = null;
     sl.forEach((s, i) => {
       const q = `${p}.slots[${i}]`;
-      if(!Array.isArray(s) || s.length < 3 || s.length > 4){ err(q, "blok má tvar [od, do, druh, popis]"); return; }
-      const [f, t, k2, l] = s;
+      if(!Array.isArray(s) || s.length < 3 || s.length > 5){ err(q, "blok má tvar [od, do, druh, popis] alebo [od, do, druh, popis, stopa]"); return; }
+      const [f, t, k2, l, tr] = s;
+      trkErr(tr, q + "[4]");
+      if(tr != null) slotTracks.add(tr);
       if(!hm(f) || !hm(t)) err(q, `časy musia byť "HH:MM" medzi 07:00 a 23:00 (kalendár ukazuje 7 – 23 h), sú ${JSON.stringify(f)}, ${JSON.stringify(t)}`);
       else if(f >= t) err(q, "začiatok musí byť pred koncom");
       else if(prev && f < prev) err(q, `začína ${f}, ale predošlý blok končí ${prev} (bloky idú po sebe a neprekrývajú sa)`);
@@ -184,6 +214,7 @@ function validatePlan(def){
       if(hm(t)) prev = t;
     });
   }
+  const hasTest = k => isObj(days[k]) && Array.isArray(days[k].slots) && days[k].slots.some(s => Array.isArray(s) && s[2] === "test");
   const dayKey = (x, path) => { if(!days[x]) err(path, `neznáma šablóna dňa ${JSON.stringify(x)}; sú: ${Object.keys(days).join(", ")}`); };
 
   /* which template when */
@@ -202,27 +233,34 @@ function validatePlan(def){
     const q = `changes[${i}]`;
     if(!isObj(c)){ err(q, "musí byť objekt {date, from, to, kind, label}"); return; }
     date(c.date, q + ".date");
-    if(iso(c.date) && !inside(c.date)) err(q + ".date", "leží mimo plánu (start – exam)");
+    if(iso(c.date) && !inside(c.date)) err(q + ".date", `leží mimo plánu (${span})`);
     if(!hm(c.from) || !hm(c.to)) err(q, `časy from / to musia byť "HH:MM" medzi 07:00 a 23:00`);
     else if(c.from >= c.to) err(q, "from musí byť pred to");
     if(!PLAN_KIND[c.kind]) err(q + ".kind", `neznámy druh ${JSON.stringify(c.kind)}; povolené: ${Object.keys(PLAN_KIND).join(", ")}`);
     if(c.label != null && typeof c.label !== "string") err(q + ".label", "musí byť text");
+    trkErr(c.track, q + ".track");
+    if(c.track != null) slotTracks.add(c.track);
   });
 
   /* tests */
   const tests = {};
   arr(def.tests, "tests").forEach((t, i) => {
     const q = `tests[${i}]`;
-    if(!isObj(t)){ err(q, "musí byť objekt {id, date, name, year}"); return; }
+    if(!isObj(t)){ err(q, "musí byť objekt {id, date, name, year, day?, points?}"); return; }
     if(!str(t.id) || BY_ID[t.id] || t.id.startsWith("opak:")) err(q + ".id", `id testu nesmie byť prázdne ani rovnaké ako id témy, je ${JSON.stringify(t.id)}`);
     else if(tests[t.id]) err(q + ".id", `id ${t.id} je dvakrát`);
     else tests[t.id] = t;
     date(t.date, q + ".date");
-    if(iso(t.date) && !inside(t.date)) err(q + ".date", "leží mimo plánu (start – exam)");
+    if(iso(t.date) && !inside(t.date)) err(q + ".date", `leží mimo plánu (${span})`);
     if(!str(t.name)) err(q + ".name", "chýba názov");
+    if(t.day != null){
+      dayKey(t.day, q + ".day");
+      if(days[t.day] && !hasTest(t.day)) err(q + ".day", `šablóna ${JSON.stringify(t.day)} nemá blok druhu "test"`);
+    }
+    if(t.points != null && !(Number.isInteger(t.points) && t.points > 0)) err(q + ".points", `najviac bodov musí byť kladné celé číslo, je ${JSON.stringify(t.points)}`);
   });
-  if(Object.keys(tests).length && !(days.test && arr(days.test.slots, "days.test.slots").some(s => Array.isArray(s) && s[2] === "test")))
-    err("days.test", "keď sú v pláne testy, treba šablónu dňa \"test\" s blokom druhu \"test\"");
+  if(Object.values(tests).some(t => t.day == null) && !hasTest("test"))
+    err("days.test", "keď sú v pláne testy bez vlastnej šablóny (day), treba šablónu dňa \"test\" s blokom druhu \"test\"");
 
   /* weeks and their items */
   const seen = {};
@@ -233,7 +271,7 @@ function validatePlan(def){
     date(w.from, q + ".from"); date(w.to, q + ".to");
     if(iso(w.from) && iso(w.to)){
       if(w.to < w.from) err(q + ".to", "je skôr ako from");
-      if(!inside(w.from) || !inside(w.to)) err(q, "týždeň leží mimo plánu (start – exam)");
+      if(!inside(w.from) || !inside(w.to)) err(q, `týždeň leží mimo plánu (${span})`);
       if(last && w.from <= last) err(q + ".from", `týždne idú po sebe a neprekrývajú sa (predošlý končí ${last})`);
       last = w.to;
     }
@@ -250,6 +288,8 @@ function validatePlan(def){
       else seen[id] = p;
       if(!(typeof it.sessions === "number" && it.sessions > 0 && Number.isInteger(it.sessions * 2))) err(p + ".sessions", `počet sedení musí byť kladný násobok 0,5, je ${JSON.stringify(it.sessions)}`);
       if(it.name != null && !str(it.name)) err(p + ".name", "musí byť text");
+      trkErr(it.track, p + ".track");
+      if(trk(it.track) && !slotTracks.has(it.track)) err(p + ".track", `stopa ${JSON.stringify(it.track)} nie je pri žiadnom bloku v days ani v changes (blok so stopou: [od, do, "math", popis, ${JSON.stringify(it.track)}])`);
       if(tests[id] && iso(w.from) && iso(w.to) && iso(tests[id].date) && (tests[id].date < w.from || tests[id].date > w.to))
         err(p + ".id", `test ${id} je ${tests[id].date}, mimo tohto týždňa`);
     });
@@ -341,7 +381,9 @@ function planDiff(a, b){
   }
   for(const id in A) if(!B[id]) del.push(`${nm(id, A[id].it)} (${id})`);
   push("Pridané položky", add); push("Odobraté položky", del); push("Presunuté do iného týždňa", mv);
-  push("Iný počet sedení", ses); push("Iný názov", ren);
+  const trs = Object.keys(B).filter(id => A[id] && (A[id].it.track || "") !== (B[id].it.track || ""))
+    .map(id => `${nm(id, B[id].it)}: ${A[id].it.track || "bez stopy"} → ${B[id].it.track || "bez stopy"}`);
+  push("Iný počet sedení", ses); push("Iný názov", ren); push("Iná stopa", trs);
   /* weeks: by their start */
   const wa = Object.fromEntries((a.weeks || []).map(w => [w.from, w])), wb = Object.fromEntries((b.weeks || []).map(w => [w.from, w]));
   const wk = [];
@@ -361,6 +403,7 @@ function planDiff(a, b){
   const sc = [];
   if(a.start !== b.start) sc.push(`začiatok plánu: ${fmtD(a.start)} → ${fmtD(b.start)}`);
   if(a.exam !== b.exam) sc.push(`maturita: ${fmtD(a.exam)} → ${fmtD(b.exam)}`);
+  if((a.end || a.exam) !== (b.end || b.exam)) sc.push(`koniec plánu: ${fmtD(a.end || a.exam)} → ${fmtD(b.end || b.exam)}`);
   push("Dátumy", sc);
   /* the other lists: added, removed, changed, by a key */
   const keyed = (h, la, lb, key, label) => {
@@ -373,6 +416,7 @@ function planDiff(a, b){
     push(h, ls);
   };
   const when = x => x.to && x.to !== x.date ? `${fmtD(x.date)} – ${fmtD(x.to)}` : fmtD(x.date);
+  keyed("Skúšky", a.exams, b.exams, x => x.date + x.name, x => `${x.name} (${fmtD(x.date)})`);
   keyed("Testy", a.tests, b.tests, x => x.id, x => `${x.name} (${fmtD(x.date)})`);
   keyed("Zmeny jednotlivých dní", a.changes, b.changes, x => x.date + x.from, x => `${fmtD(x.date)} ${x.from}–${x.to} ${x.label || x.kind}`);
   keyed("Udalosti", a.events, b.events, x => x.date + x.name, x => `${x.name} (${when(x)})`);
@@ -392,17 +436,21 @@ function planDiff(a, b){
 function planFormatText(){
   return `AKO PLÁN FUNGUJE (formát ${PLAN_FORMAT})
 - Sedenie = 2 bloky po 45 minút. Dátumy sú "RRRR-MM-DD", časy "HH:MM".
+- start je prvý deň plánu, exam deň maturity (z neho appka ráta odpočet a texty „maturita …“).
+- end je nepovinný posledný deň plánu, keď po maturite prichádza ešte iná skúška; bez neho plán končí v deň maturity. Týždne, testy a changes musia ležať medzi start a end.
+- exams: nepovinný zoznam skúšok {date, name, track?}, len na zobrazenie: appka ukáže odpočet ku každej. track spojí skúšku so stopou (pozri items a days), appka potom podľa jej názvu pomenuje tempo tej stopy.
 - weeks: týždne po sebe, bez prekrývania: {from, to, capacity, notes, items}.
   - items sú položky týždňa v poradí, v akom sa majú robiť: {id, sessions, name?}. Appka ich sama rozloží do blokov druhu "math" v dňoch toho týždňa (1 blok = pol sedenia). Čo sa nezmestí, ide do blokov "flex" v dňoch, ktorých šablóna je v reserve_days. Čo sa nezmestí ani tam, appka ukáže pri týždni ako varovanie.
   - id je id témy z appky (napr. "b36"), "opak:" + id témy pre opakovanie (napr. "opak:b4", vtedy daj aj name) alebo id testu z tests (taký test sa dá na svoj deň do bloku "test").
   - Každé id smie byť v celom pláne len raz. sessions je násobok 0,5.
   - name je nepovinný krátky názov do kalendára; bez neho appka použije názov témy.
+  - track je nepovinná stopa, krátky názov z malých písmen (napr. "uva"), keď sa popri maturite pripravujem aj na inú skúšku. Položka so stopou ide len do blokov s rovnakou stopou; keď v týždni taký blok nie je alebo sa doň nezmestí, ide do blokov bez stopy. Položka bez stopy patrí k maturite a ide len do blokov bez stopy.
   - capacity je počet sedení, ktoré sa do týždňa zmestia; appka ho len ukáže. Týždeň fázy testov má namiesto neho "phase": 2.
   - notes sú poznámky k týždňu, ukážu sa v kalendári.
-- tests: testy na čas {id, date, name, year}. V deň testu platí šablóna dňa "test". Body si zapisujem v appke.
-- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis], idú po sebe, neprekrývajú sa a ležia medzi 07:00 a 23:00. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
-- Ktorá šablóna platí v ktorý deň: v deň testu "test"; inak prvé obdobie z periods, do ktorého dátum padne (weekdays_only: true znamená, že obdobie platí len Po–Pi a cez víkend sa ide ďalej); inak podľa weekdays (Po … Ne).
-- changes: zmena jedného dňa {date, from, to, kind, label}. Nahradí všetko, čo v šablóne leží v tom čase (oslava, písomka, voľné doobedie).
+- tests: testy na čas {id, date, name, year, day?, points?}. V deň testu platí šablóna dňa z day (napr. iný čas alebo dĺžka testu), bez day šablóna "test"; tá šablóna musí mať blok druhu "test". points je najviac bodov za test, bez neho 30. Body si zapisujem v appke.
+- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis] alebo [od, do, druh, popis, stopa], idú po sebe, neprekrývajú sa a ležia medzi 07:00 a 23:00. Blok so stopou (piaty prvok, napr. "uva") berie len položky s rovnakou stopou, blok bez stopy berie hocičo. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
+- Ktorá šablóna platí v ktorý deň: v deň testu jeho day alebo "test"; inak prvé obdobie z periods, do ktorého dátum padne (weekdays_only: true znamená, že obdobie platí len Po–Pi a cez víkend sa ide ďalej); inak podľa weekdays (Po … Ne).
+- changes: zmena jedného dňa {date, from, to, kind, label, track?}. Nahradí všetko, čo v šablóne leží v tom čase (oslava, písomka, voľné doobedie). track funguje ako piaty prvok bloku.
 - events: udalosti {date, to?, name, note?, kind?}, kind je "free" (voľno) alebo "exam". Iba sa zobrazia a rozvrh nemenia; na to sú changes a periods.
 - day_texts: text k dňu alebo obdobiu {date, to?, text}, napríklad čo robiť vo fáze testov.
 - milestones: míľniky {date, text, ids?, exam?}; ids sú položky týždňov alebo testy, ktoré majú byť do toho dňa hotové.
@@ -413,6 +461,7 @@ AKO APPKA RÁTA POKROK (to do plánu nepíš, appka to berie zo svojich dát)
 - Položka má byť hotová po poslednom dni, ktorý jej plán dáva; čo sa do týždňa nezmestí, do konca ďalšieho týždňa. Dovtedy nerobí sklz, a keď ju dokončím skôr, mám náskok.
 - Opakovanie je hotové, keď mám k jeho téme poznámku alebo test z tejto témy (s bodmi) z toho týždňa alebo neskôr.
 - Test je hotový, keď má zapísané body.
+- Keď majú položky stopy, appka ráta tempo aj zvlášť: pre maturitu (položky bez stopy) a pre každú stopu.
 - Testy z tém sú krátke testy, ktoré si zapisujem k jednotlivým témam (každá úloha 1 bod, čiastočne pol bodu). Do tempa sa nerátajú. Téma, ktorej posledný test je pod ${Math.round(TEST_WEAK * 100)} %, potrebuje opakovanie.`;
 }
 
@@ -479,7 +528,7 @@ function planAiText(){
   const def = planOrdered(planDef()), t = todayIso(), pc = planPace();
   const st = x => {
     const k = itemKind(x);
-    if(k === "test") return planScore(x.id) != null ? `napísaný, ${planScore(x.id)}/30 b.` : "nenapísaný";
+    if(k === "test") return planScore(x.id) != null ? `napísaný, ${planScore(x.id)}/${planTestMax(x.id)} b.` : "nenapísaný";
     if(k === "rev") return planStatus(x) === 2 ? "hotové" : "nezačaté";
     return `${planStatus(x) === 2 ? "hotové" : "nehotové"} (${LV[lv(x.id)].label})`;
   };
@@ -487,16 +536,18 @@ function planAiText(){
     const its = PLAN_ITEMS.filter(x => x.w === w.id);
     return its.length ? `  - ${fmtD(w.from)} – ${fmtD(w.to)}: ${its.map(x => `${x.id} ${st(x)}`).join("; ")}` : null;
   }).filter(Boolean);
-  const tests = PLAN_TESTS.filter(x => planScore(x.id) != null).map(x => `${x.n} (${x.id}) ${planScore(x.id)}/30`);
+  const tests = PLAN_TESTS.filter(x => planScore(x.id) != null).map(x => `${x.n} (${x.id}) ${planScore(x.id)}/${x.m}`);
   const topicTests = T.filter(x => testForAi(x.id)).map(x => `${x.id} ${testForAi(x.id)}`);
   const weak = T.filter(x => !(state.rel[x.id] && state.rel[x.id].off) && weakTopic(x.id)).map(x => x.id);
   const inPlanIds = new Set(PLAN_ITEMS.map(planTopicOf).filter(Boolean));
   const outside = T.filter(x => /^[ab]/.test(x.id) && !inPlanIds.has(x.id) && !(state.rel[x.id] && state.rel[x.id].off) && topicIn(x.id))
     .map(x => `${x.id} ${shortName(x)} (${LV[lv(x.id)].label})`);
-  const pace = t < PLAN_START ? `plán ešte nezačal (začína ${fmtD(PLAN_START)})`
-    : `podľa plánu som mal mať do dnes hotové ${calNum(pc.ex)} ${skSed(pc.ex)}, mám ${calNum(pc.done)} (hotová téma = od „ide to“)` +
+  const paceOf = (pc, how) => `podľa plánu som mal mať do dnes hotové ${calNum(pc.ex)} ${skSed(pc.ex)}, mám ${calNum(pc.done)}${how ? " (hotová téma = od „ide to“)" : ""}` +
       (Math.abs(pc.delta) < 0.5 ? ", idem presne podľa plánu" : pc.delta > 0 ? `, náskok ${calNum(pc.delta)}` : `, sklz ${calNum(-pc.delta)}`) +
       (pc.open.length ? `; mešká (plán to už mal, nie je hotové): ${pc.open.map(x => x.id).join(", ")}` : "");
+  const pace = t < PLAN_START ? `plán ešte nezačal (začína ${fmtD(PLAN_START)})`
+    : paceOf(pc, true) +
+      (PLAN_TRACKS.length ? ["", ...PLAN_TRACKS].map(tr => `\n  - ${planTrackName(tr)}${tr ? ` (stopa ${tr})` : " (položky bez stopy)"}: ${paceOf(planPace(tr))}`).join("") : "");
   const F = "```";
   return `Toto je môj študijný plán na externú maturitu z matematiky z mojej appky. Uprav ho, prosím, podľa toho, o čo ťa požiadam (pod týmto textom alebo v ďalšej správe).
 

@@ -23,8 +23,11 @@ const skBlocks = n => plural(n, "blok", "bloky", "blokov");
 const WD_SHORT = ["Ne","Po","Ut","St","Št","Pi","So"];
 const fmtD = s => { const d = dateOf(s); return `${d.getDate()}. ${d.getMonth()+1}.`; };
 const fmtDW = s => `${WD_SHORT[dateOf(s).getDay()]} ${fmtD(s)}`;
-const inPlan = s => s >= PLAN_START && s <= PLAN_EXAM;
+const inPlan = s => s >= PLAN_START && s <= PLAN_END;
 const planTestOn = s => PLAN_TESTS.find(t => t.d === s);
+const planTestMax = id => (PLAN_TESTS.find(t => t.id === id) || {m:30}).m;
+/* a track's name: the exam that names it (plan's exams), else the track itself; "" = the maturita */
+const planTrackName = tr => { const e = PLAN_EXAMS.find(e => e.tr === tr); return e ? e.n : tr || "Maturita"; };
 const isPlanTest = x => PLAN_TESTS.some(t => t.id === x.id);
 const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
 const mdBold = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -58,7 +61,7 @@ function planEndOf(x){
   const days = planDaysOf(x);
   if(days.length && !(PLAN_OVER[x.w] || []).some(o => o.it === x)) return days[days.length - 1];
   const i = PLAN_WEEKS.findIndex(w => w.id === x.w);
-  return (PLAN_WEEKS[i + 1] || {}).to || PLAN_EXAM;
+  return (PLAN_WEEKS[i + 1] || {}).to || PLAN_END;
 }
 const planStartOf = x => planDaysOf(x)[0] || (PLAN_TESTS.find(p => p.id === x.id) || {}).d || PLAN_WEEKS.find(w => w.id === x.w).from;
 
@@ -67,13 +70,14 @@ const planStartOf = x => planDaysOf(x)[0] || (PLAN_TESTS.find(p => p.id === x.id
    The plan wants an item finished once its end (planEndOf) is past: such items are expected (ex), and the
    unfinished ones are open (to finish first, in the plan's order). Items whose days are still running
    (today included) or still to come neither help nor hurt until you finish them: a finished one whose days
-   have begun counts on both sides, one finished before its first day is a lead. */
-function planPace(){
+   have begun counts on both sides, one finished before its first day is a lead.
+   With a track (string; "" = items without one, the maturita) only that track's items count. */
+function planPace(tr){
   const t = todayIso();
   let ex = 0, done = 0;
   const open = [];
   for(const x of PLAN_ITEMS){
-    if(!planItemIn(x)) continue;          /* out of the chosen scope (js/ec.js): neither helps nor hurts */
+    if(!planItemIn(x) || (tr != null && x.tr !== tr)) continue;          /* out of the chosen scope (js/ec.js): neither helps nor hurts */
     const fin = planStatus(x) === 2;
     if(fin) done += x.s;
     if(planEndOf(x) < t){ ex += x.s; if(!fin) open.push(x); }
@@ -99,7 +103,7 @@ function itemChip(p){
 }
 function scoreInput(test){
   const v = planScore(test.id);
-  return `<span class="sc-in"><input type="number" min="0" max="30" inputmode="numeric" data-in="cal-score" data-id="${test.id}" value="${v == null ? "" : v}" aria-label="Body za ${esc(test.n)}"> / 30</span>`;
+  return `<span class="sc-in"><input type="number" min="0" max="${test.m}" inputmode="numeric" data-in="cal-score" data-id="${test.id}" value="${v == null ? "" : v}" aria-label="Body za ${esc(test.n)}"> / ${test.m}</span>`;
 }
 
 /* ============================================================
@@ -125,11 +129,12 @@ function planCell(d, o){
   if(inPlan(d)){
     const type = planDayType(d);
     if(PLAN_DAY_LABEL[type]) body += `<span class="cal-tag t-${type}">${PLAN_DAY_LABEL[type]}</span>`;
+    else if(planTestOn(d) && PLAN_DAYS[type].s.some(x => x[2] === "test")) body += `<span class="cal-tag t-test">${PLAN_DAY_LABEL.test}</span>`;
     body += eventsOn(d).filter(e => e.d === d || o.week).map(e => `<div class="cal-ev ${e.k || ""}" title="${esc(e.n + (e.note ? ": " + e.note : ""))}">${esc(e.n)}</div>`).join("");
     const test = planTestOn(d), ph = phase2On(d);
     if(test){
       const sc = planScore(test.id);
-      body += `<span class="ci ck-test s${sc != null ? 2 : 0}" title="${esc(ph ? ph.w : test.n)}"><i class="dot ${sc != null ? "l4" : "l0"}"></i><span class="ci-n">${esc(test.n)}${sc != null ? ` · ${sc}/30` : ""}</span></span>`;
+      body += `<span class="ci ck-test s${sc != null ? 2 : 0}" title="${esc(ph ? ph.w : test.n)}"><i class="dot ${sc != null ? "l4" : "l0"}"></i><span class="ci-n">${esc(test.n)}${sc != null ? ` · ${sc}/${test.m}` : ""}</span></span>`;
     } else if(ph) body += `<div class="cal-ph" title="${esc(ph.w)}">${esc(ph.w)}</div>`;
     body += (PLAN_BY_DAY[d] || []).filter(p => !isPlanTest(p.it)).map(itemChip).join("");
   }
@@ -159,7 +164,7 @@ function weekHead(m, notes){
 
 function slotLabel(s, d){
   const phaseWeek = PLAN_ITEMS.some(x => x.w === (PLAN_WEEKS.find(w => d >= w.from && d <= w.to) || {}).id);
-  if(s.k === "math" && !s.it && phaseWeek && planDayType(d) !== "test") return "Rezerva: ďalšia téma v poradí";
+  if(s.k === "math" && !s.it && !s.tr && phaseWeek && !planTestOn(d)) return "Rezerva: ďalšia téma v poradí";
   return s.l;
 }
 /* consecutive blocks of the same item become one row (breaks between them are left out) */
@@ -185,7 +190,7 @@ function slotBody(s, d, compact){
       <span class="sl-meta">${out ? "mimo rozsahu · " : ""}${itemKind(x) === "rev" ? "opakovanie · " : ""}${which}${s.k === "flex" ? " · v rezerve" : ""}${end}</span></a>`;
   }
   const test = s.k === "test" && planTestOn(d);
-  if(test) return `<span class="sl-n">${esc(test.n)} · NÚCEM ${test.y}</span>${scoreInput(test)}`;
+  if(test) return `<span class="sl-n">${esc(test.n)}${test.day === "test" ? ` · NÚCEM ${test.y}` : test.y ? ` · ${esc(test.y)}` : ""}</span>${scoreInput(test)}`;
   return `<span class="sl-n">${esc(slotLabel(s, d))}</span>`;
 }
 
@@ -193,7 +198,7 @@ function dayHeader(d){
   const type = planDayType(d), dd = dateOf(d);
   const ev = eventsOn(d), ph = phase2On(d);
   return `<div class="wk-dh${d === todayIso() ? " today" : ""}">
-    <b>${WD_SHORT[dd.getDay()]} ${fmtD(d)}</b><span>${esc(PLAN_DAY_LABEL[type] ? PLAN_DAYS[type].n : WEEKDAYS[dd.getDay()].replace(/^./, c => c.toUpperCase()))}</span>
+    <b>${WD_SHORT[dd.getDay()]} ${fmtD(d)}</b><span>${esc(PLAN_DAY_LABEL[type] || planTestOn(d) ? PLAN_DAYS[type].n : WEEKDAYS[dd.getDay()].replace(/^./, c => c.toUpperCase()))}</span>
     ${ev.map(e => `<div class="cal-ev ${e.k || ""}" title="${esc(e.n + (e.note ? ": " + e.note : ""))}">${esc(e.n)}</div>`).join("")}
     ${ph && !planTestOn(d) ? `<div class="cal-ph" title="${esc(ph.w)}">${esc(ph.w)}</div>` : ""}
     ${dayTestLines(d)}
@@ -209,7 +214,7 @@ function weekGrid(anchor){
   let heads = `<div class="wk-corner"></div>`, cols = `<div class="wk-hours" style="height:${H}px">${hours.join("")}</div>`, agenda = "";
   for(const d of days){
     if(!inPlan(d)){
-      heads += `<div class="wk-dh off"><b>${fmtDW(d)}</b><span>${d < PLAN_START ? "pred plánom" : "po maturite"}</span>${dayTestLines(d)}</div>`;
+      heads += `<div class="wk-dh off"><b>${fmtDW(d)}</b><span>${d < PLAN_START ? "pred plánom" : PLAN_END > PLAN_EXAM ? "po pláne" : "po maturite"}</span>${dayTestLines(d)}</div>`;
       cols += `<div class="wk-col off" style="height:${H}px"></div>`;
       continue;
     }
@@ -292,15 +297,15 @@ const heat = n => !n ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4;
    the darker a day, the more happened that day. A day opens its week. */
 function notesGrid(map){
   const t = todayIso(), start = mondayOf(addDays(t, -7 * 17));
-  const last = !PLAN_NONE && PLAN_EXAM > t ? PLAN_EXAM : t;
+  const last = !PLAN_NONE && PLAN_END > t ? PLAN_END : t;
   const weeks = Math.min(60, Math.floor(dayDiff(start, last) / 7) + 1);
   let cols = "", months = "", lastMonth = -1;
   for(let w = 0; w < weeks; w++){
     let cells = "";
     for(let i = 0; i < 7; i++){
       const d = addDays(start, w * 7 + i), n = map[d] || 0;
-      const cls = ["hm-cell", d > t ? "future" : "k" + heat(n), d === t ? "today" : "", !PLAN_NONE && d === PLAN_EXAM ? "exam" : "", d <= t && dayNotes(d).some(e => e.text.trim()) ? "hm-note" : ""].filter(Boolean).join(" ");
-      const tip = `${WEEKDAYS[dateOf(d).getDay()]} ${fmtIso(d)}${d > t ? (cls.includes("exam") ? " · maturita" : "") : ` · ${n ? n + " " + plural(n, "aktivita", "aktivity", "aktivít") : "nič"}`}`;
+      const cls = ["hm-cell", d > t ? "future" : "k" + heat(n), d === t ? "today" : "", !PLAN_NONE && (d === PLAN_EXAM || PLAN_EXAMS.some(e => e.d === d)) ? "exam" : "", d <= t && dayNotes(d).some(e => e.text.trim()) ? "hm-note" : ""].filter(Boolean).join(" ");
+      const tip = `${WEEKDAYS[dateOf(d).getDay()]} ${fmtIso(d)}${d > t ? (cls.includes("exam") ? " · " + (d === PLAN_EXAM ? "maturita" : PLAN_EXAMS.filter(e => e.d === d).map(e => e.n).join(", ")) : "") : ` · ${n ? n + " " + plural(n, "aktivita", "aktivity", "aktivít") : "nič"}`}`;
       cells += d > t ? `<i class="${cls}" title="${tip}"></i>` : `<i class="${cls}" data-act="cal-open" data-d="${d}" role="button" tabindex="0" title="${tip}"></i>`;
     }
     const sun = addDays(start, w * 7 + 6), m = dateOf(sun).getMonth();
@@ -442,7 +447,7 @@ function notesWeek(anchor, map){
    ============================================================ */
 function calAnchor(r){
   const t = todayIso();
-  return r.d || calDay() || (r.notes || PLAN_NONE || inPlan(t) ? t : t < PLAN_START ? PLAN_START : PLAN_EXAM);
+  return r.d || calDay() || (r.notes || PLAN_NONE || inPlan(t) ? t : t < PLAN_START ? PLAN_START : PLAN_END);
 }
 function calTitle(r, a){
   if(r.mode === "t"){ const m = mondayOf(a), s = addDays(m, 6); return `${fmtD(m)} – ${fmtD(s)} ${dateOf(s).getFullYear()}`; }
@@ -536,7 +541,7 @@ function planNoneHtml(){
 function planSpan(){
   const last = [...PLAN_WEEKS].reverse().find(w => PLAN_ITEMS.some(x => x.w === w.id && !isPlanTest(x)));
   const firstTest = PLAN_TESTS.filter(t => !PLAN_ITEMS.some(x => x.id === t.id)).map(t => t.d).sort()[0];
-  return `Plán do maturity (${fmtD(PLAN_EXAM)}): témy od ${fmtD(PLAN_START)}${last ? ` do ${fmtD(last.to)}` : ""}${firstTest ? `, od ${fmtD(firstTest)} testy z minulých rokov` : ""}.`;
+  return `Plán do maturity (${fmtD(PLAN_EXAM)}): témy od ${fmtD(PLAN_START)}${last ? ` do ${fmtD(last.to)}` : ""}${firstTest ? `, od ${fmtD(firstTest)} testy z minulých rokov` : ""}${PLAN_END > PLAN_EXAM ? `; plán pokračuje do ${fmtD(PLAN_END)}${PLAN_EXAMS.filter(e => e.d > PLAN_EXAM).length ? ` (${PLAN_EXAMS.filter(e => e.d > PLAN_EXAM).map(e => `${e.n} ${fmtD(e.d)}`).join(", ")})` : ""}` : ""}.`;
 }
 action("plan-goto", () => { ui.showPlan = true; });
 action("cal-today", () => go(calHash(ui.route.mode, todayIso(), ui.route.notes)));
@@ -582,6 +587,6 @@ action("cn-topic", el => {
 });
 onInput("cal-score", el => {
   const v = el.value.trim();
-  state.plan.tests[el.dataset.id] = {s: v === "" ? null : Math.max(0, Math.min(30, Math.round(+v))), at:Date.now()};
+  state.plan.tests[el.dataset.id] = {s: v === "" ? null : Math.max(0, Math.min(planTestMax(el.dataset.id), Math.round(+v))), at:Date.now()};
   saveSoon();
 });

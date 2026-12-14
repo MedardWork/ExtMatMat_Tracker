@@ -84,10 +84,18 @@ function renderPlanPace(){
   else if(!behind && pc.delta < 0.5) pace = `Ideš <b>presne podľa plánu</b>${pc.ex ? `: ${calNum(pc.done)} z ${calNum(pc.ex)} sedení` : ""}.${todo ? " " + todo : ""}`;
   else if(!behind) pace = `<span class="ahead">Náskok ${calNum(pc.delta)} ${skSed(pc.delta)}.</span> Podľa plánu ${calNum(pc.ex)}, máš ${calNum(pc.done)}. ${todo || "Ber ďalšiu tému v poradí."}`;
   else pace = `<span class="behind">Sklz ${calNum(-pc.delta)} ${skSed(pc.delta)}.</span> Podľa plánu ${calNum(pc.ex)}, máš ${calNum(pc.done)}. ${todo || "Doťahuj v rezervných blokoch."}`;
-  const scored = PLAN_TESTS.filter(x => planScore(x.id) != null);
+  /* the maturita's tests are scored /30; tests with other points (another exam) are not averaged in */
+  const scored = PLAN_TESTS.filter(x => x.m === 30 && planScore(x.id) != null);
   const avg = scored.length ? scored.reduce((a, x) => a + planScore(x.id), 0) / scored.length : null;
+  /* a plan with tracks: pace per track as well (the maturita = items without a track) */
+  const tracks = t < PLAN_START || !PLAN_TRACKS.length ? "" : `<ul class="pp-tr">${["", ...PLAN_TRACKS].map(tr => {
+    const p = planPace(tr), all = PLAN_ITEMS.filter(x => x.tr === tr && planItemIn(x)).reduce((a, x) => a + x.s, 0) || 1;
+    const st = Math.abs(p.delta) < 0.5 ? "presne" : p.delta > 0 ? `<span class="ahead">náskok ${calNum(p.delta)}</span>` : `<span class="behind">sklz ${calNum(-p.delta)}</span>`;
+    return `<li><span class="pp-tn"><b>${esc(planTrackName(tr))}</b> ${st} · ${calNum(p.done)} z ${calNum(p.ex)}</span><span class="bar"><span class="bar-fill" style="width:${Math.min(100, p.done / all * 100)}%"></span><span class="tick" style="left:${Math.min(100, p.ex / all * 100)}%"></span></span></li>`;
+  }).join("")}</ul>`;
   host.innerHTML = `<h2>Tempo podľa plánu</h2><p>${pace}</p>
     <div class="bar"><div class="bar-fill" style="width:${Math.min(100, pc.done / PLAN_TOTAL * 100)}%"></div><div class="tick" style="left:${Math.min(100, pc.ex / PLAN_TOTAL * 100)}%"></div></div>
+    ${tracks}
     ${avg != null ? `<p class="muted pp-hint">Testy: priemer <b>${calNum(avg)}/30</b> z ${scored.length}.</p>` : ""}
     ${ui.route.view === "kalendar" ? foldTxt("Červená čiarka: kde by si mal byť dnes.", "Téma sa ráta až od „ide to“ a hotová má byť po poslednom dni, ktorý jej dáva plán. Témy na dnes a ďalšie dni ti sklz nerobia; keď niektorú dokončíš vopred, máš náskok.", "muted pp-hint") : ""}`;
 }

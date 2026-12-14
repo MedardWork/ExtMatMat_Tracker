@@ -210,7 +210,7 @@ function planCardHtml(){
   const count = d => d.weeks.reduce((a, w) => a + (w.items || []).length, 0);
   return `<section class="card" id="planCard">
     <h2>Plán</h2>
-    <p>${PLAN_NONE ? "Zatiaľ nemáš študijný plán." : `${planIsCustom() ? `${PLAN_DEFAULT ? "Upravený plán" : "Plán"} z ${fmtStamp(state.plan.at)}` : "Pôvodný plán"} · ${nWeeks(PLAN_WEEKS.length)} · ${nItems(PLAN_ITEMS.length)} · ${calNum(PLAN_TOTAL)} ${skSed(PLAN_TOTAL)} · maturita ${fmtD(PLAN_EXAM)}`}</p>
+    <p>${PLAN_NONE ? "Zatiaľ nemáš študijný plán." : `${planIsCustom() ? `${PLAN_DEFAULT ? "Upravený plán" : "Plán"} z ${fmtStamp(state.plan.at)}` : "Pôvodný plán"} · ${nWeeks(PLAN_WEEKS.length)} · ${nItems(PLAN_ITEMS.length)} · ${calNum(PLAN_TOTAL)} ${skSed(PLAN_TOTAL)} · maturita ${fmtD(PLAN_EXAM)}${PLAN_END > PLAN_EXAM ? ` · koniec plánu ${fmtD(PLAN_END)}` : ""}`}</p>
     ${PLAN_ERR ? `<p class="warn">Uložený plán sa nedá použiť${PLAN_NONE ? "" : ", kalendár preto ukazuje pôvodný"}: ${esc(PLAN_ERR.slice(0, 3).join(" · "))}</p>` : ""}
     ${PLAN_NONE
       ? foldTxt("Plán si vytvoríš s AI (Claude, ChatGPT…).", "Klikni na „Vytvoriť plán s AI“, vlož text do chatu a odpovedz na jej otázky (kedy maturuješ, ako vyzerá tvoj týždeň, koľko času máš na matiku). Keď ti pošle plán, vlož celú jej odpoveď cez „Vložiť plán“. Appka ho skontroluje a ukáže, než ho použije.", "muted")

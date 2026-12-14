@@ -173,7 +173,14 @@ ask for a change and paste the answer back; so the format is made to be easy for
   changes. `validatePlan` (messages in Slovak with the JSON path), `planDiff` (preview), `planJson` (short lists on one line),
   `planFromText` (finds the plan in a whole AI answer or a full backup), `planAiText` (instructions + progress + plan).
   **When the format grows, change `compilePlan`, `validatePlan`, `planAiText` and `planDiff` together.**
-- Template of a date: a test that day → `"test"`; else the first `periods` entry it falls in (`weekdays_only` skips
+- **A second exam after the maturita (2026-12-14), all optional, old plans compile unchanged:** `end` = the plan's last day
+  (default `exam`; `inside()`, the day loop and `inPlan` use it, `exam` stays the maturita); `exams: [{date, name, track?}]`
+  only shown (countdown card rows, notes-grid marks; an exam's `track` names that track's pace); a test's `day` (its own
+  template, must hold a `"test"` block) and `points` (max, default 30); `track` on a week item, as the 5th element of a slot and
+  on a change: a tracked block takes only its track's items, an untracked one anything (each track fills its blocks first, the
+  rest in plan order; an item split between both is renumbered by time). `planPace(tr)` counts one track ("" = maturita);
+  the pace card and the AI text list them when `PLAN_TRACKS` is not empty. Compiled `PLAN_END`, `PLAN_EXAMS`, `PLAN_TRACKS`.
+- Template of a date: a test that day → its `day` or `"test"`; else the first `periods` entry it falls in (`weekdays_only` skips
   Sat/Sun); else `weekdays`. Ids: a topic id, `"opak:<topic>"` for a review, or a test id; each at most once.
 - The UI (card, preview, history, `setPlan`) is in `js/views/info.js`. "Skopírovať len plán" copies `planText(planDef())` (the bare JSON, no AI instructions; 2026-11-20). Pasting a plan into "Vložiť postup" routes it to the plan card.
 - A stored def that fails `validatePlan` is not used: the calendar falls back to the default and the Plán card says why (`PLAN_ERR`).

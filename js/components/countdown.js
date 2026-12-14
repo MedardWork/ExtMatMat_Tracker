@@ -35,7 +35,10 @@ function renderClock(){
   } else if(left === 0){
     pace = `<div class="pace">Všetko na úrovni perfektne.</div>`;
   }
-  host.innerHTML = `<h4>${EXAM.label}</h4>${big}<div class="when">${when}</div>${pace}`;
+  /* the plan's other exams (its exams list), each with its own countdown */
+  const more = (typeof PLAN_EXAMS !== "undefined" && PLAN_EXAMS || []).filter(e => e.d !== EXAM.d && daysTo(e.d) >= 0).sort((a, b) => a.d.localeCompare(b.d))
+    .map(e => { const n = daysTo(e.d); return `<div class="ex2"><b>${esc(e.n)}</b> · ${fmtD(e.d)} · ${n ? `o ${n} ${skDays(n)}` : "dnes"}</div>`; }).join("");
+  host.innerHTML = `<h4>${EXAM.label}</h4>${big}<div class="when">${when}</div>${more}${pace}`;
 }
 
 /* compact version for the top bar */
