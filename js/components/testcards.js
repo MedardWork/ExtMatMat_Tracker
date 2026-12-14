@@ -51,6 +51,7 @@ function renderTestsCard(){
       <h3>Posledné</h3><ul class="tc-list">${all.slice(0, 3).map(r => `<li><a href="${testHref(r.t, r.x)}" title="${esc(testTitle(r.t, r.x))}">
         <span class="tc-d">${fmtAgo(r.x.d)}</span><span class="tc-n">${esc(shortName(BY_ID[r.t]))}</span><span class="tt-badge ${testCls(r.t, r.x)}">${scoreTxt(r.t, r.x)}</span></a></li>`).join("")}</ul>${more(all.length, 3)}`;
   }
+  html += ecSpeedLine();
   if(weak.length) html += `<h3>Na zopakovanie</h3><p class="tc-note">Posledný test z témy pod ${Math.round(TEST_WEAK * 100)} %.</p>
     <ul class="tc-weak">${weak.slice(0, 3).map(r => `<li>${topicLink(r.t)} ${testBadge(r.t, r.x)}</li>`).join("")}</ul>${more(weak.length, 3)}`;
   if(untested.length) html += `<h3>Hotové bez testu</h3><p class="tc-note">Témy na <i>ide to</i> a lepšie, ktoré ešte nemajú test.</p>

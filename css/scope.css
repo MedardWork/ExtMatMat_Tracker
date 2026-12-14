@@ -57,7 +57,7 @@
 .tp-chip.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .tp-chip.ec-out{opacity:.6}
 .tp-list{list-style:none;margin:0 0 8px;padding:0}
-.tp-row{display:grid;grid-template-columns:9.5em minmax(0, 1fr) auto auto;gap:2px 12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.tp-row{display:grid;grid-template-columns:9.5em minmax(0, 1fr) auto auto auto;gap:2px 12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);font-size:13.5px}
 .tp-row:first-child{border-top:0}
 .tp-id{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);text-decoration:none}
 a.tp-id:hover{text-decoration:underline}
@@ -74,7 +74,34 @@ a.tp-id:hover{text-decoration:underline}
   .tp-d{grid-row:1;grid-column:2}
   .tp-key{grid-row:1;grid-column:3}
   .tp-l, .tp-meta{grid-column:1 / -1}
+  .tp-run{grid-column:1 / -1;justify-self:start}
 }
+
+/* timed tries of past tasks (js/ecspeed.js) */
+.tp-run{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tp-run.on{background:var(--l2-bg);border-radius:6px;padding:2px 4px 2px 8px}
+.ect-go{font:500 12px/1.2 var(--sans);padding:3px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink-soft);cursor:pointer;text-decoration:none}
+.ect-go:hover{background:var(--hover);color:var(--ink)}
+.ect-clock{font:600 13px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);min-width:3.2em}
+.tp-run .tres{margin:0;flex-wrap:nowrap}
+.tp-run .tres button{font-size:12px;padding:3px 8px}
+.ect-x{appearance:none;background:none;border:0;cursor:pointer;color:var(--ink-soft);font:500 14px/1 var(--sans);padding:2px 4px}
+.ect-last{display:inline-flex;align-items:center;gap:2px;font:500 12px/1.2 var(--sans);font-variant-numeric:tabular-nums;padding:2px 2px 2px 7px;border-radius:4px;cursor:help}
+.ect-last.r-ok{background:var(--l4-bg)} .ect-last.r-part{background:var(--l2-bg)} .ect-last.r-bad{background:var(--l1-bg)}
+.ect-last.slow{box-shadow:inset 0 -2px 0 var(--l1)}
+.ect-last sup{font-size:9px;color:var(--ink-soft);margin-left:1px}
+.ect-last button{appearance:none;background:none;border:0;cursor:pointer;color:var(--ink-soft);font:500 12px/1 var(--sans);padding:0 3px;opacity:0}
+.ect-last:hover button, .ect-last button:focus{opacity:1}
+.ect-sum{font-size:13px;margin:6px 0 4px}
+.ect-sum.has{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ect-sum p{margin:0}
+.ect-bars rect.r-ok{fill:var(--l4)} .ect-bars rect.r-part{fill:var(--l2)} .ect-bars rect.r-bad{fill:var(--l1)} .ect-bars rect.r-no{fill:var(--l0)}
+.ect-bars .t5{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2}
+.ect-sum .slow, .ect-line .slow{color:var(--l1)}
+.ect-line{font-size:12.5px;margin:10px 0 0;color:var(--ink)}
+.tk-ec{font-size:10.5px !important;letter-spacing:.3px}
+.tk-ec[aria-pressed="true"]{background:var(--ink) !important;color:var(--on-ink) !important;border-color:var(--ink) !important;opacity:1}
+.note-acts .tk-ec[aria-pressed="false"]{opacity:.7}
 
 /* "Zmestí sa?" (calendar → Stav plánu) */
 .fit-bars{position:relative;margin:4px 0 2px;padding-bottom:22px}

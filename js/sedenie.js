@@ -2,7 +2,7 @@
    STAV PRE SEDENIE — a short status text (about 1,500 characters, Slovak) the person pastes at the start of a study
    session with an AI tutor, who cannot see the app. planAiText (js/planmodel.js) is the long text for changing the plan;
    this one only says where things stand: this week's plan items, the next ones in the plan's order, open reviews,
-   the pace with the measured rate, forecast and cut line (planMeasuredText), minutes studied (zápis logs), weak topic tests and the level of every topic in scope.
+   the pace with the measured rate, forecast and cut line (planMeasuredText), minutes studied (zápis logs), weak topic tests, EČ-form speed (js/ecspeed.js) and the level of every topic in scope.
    Buttons: "Stav pre sedenie" in Stav plánu (plan card) and on Prehľad (Dnes podľa plánu), action "ses-copy".
    ============================================================ */
 function sessionStatusText(){
@@ -41,6 +41,8 @@ function sessionStatusText(){
   const on = x => !(state.rel[x.id] && state.rel[x.id].off) && topicIn(x.id);
   const weak = T.filter(x => on(x) && weakTopic(x.id)).map(x => { const y = lastScored(x.id); return `${x.id} ${pctTxt(x.id, y)} (${fmtD(y.d)})`; });
   L.push(`Testy z tém pod ${Math.round(TEST_WEAK * 100)} %: ${weak.join(", ") || "žiadne"}`);
+  const sp = ecSpeed(null);
+  L.push(`EČ úlohy na čas: ${ecSpeedNone(sp) ? "zatiaľ nič merané" : ecSpeedText(sp)}`);
   /* levels of every topic in scope, grouped: shorter than "a5:3 a7:3 …" and as easy to read */
   const by = [4, 3, 2, 1, 0].map(v => [v, T.filter(x => on(x) && lv(x.id) === v).map(x => x.id)]).filter(([, ids]) => ids.length);
   const sc = ecScope();

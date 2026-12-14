@@ -6,12 +6,13 @@
      slvAt:  { "topicId/subKey": timestamp },   when that level last changed
      subs:   { topicId: [ {id, n, c, u} ] },    subtopics you added yourself
      rel:    { topicId: {off, at} },            off = moved to "Nerelevantné", left out of the estimate
-     notes:  { topicId: [ {id, title, body, c, u, lv, sub, test?, res?, min?} ] }
+     notes:  { topicId: [ {id, title, body, c, u, lv, sub, test?, res?, min?, ec?} ] }
                                                 named notes; c = created, u = updated,
                                                 lv = how well you understand it (0 = not set), sub = subtopic key;
                                                 test = id of the topic test it belongs to (a task of that test),
                                                 res = how that task went: "ok" | "part" | "bad" | "" (not marked),
-                                                min = minutes from the task being posted to the first answer (from a zápis)
+                                                min = minutes from the task being posted to the first answer (from a zápis),
+                                                ec = true: a task in the exam's form (a timed Part C task), counted in the EČ speed stats
      tests:  { topicId: [ {id, d:"YYYY-MM-DD", n, s, m, c, u} ] }
                                                 short tests on a topic: d = the day it was written, n = name (optional),
                                                 s, m = a score typed by hand (only tests from the first version; null now:
@@ -20,6 +21,9 @@
      ex:     { "topicId/hash": {r, a, h, n, u} }  worked examples of theory answered (js/exercise.js): r = "ok" | "part" |
                                                 "bad" | "" (solution open, not marked), a = the answer typed, h = solution steps
                                                 shown first, n = tries, u = when; a reset leaves the tombstone del["ex:" + key]
+     ecRuns: { "year/task": [ {s, r, at, t} ] }  timed tries of a past EČ task (js/ecspeed.js): s = seconds, r = "ok" |
+                                                "part" | "bad", at = when it ended, t = topic page it was timed on; a removed
+                                                try leaves the tombstone del["ecr:year/task@at"]
      upd:    { topicId: timestamp },            last change to levels or notes
      log:    [ {id, d:"YYYY-MM-DD", text, ts, u, k?, m?, from?, to?, links:[{t, n?}]} ]
                                                 study diary; links point at topics / notes. k = "day" (note about the day),
@@ -45,7 +49,7 @@ const STATE_V = 4;
 /* untouched copy of an older save, written once before upgrading it */
 const backupKey = v => `maturita-mat-v${v || 1}-backup`;
 
-const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[], doneAt:{}}});
+const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, ecRuns:{}, upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[], doneAt:{}}});
 const PLAN_HIST = 10;   /* earlier plans kept in state.plan.hist */
 let state = emptyState();
 let store = "none";
@@ -76,7 +80,7 @@ function migrate(old){
   const s = emptyState();
   let levels = {}, levelAt = {};
   if(old.v >= 2 && old.v <= STATE_V){
-    for(const k of ["slv","slvAt","subs","rel","notes","tests","ex","upd","del","prefs","plan"]) if(isObj(old[k])) s[k] = old[k];
+    for(const k of ["slv","slvAt","subs","rel","notes","tests","ex","ecRuns","upd","del","prefs","plan"]) if(isObj(old[k])) s[k] = old[k];
     s.epoch = +old.epoch || 0;
     if(Array.isArray(old.log)) s.log = old.log;
     if(Array.isArray(old.recent)) s.recent = old.recent;
@@ -120,7 +124,8 @@ function tidy(s){
         c: +n.c || Date.now(), u: +n.u || +n.c || Date.now(),
         lv: n.lv >= 1 && n.lv <= 4 ? +n.lv : 0, sub: String(n.sub || ""),
         ...(n.test ? {test: String(n.test), res: TASK_RES.includes(n.res) ? n.res : ""} : {}),
-        ...(logMinOk(n.min) ? {min: Math.round(+n.min)} : {})
+        ...(logMinOk(n.min) ? {min: Math.round(+n.min)} : {}),
+        ...(n.ec === true ? {ec: true} : {})
       }));
     }
     if(list.length && BY_ID[id]) s.notes[id] = list; else delete s.notes[id];
@@ -147,6 +152,12 @@ function tidy(s){
     if(isObj(x) && BY_ID[k.split("/")[0]] && +x.u) s.ex[k] = {r: TASK_RES.includes(x.r) ? x.r : "", a: String(x.a || "").slice(0, 400),
       h: Math.max(0, +x.h || 0), n: Math.max(0, +x.n || 0), u: +x.u};
     else delete s.ex[k];
+  }
+  if(!isObj(s.ecRuns)) s.ecRuns = {};
+  for(const k in s.ecRuns){
+    const runs = /^\d{4}\/\d{1,2}$/.test(k) && Array.isArray(s.ecRuns[k]) ? s.ecRuns[k].filter(x => isObj(x) && +x.s > 0 && +x.at > 0 && TASK_RES.includes(x.r))
+      .map(x => ({s: Math.round(+x.s), r: x.r, at: +x.at, t: BY_ID[x.t] ? x.t : ""})) : [];
+    if(runs.length) s.ecRuns[k] = runs.sort((a, b) => a.at - b.at); else delete s.ecRuns[k];
   }
   for(const id in s.subs){
     const list = Array.isArray(s.subs[id]) ? s.subs[id].filter(x => isObj(x) && String(x.n || "").trim()).map(x => ({
@@ -367,6 +378,12 @@ function mergeStates(a, b){
     const x = !eb[k] || (ea[k] && ea[k].u >= eb[k].u) ? ea[k] : eb[k];
     if(!(out.del["ex:" + k] >= x.u)) out.ex[k] = x;
   }
+  const ra = a.ecRuns || {}, rb = b.ecRuns || {};      /* timed tries: every try of either copy, unless removed */
+  for(const k of new Set([ra, rb].flatMap(Object.keys))){
+    const seen = new Set(), runs = [...(ra[k] || []), ...(rb[k] || [])]
+      .filter(x => !seen.has(x.at) && seen.add(x.at) && !out.del[`ecr:${k}@${x.at}`]).sort((x, y) => x.at - y.at);
+    if(runs.length) out.ecRuns[k] = runs;
+  }
   for(const id of new Set([a.rel, b.rel].flatMap(Object.keys))){
     const ra = a.rel[id], rb = b.rel[id];
     out.rel[id] = !rb || (ra && ra.at >= rb.at) ? ra : rb;
@@ -401,7 +418,7 @@ function newest(list){
   return [...m.values()];
 }
 /* nothing rated, written or opened yet */
-const isEmptyState = () => !Object.keys(state.slv).length && !Object.keys(state.notes).length && !Object.keys(state.tests).length && !Object.keys(state.ex).length && !state.log.length;
+const isEmptyState = () => !Object.keys(state.slv).length && !Object.keys(state.notes).length && !Object.keys(state.tests).length && !Object.keys(state.ex).length && !Object.keys(state.ecRuns || {}).length && !state.log.length;
 const bury = id => { state.del[id] = Date.now(); };
 function newEpoch(){ state.epoch = Date.now(); }
 

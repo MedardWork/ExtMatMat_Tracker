@@ -6,11 +6,12 @@
      { format, date: "YYYY-MM-DD" (the session's day),
        log: {text, from: "HH:MM", to: "HH:MM", minutes, topics: [id or name], date?}   (optional: the session's diary entry),
        topics: [ { topic: id or the app's name of the topic, level: 1–4 or its name (whole topic), subtopics: [{name, level}],
-                   tests: [{date, name, from_note, tasks: [{res: "ok"|"part"|"bad", note | title, text, subtopic, min}]}],
+                   tests: [{date, name, from_note, tasks: [{res: "ok"|"part"|"bad", note | title, text, subtopic, min, ec}]}],
                    notes: [{note, title, level, text, subtopic, date, min}] } ] }
    log becomes one diary entry {d, text, k:"s", m, from, to, links: topics} (minutes from from/to when missing; a topic the app
    lacks is dropped from the links and listed); the same day and text again adds nothing. min (on a task or a note) = minutes
-   from the task being posted to the first answer, kept as n.min.
+   from the task being posted to the first answer, kept as n.min. ec: true on a task = in the exam's form (Part C of a mini test,
+   timed), kept as n.ec; such tasks feed the EČ speed stats (js/ecspeed.js) with the timed tries of past EČ tasks.
    The person's tutor sessions wrote one note per task (also for a mini test), so a task usually names its note
    (id or title): that note moves under the test with its text (n.test, n.res); a task without one becomes a new note.
    Rules: a level is set only if the app has no rating of that subtopic from a later day; a test already in the app
@@ -160,7 +161,7 @@ function zapisPreview(list){
           if(src) used.add(src.id);
           else if(ref) lost.push(ref);
           return {res: zRes(k.res), note: src ? src.id : null, title: String(k.title || (src || zIdLike(ref) ? "" : ref) || "").trim(), body: String(k.text || k.body || "").trim(),
-            sub: k.subtopic ? (zFind(subsOf(tid), k.subtopic, y => [y.n]) || {}).k || "" : "", min: zMin(k.min)};
+            sub: k.subtopic ? (zFind(subsOf(tid), k.subtopic, y => [y.n]) || {}).k || "" : "", min: zMin(k.min), ec: k.ec === true};
         });
         if(!tasks.length){ skip.push(`${tname}: test ${fmtD(d)} nemá úlohy, preskočím ho.`); continue; }
         if(lost.length) skip.push(`${tname}: ${lost.length} ${plural(lost.length, "poznámka k úlohe sa v appke nenašla", "poznámky k úlohám sa v appke nenašli", "poznámok k úlohám sa v appke nenašlo")} (${zMiss(lost)}), ${lost.length === 1 ? "úloha sa zapíše nová" : "úlohy sa zapíšu nové"}.`);
@@ -173,9 +174,9 @@ function zapisPreview(list){
         if(from) used.add(from.id);
         else if(x.from_note) skip.push(`${tname}: poznámka „${esc(x.from_note)}“ sa nenašla, nič sa nemaže.`);
         const pts = tasks.reduce((a, k) => a + (TASK_PTS[k.res] || 0), 0), open = tasks.filter(k => !k.res).length;
-        const moved = tasks.filter(k => k.note).length;
+        const moved = tasks.filter(k => k.note).length, ecN = tasks.filter(k => k.ec).length;
         ops.push({kind:"test", tid, d, name, tasks, from: from ? from.id : null});
-        lines.push(`${tname}: test ${fmtD(d)}${name ? ` „${esc(name)}“` : ""} · <b>${numTxt(pts)}/${tasks.length}</b>${open ? ` (${open} bez známky)` : ""}${moved ? ` · ${moved} ${plural(moved, "poznámka sa presunie", "poznámky sa presunú", "poznámok sa presunie")} k testu ako úlohy` : ""}${from ? ` · poznámka „${esc(noteTitle(from))}“ sa zmaže` : ""}`);
+        lines.push(`${tname}: test ${fmtD(d)}${name ? ` „${esc(name)}“` : ""} · <b>${numTxt(pts)}/${tasks.length}</b>${open ? ` (${open} bez známky)` : ""}${ecN ? ` · ${ecN} v tvare EČ` : ""}${moved ? ` · ${moved} ${plural(moved, "poznámka sa presunie", "poznámky sa presunú", "poznámok sa presunie")} k testu ako úlohy` : ""}${from ? ` · poznámka „${esc(noteTitle(from))}“ sa zmaže` : ""}`);
       }
       /* notes: rated again, new ones added, tasks taken out of their tests */
       const miss = [], fresh = new Set();
@@ -230,7 +231,7 @@ function zapisApply(p){
       const x = addTest(o.tid, o.d);
       x.n = o.name;
       o.tasks.forEach((k, i) => {
-        const min = k.min ? {min:k.min} : {};
+        const min = {...(k.min ? {min:k.min} : {}), ...(k.ec ? {ec:true} : {})};
         if(k.note && findNote(o.tid, k.note)){ updateNote(o.tid, k.note, {test:x.id, res:k.res, ...min}); return; }   /* keeps its text and day */
         const n = addNote(o.tid, k.sub, x.id);
         Object.assign(n, {title:k.title, body:k.body, res:k.res, c:now + i, u:now}, min);
@@ -276,6 +277,7 @@ function zapisPrompt(withTopics){
    - úloha, ktorá je v trackeri omylom v teste a má byť obyčajnou poznámkou: jej "note" (id) a "level"; tracker ju vyberie z testu.
 4. Denník: "log" = jeden záznam o celej session: "text" (1–2 vety: čo som robil a čo nešlo), "from" a "to" (čas začiatku a konca, HH:MM), "minutes" (koľko minút som sa naozaj učil) a "topics" (id tém). Ak čas nevieš, "from", "to" a "minutes" vynechaj.
 5. Čas na úlohu: ak vieš, koľko minút ubehlo od zadania úlohy po moju prvú odpoveď (napr. z časov správ), daj ho úlohe testu alebo poznámke ako "min" (celé číslo). Inak "min" vynechaj.
+6. Úlohy v tvare externej časti (časť C mini testu: úloha ako na maturite, na čas, bez pomoci) označ v teste "ec": true. Ostatné úlohy "ec" nemajú.
 
 "date" je deň tejto session (RRRR-MM-DD): vezmi ho z času poznámok ("c" v ms) alebo sa ma opýtaj. "topic" je id témy z trackera (a5, a12…), inak presný názov témy zo zoznamu tém.
 
@@ -297,6 +299,7 @@ Odpovedz krátkym zhrnutím a potom jedným blokom kódu presne v tomto tvare (p
           "tasks": [
             {"res": "ok", "note": "id poznámky k úlohe A1", "title": "jej presný názov", "min": 7},
             {"res": "part", "note": "id poznámky k úlohe A2", "title": "jej presný názov"},
+            {"res": "ok", "title": "C1: nerovnica s parametrom", "text": "Zadanie, výsledok", "min": 6, "ec": true},
             {"res": "bad", "title": "B1: definičný obor", "text": "Zadanie, postup, výsledok, 💡"}
           ]
         }
@@ -310,7 +313,7 @@ Odpovedz krátkym zhrnutím a potom jedným blokom kódu presne v tomto tvare (p
 }
 \`\`\`
 
-"res" je "ok", "part" alebo "bad". Čo nevieš, vynechaj (name, from_note, notes, log, min; "subtopics": [{"name": "…", "level": "…"}] pridaj len pri presných názvoch).${withTopics ? `
+"res" je "ok", "part" alebo "bad". Čo nevieš, vynechaj (name, from_note, notes, log, min, ec; "subtopics": [{"name": "…", "level": "…"}] pridaj len pri presných názvoch).${withTopics ? `
 
 Témy v trackeri (id: názov):
 ${T.map(x => `${x.id}: ${x.n}`).join("\n")}` : ""}`;

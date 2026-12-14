@@ -358,6 +358,7 @@ js/core.js                         UI state, routing (#/…), data-act click han
 js/ec.js                           scopes, points and hours per subtopic, does the plan fit, the AI text section
 js/theory.js                       theory blocks → HTML, loading theory files
 js/exercise.js                     worked examples as tasks: answer first, check numbers, marks ✓ ½ ✗ (state.ex)
+js/ecspeed.js                      EČ speed: timer on past tasks (state.ecRuns), median time vs 5 min, accuracy
 js/tools/core.js                   tool engine: expressions, sliders and locking, mounting, drawing helpers
 js/tools/<id>.js                   the tools themselves, one file each (the table in CLAUDE.md lists them)
 js/components/editor.js            note editor: toolbar, symbols, live preview, list keys

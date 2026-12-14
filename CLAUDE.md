@@ -297,6 +297,14 @@ no clear licence; only the derived mapping is).
   (its "Vyhlásenie o autorstve"), so the public app never shows a task's text, picture or answer: only our own one-line label and a
   link. `EC_SRC` in js/data/ec.js = the official test and key PDFs under `EC_DL` (none for the test in 2005–2008) and `pg`, the
   page each task starts on (read from the PDF text; `ecTaskUrl` adds `#page=`). `EC_TASKS` / `ecTasksOf(tid)` in js/ec.js.
+- **EČ speed (2026-12-14, A5 of the person's spec)**, js/ecspeed.js: "Riešim" on a past task's row opens it and starts a clock (one
+  at a time, localStorage `maturita-ectimer`, survives reload); ✓ / ½ / ✗ stops it into `state.ecRuns["year/task"] = [{s, r, at, t}]`
+  (no topic in the key: a task is the same on every topic; merged as a union by `at`, removal = tombstone `del["ecr:year/task@at"]`).
+  A test task with `n.ec` (zápis `"ec": true` for Part C of a mini test, or the "EČ" switch on the task) counts too, with its `min`.
+  `ecSpeed(tid|null)`: median minutes over every timed try against `EC_TASK_MIN` = 5; accuracy (✓ 1, ½ 0.5) over the first try of each
+  past task (a second try knows the answer) and every marked ec task. Shown in the head of #tPast (bars of the last 24 tries with the
+  5-minute line), one line in the overview's tests card (`ecSpeedLine`), one line in Stav pre sedenie (`ecSpeedText`).
+  The `ecr-start` link redraws after the click (`setTimeout`): a link taken out of the page during its click does not open.
 
 ### Layout (2026-11-26)
 

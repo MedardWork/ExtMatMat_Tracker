@@ -115,7 +115,7 @@ function taskHtml(tid, n, i){
   if(ui.editing && ui.editing.n === n.id) return noteEditorHtml(tid, n);
   if(bareTask(n)) return `<div class="task-chip r-${n.res || "no"}" id="note-${n.id}">
     <span class="tk-no">Úloha ${i + 1}${n.min ? ` · ~${n.min} min` : ""}</span>${taskResSeg(n, true)}
-    <span class="tk-acts"><button data-act="note-edit" data-n="${n.id}" title="Pripísať k úlohe poznámku">✎</button><button class="danger" data-act="note-del" data-n="${n.id}" title="Zmazať úlohu">×</button></span>
+    <span class="tk-acts"><button class="tk-ec" data-act="task-ec" data-n="${n.id}" aria-pressed="${!!n.ec}" title="Úloha v tvare externej časti (na čas): ráta sa do rýchlosti pri EČ úlohách">EČ</button><button data-act="note-edit" data-n="${n.id}" title="Pripísať k úlohe poznámku">✎</button><button class="danger" data-act="note-del" data-n="${n.id}" title="Zmazať úlohu">×</button></span>
   </div>`;
   const folded = ui.collapsed.has(n.id);
   const sn = n.sub && subName(tid, n.sub);
@@ -128,6 +128,7 @@ function taskHtml(tid, n, i){
         ${taskResSeg(n)}
       </div>
       <div class="note-acts">
+        <button class="tk-ec" data-act="task-ec" data-n="${n.id}" aria-pressed="${!!n.ec}" title="Úloha v tvare externej časti (na čas): ráta sa do rýchlosti pri EČ úlohách">EČ</button>
         <button data-act="note-edit" data-n="${n.id}">Upraviť</button>
         <button data-act="task-out" data-n="${n.id}" title="Vybrať z testu a nechať ako obyčajnú poznámku témy">Do poznámok</button>
         <button class="danger" data-act="note-del" data-n="${n.id}" title="Zmazať úlohu">Zmazať</button>
@@ -306,6 +307,13 @@ action("task-quick", el => {
   if(b) b.focus({preventScroll:true});
 });
 /* the mark of a task; clicking the chosen one again clears it. The card keeps its fields and focus. */
+action("task-ec", el => {          /* a task in the exam's form or not (EČ speed stats, js/ecspeed.js) */
+  const tid = ui.route.id, n = findNote(tid, el.dataset.n);
+  if(!n) return;
+  updateNote(tid, n.id, {ec: !n.ec});
+  if(!n.ec) delete n.ec;
+  saveSoon(); drawTTests(); drawTPast();
+});
 action("task-res", el => {
   const tid = ui.route.id, nid = el.dataset.n, r = el.dataset.r;
   const n = findNote(tid, nid);

@@ -3,6 +3,7 @@
    each linked to the official test on the page where it starts (data and links: js/data/ec.js, js/ec.js).
    The tests are copyrighted (NIVAM), so only our own one-line description is shown, never the task itself.
    Filters: subtopic (ui.pastSub) and year (ui.pastYear); the side card "Téma v maturitách" (ecVizHtml) sets both.
+   Each row has "Riešim" (stopky) and its last timed try; the head shows the topic's speed (js/ecspeed.js).
    ============================================================ */
 const PAST_SHOW = 8;
 
@@ -23,6 +24,7 @@ function drawTPast(){
     `<button class="tp-chip${ui.pastSub === s.k ? " on" : ""}${subIn(id, s.k) ? "" : " ec-out"}" data-act="past-sub" data-k="${s.k}">${esc(s.n)} <b>${count(s.k)}</b></button>`);
   host.innerHTML = `<div class="tp-head"><h2>Úlohy z maturít</h2>
       <span class="muted">${all.length} ${skTasks(all.length)} v ${tests} ${plural(tests, "teste", "testoch", "testoch")} externej časti</span></div>
+    ${ecSpeedHtml(id)}
     <p class="muted tp-note">Odkaz otvorí test na stránke NIVAM na strane s úlohou, výsledok skontroluj v kľúči. Zadania tu nie sú, testy chráni autorské právo.</p>
     ${chips.length > 1 || ui.pastYear ? `<div class="tp-chips">${chips.length > 1 ? `<button class="tp-chip${ui.pastSub ? "" : " on"}" data-act="past-sub" data-k="">Všetky <b>${all.length}</b></button>${chips.join("")}` : ""}${ui.pastYear ? `<button class="tp-chip on" data-act="past-year" data-y="${ui.pastYear}" title="Zrušiť filter roka">Rok ${ui.pastYear} ×</button>` : ""}</div>` : ""}
     ${list.length ? "" : `<p class="muted">Pri tomto filtri tu nie je žiadna úloha.</p>`}
@@ -43,6 +45,7 @@ function pastRow(id, x){
     <span class="tp-l">${esc(x.l)}</span>
     <span class="tp-d" title="Náročnosť ${x.d} z 3">${"●".repeat(x.d)}${"○".repeat(3 - x.d)}</span>
     ${k ? `<a class="tp-key" href="${esc(k)}" target="_blank" rel="noopener" title="Kľúč správnych odpovedí ${x.y}">kľúč</a>` : `<span class="tp-key none" title="Kľúč z roku ${x.y} nie je zverejnený">—</span>`}
+    ${ecRunHtml(id, x, u)}
     <em class="tp-meta">${esc(names.join(", "))}${other}${x.note ? ` · ${esc(x.note)}` : ""}</em></li>`;
 }
 
