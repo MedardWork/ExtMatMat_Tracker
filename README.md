@@ -10,6 +10,8 @@ Three ways to run it:
 
 ## Desktop app
 
+What changed in each version: [CHANGELOG.md](CHANGELOG.md) (in Slovak).
+
 Download the installer for your system (step by step below), then install it:
 
 - **Windows** — `Maturita-…-Windows.exe`. Installs for your user only and adds a desktop and Start menu
@@ -379,6 +381,7 @@ js/data/plan.js                    the default plan (none in the public app: PLA
 js/views/info.js                   #/info
 js/main.js                         theme, global keys, startup
 
+dev/release-notes.js               the release page text: a version's section of CHANGELOG.md + download notes
 dev/check.js                       opens theory and tool pages in a browser and reports errors
 dev/eccheck.js                     checks js/data/ec.js against the subtopics and prints the scopes (`list`: every subtopic)
 dev/app-check.js                   drives the app's own pages (overview, list, topic, calendar, Stav plánu, Nastavenia) incl. topic tests

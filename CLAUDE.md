@@ -495,7 +495,9 @@ Things that bite:
 - `vektory3d`: a line that points straight at the viewer shows as a dot; change `otoc` / `sklon` rather than the line.
 - `git push origin HEAD:main` can be refused by the session's own permission check until the person says "merge to
   main" in that session. Then push the branch, say that `main` still waits, and merge once they answer.
-- **Desktop app release:** bump `version` in `package.json` and both `version` fields at the top of `package-lock.json`,
+- **Desktop app release:** add the version's section `## <version> (<date>)` to the top of `CHANGELOG.md` (Slovak, for the
+  person and users; short and qualitative, one line per change, no technical details (the person, 2026-12-14); the workflow puts it on the release page via `dev/release-notes.js` and
+  fails without it; started 2026-12-14 with 2.3.0), bump `version` in `package.json` and both `version` fields at the top of `package-lock.json`,
   merge to `main`, then push the tag `v<version>` (or *Actions → Desktop app → Run workflow* on `main`). The workflow
   builds the three installers and publishes them under Releases. Do it only when the person asks for a new version
   (2026-11-21: never on your own after a change; they check for bugs first and then say so).
