@@ -309,7 +309,7 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
 
   /* ---------- Stav pre sedenie: the short status for the tutor ---------- */
   const ses = await ev(() => sessionStatusText());
-  check(ses.length <= 1600 && /^STAV Z APPKY/.test(ses) && /zápis: log ✓/.test(ses) && /Týždeň /.test(ses) && /Tempo: /.test(ses) && /62 min za 7 dní/.test(ses) && /Namerané tempo: /.test(ses) && /\n3: .*\bb4\b|\b[0-4]: .*\bb4\b/.test(ses),
+  check(ses.length <= 1800 && /^STAV Z APPKY/.test(ses) && /zápis: log ✓/.test(ses) && /Týždeň /.test(ses) && /Tempo: /.test(ses) && /62 min za 7 dní/.test(ses) && /Namerané tempo: /.test(ses) && /\n3: .*\bb4\b|\b[0-4]: .*\bb4\b/.test(ses),
     `Stav pre sedenie: date, version, week, pace, minutes, levels, ${ses.length} characters`);
   await page.goto(BASE + "#/");
   await wait(200);

@@ -258,6 +258,13 @@ to that test; shown in the calendar per day and topic, and wherever else it help
   the app lacks (exact title) becomes a new ordinary note; the id of a test's task takes it out of the test (`taskToNote`). On the
   topic page a task has "Do poznámok" (`task-out`) and an open test "Zrušiť test, úlohy do poznámok" (`test-unwrap`), both with undo. Names are matched without case/accents (`zNorm`, `zFind`).
   `importText` refuses any other JSON with a `format` key, so nothing but a backup can replace the progress.
+- **Zápis `log` and Stav pre sedenie (2026-12-14, A1 + A2 of the person's spec):** a zápis may carry a top-level
+  `log: {text, from, to, minutes, topics}` = one diary entry `k:"s"` with `m` (minutes), `from`, `to` (tidy keeps them; the same
+  day + text again is skipped; minutes from from/to when missing); `min` on a test task or a note = minutes to the first answer
+  (`n.min`, shown "~7 min"). Sessions show in the calendar's day (`.cn-ses`), month cells and the topic's diary list; the minutes
+  feed `planMeasured` (A3). js/sedenie.js `sessionStatusText()` = the short status the person pastes at the start of a tutor
+  session (button "Stav pre sedenie" on the plan card and on Prehľad): week, next 5, open reviews, pace + `planMeasuredText`,
+  weak tests, levels of topics in scope grouped by level; keep it near 1,500 characters.
 - `testGrade`: from 90 / 70 / 40 % = colours tg4–tg1 (the level colours); `TEST_WEAK` = 0.7 (weak topic, hint, AI text).
 - A scored test counts as the plan's review (`opak:<topic>`) from that week on (`planStatus`). Tests don't feed the pace or the
   estimate. `planFormatText`, `planAiText` and `planCreateText` mention them.

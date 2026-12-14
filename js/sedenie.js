@@ -18,7 +18,7 @@ function sessionStatusText(){
     const its = w ? PLAN_ITEMS.filter(x => x.w === w.id) : [];
     if(w) L.push(`Týždeň ${fmtD(w.from)} – ${fmtD(w.to)}: ${its.map(x => `${x.id} ${planItemSt(x)}`).join("; ") || "nič"}`);
     const next = PLAN_ITEMS.filter(x => !isPlanTest(x) && planStatus(x) !== 2 && planItemIn(x) && !its.includes(x)).slice(0, 5);
-    if(next.length) L.push(`Ďalej v poradí plánu: ${next.map(x => `${nm(x)}${planEndOf(x) < t ? " (mešká)" : ""}`).join("; ")}`);
+    if(next.length) L.push(`Ďalej v poradí plánu: ${next.map(x => `${nm(x)}`).join("; ")}`);
     const rev = its.filter(x => itemKind(x) === "rev" && planStatus(x) !== 2);
     L.push(`Otvorené opakovania tento týždeň: ${rev.map(x => planTopicOf(x)).join(", ") || "žiadne"}`);
     /* pace: finished sessions against the plan (planPace), per track too */
