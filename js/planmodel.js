@@ -553,6 +553,8 @@ function planAiText(){
       (PLAN_TRACKS.length ? ["", ...PLAN_TRACKS].map(tr => `\n  - ${planTrackName(tr)}${tr ? ` (stopa ${tr})` : " (položky bez stopy)"}: ${paceOf(planPace(tr))}`).join("") : "");
   /* the measured pace: rate over the last weeks, the pace needed, forecast and cut line (js/views/calendar.js) */
   const meas = t < PLAN_START ? "" : planMeasuredText(planMeasured(), true);
+  /* the review queue's top 5, so the AI can add opak:<topic> items (reviewQueue in calendar.js) */
+  const rqText = reviewQueueText(5);
   const F = "```";
   return `Toto je môj študijný plán na externú maturitu z matematiky z mojej appky. Uprav ho, prosím, podľa toho, o čo ťa požiadam (pod týmto textom alebo v ďalšej správe).
 
@@ -571,7 +573,8 @@ ${weeks.join("\n")}
 - Body z testov: ${tests.length ? tests.join(", ") : "zatiaľ žiadne"}.
 - Testy z tém (môj posledný test z témy): ${topicTests.length ? topicTests.join("; ") : "zatiaľ žiadne"}.${weak.length ? `
 - Slabý posledný test (pod ${Math.round(TEST_WEAK * 100)} %), na zopakovanie: ${weak.join(", ")}.` : ""}
-- Témy, ktoré v pláne nie sú (id, názov, moja úroveň): ${outside.join("; ") || "žiadne"}.
+${rqText ? `- Návrhy opakovaní (body EČ za test × slabosť; prebraté témy bez opakovania v pláne na najbližších ${REVIEW_DAYS} dní, najväčšia priorita prvá; zaraď ich ako opak:<téma> do najbližších týždňov, ak sa zmestia): ${rqText}.
+` : ""}- Témy, ktoré v pláne nie sú (id, názov, moja úroveň): ${outside.join("; ") || "žiadne"}.
 ${ecAiText()}
 PLÁN
 ${F}json

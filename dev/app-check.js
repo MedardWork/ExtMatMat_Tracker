@@ -342,6 +342,40 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
   check(await ev(([id, x]) => !!findTest("a12", x) && testTasks("a12", x).length === 2 && isTask("a12", findNote("a12", id)), [u2, xu]), "Späť brings the test back with both tasks");
   await ev(b => { state = migrate(JSON.parse(b)); newEpoch(); save(); render(); }, before);
 
+  /* ---------- review queue: EČ points × weakness, top 5 in Stav plánu, Stav pre sedenie and the text for an AI ---------- */
+  const rqBefore = await ev(() => JSON.stringify(state));
+  const rq = await ev(() => {
+    for(const x of subsOf("a41")) setSubLevel("a41", x.k, 2);
+    const y = addTest("a41", addDays(todayIso(), -3));
+    for(const r of ["ok", "ok", "ok", "ok", "bad", "bad", "bad", "bad", "bad"]) addNote("a41", "", y.id).res = r;
+    save();
+    const q = reviewQueue(), i = q.findIndex(o => o.id === "a41");
+    return {i, o:q[i], ses:sessionStatusText(), ai:planAiText()};
+  });
+  check(rq.i >= 0 && rq.i < 5 && Math.abs(rq.o.weak - 5 / 9) < 1e-9 && Math.abs(rq.o.pri - rq.o.pts * 5 / 9) < 1e-9, `a41 with a 4/9 test is in the top 5 (place ${rq.i + 1}, ${rq.o && rq.o.pts.toFixed(2)} b. × ${rq.o && rq.o.weak.toFixed(2)})`);
+  check(/Na zopakovanie podľa bodov .*a41 /.test(rq.ses) && /Návrhy opakovaní .*a41 /.test(rq.ai), "the queue is in Stav pre sedenie and in the text for an AI");
+  await page.goto(BASE + "#/kalendar/s");
+  await wait(250);
+  check(await ev(() => [...document.querySelectorAll("#reviewQueue .rq-list a")].some(a => a.getAttribute("href") === "#/tema/a41/precvic")), "Stav plánu shows the queue with a41");
+  check(await ev(() => {
+    const def0 = planDef(), def = JSON.parse(JSON.stringify(def0));
+    def.weeks[0].items.push({id:"opak:a41", sessions:0.5});
+    state.plan.def = def; ensurePlan();            /* ensurePlan recompiles when the def is another object */
+    const out = !reviewQueue().some(o => o.id === "a41");
+    state.plan.def = def0; ensurePlan();
+    return out && reviewQueue().some(o => o.id === "a41");
+  }), "a topic with a review in the plan drops out of the queue");
+  check(await ev(() => {
+    const y = addTest("a41", todayIso());
+    for(let i = 0; i < 9; i++) addNote("a41", "", y.id).res = "ok";
+    return !reviewQueue().some(o => o.id === "a41");
+  }), "a good test takes the topic out of the queue");
+  check(await ev(() => {
+    for(const x of subsOf("b4")) setSubLevel("b4", x.k, 1);
+    return !reviewQueue().some(o => o.id === "b4");
+  }), "a topic only rated 'neviem', never studied, is not in the queue");
+  await ev(b => { state = migrate(JSON.parse(b)); newEpoch(); save(); render(); }, rqBefore);
+
   /* ---------- the topic page's four tabs ---------- */
   await page.goto(BASE + "#/tema/a6");
   await wait(250);

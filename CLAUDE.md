@@ -168,6 +168,12 @@ Reworked the same day on their request:
   deadline are "pod čiarou". Card `#planForecast` on Stav plánu (slider = another rate, `cal.fcRate`), one line in the pace card,
   `planMeasuredText(m, full)` in `planAiText`; reuse `planMeasured()` / `planMeasuredText()` for any other status text. Minutes
   come from diary entries with `m` (the zápis `log`) and show only once one has them.
+- **Review queue** (`reviewQueue` in calendar.js, 2026-12-14, A4 of the person's spec): priority = EČ points per test
+  (`ecTopicIn(id).pts`, current scope) × weakness (1 − last scored topic test, else 1 − `LV[lv].w`). Candidates: in scope, points,
+  level ≥ 1, **studied** (a scored test, its new-topic item begun, or level ≥ "slabo" and not ahead in the plan: a level alone means
+  nothing), still weak (test < `TEST_WEAK`, or no test and below perfektne), and no review in the plan (open, starting within
+  `REVIEW_DAYS` = 14 or late; or written in the last 14 days). Top 5: card `#reviewQueue` on Stav plánu, `reviewQueueText(5, true)`
+  in Stav pre sedenie, "Návrhy opakovaní" in `planAiText`. `ensurePlan` recompiles only when `planDef()` is another object.
 
 **The plan is data (2026-11-18).** The person never edits it by hand: they copy it for an AI in Kalendár → *Stav plánu* (card Plán),
 ask for a change and paste the answer back; so the format is made to be easy for the next Claude to read and edit.

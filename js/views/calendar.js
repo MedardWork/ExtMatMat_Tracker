@@ -203,6 +203,47 @@ function planMeasuredText(m = planMeasured(), full){
   return L.join("\n");
 }
 
+/* ---------- review queue: where a review pays the most points (Stav plánu, Stav pre sedenie, planAiText) ----------
+   priority = EČ points per test (ecTopicIn, current scope) × weakness; weakness = 1 − the share of the topic's last
+   scored test, or 1 − the level's weight (LV[lv].w) when it has none. A topic is a candidate when it is in scope, has
+   points, is at level 1 or more and was studied: a scored test, or its new-topic item in the plan has begun, or (not
+   ahead in the plan) level "slabo" or more; a level alone says nothing, people rate topics long before they study them.
+   It must still be weak (last test below TEST_WEAK, or no test and below "perfektne"), and the plan must not hold a
+   review of it: an open one starting within REVIEW_DAYS (or late), or one written in the last REVIEW_DAYS. */
+const REVIEW_DAYS = 14;
+function reviewQueue(){
+  const t = todayIso(), lo = addDays(t, -REVIEW_DAYS), hi = addDays(t, REVIEW_DAYS);
+  const rev = new Set(), begun = new Set(), ahead = new Set();
+  if(!PLAN_NONE) for(const x of PLAN_ITEMS){
+    const tid = planTopicOf(x), k = itemKind(x);
+    if(!tid) continue;
+    if(k === "rev"){
+      const ds = reviewDates(x);
+      if(ds.some(d => d >= lo) || (!ds.length && planStartOf(x) <= hi)) rev.add(tid);
+    } else if(k === "top") (planStartOf(x) <= t ? begun : ahead).add(tid);
+  }
+  const out = [];
+  for(const x of T){
+    const id = x.id;
+    if(isOff(id) || !topicIn(id) || rev.has(id)) continue;
+    const pts = ecTopicIn(id).pts, v = lv(id), y = lastScored(id);
+    if(pts < 0.005 || v < 1) continue;
+    if(!y && !begun.has(id) && (v < 2 || ahead.has(id))) continue;
+    const p = y ? testPct(id, y) : null;
+    if(y ? p >= TEST_WEAK : v >= 4) continue;
+    const weak = y ? 1 - p : 1 - LV[v].w;
+    out.push({id, pts, weak, pri:pts * weak, v, test:y, why:y ? `test ${pctTxt(id, y)} z ${fmtD(y.d)}` : `úroveň ${LV[v].label}`});
+  }
+  return out.sort((a, b) => b.pri - a.pri || b.pts - a.pts);
+}
+/* the queue as text: for planAiText "a41 Pravdepodobnosť: 0,6 b./test × slabosť 0,56 (test 44 % …) = 0,33",
+   short (Stav pre sedenie, which keeps near 1,500 characters) "a41 0,6 × 0,56 (test 44 % …)" */
+function reviewQueueText(n = 5, short){
+  const q = reviewQueue().slice(0, n);
+  return q.map(o => short ? `${o.id} ${ecNum(o.pts, 2)} × ${ecNum(o.weak, 2)} (${o.why})`
+    : `${o.id} ${shortName(BY_ID[o.id])}: ${ecNum(o.pts, 2)} b./test × slabosť ${ecNum(o.weak, 2)} (${o.why}) = ${ecNum(o.pri, 2)}`).join("; ");
+}
+
 function eventsOn(d){ return PLAN_EVENTS.filter(e => e.d === d || (e.to && d > e.d && d <= e.to)); }
 function phase2On(d){ return PLAN_PHASE2.find(p => p.d === d || (p.to && d > p.d && d <= p.to)); }
 
@@ -451,6 +492,7 @@ function stavHtml(){
     <div class="ov-side">
       <section class="card plan-pace" id="planPace"></section>
       <section class="card plan-fc" id="planForecast"></section>
+      <section class="card rev-q" id="reviewQueue"></section>
       <section class="card" id="milestones"></section>
       ${planRulesHtml()}
     </div></div>`;
@@ -622,7 +664,7 @@ VIEWS.kalendar = {
       <div class="cal-main">${main}</div>
     </div>`;
     if(stav){
-      renderScopeCard(); renderPlanPace(); renderPlanForecast(); renderMilestones();
+      renderScopeCard(); renderPlanPace(); renderPlanForecast(); renderReviewQueue(); renderMilestones();
       if(ui.openPlan != null){ const t = ui.openPlan; ui.openPlan = null; openPlanBox(t); }
       /* from "Zmeniť plán" and the like; after the route's own scroll to the top */
       if(ui.showPlan){ ui.showPlan = false; setTimeout(() => { const c = $("#planCard"); if(c) c.scrollIntoView({block:"start"}); }, 0); }

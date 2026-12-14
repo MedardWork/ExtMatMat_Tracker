@@ -156,6 +156,20 @@ onInput("fc-rate", el => {
   if(m) $("#fcCut").innerHTML = fcCutHtml(m, r);
 });
 
+/* the review queue (reviewQueue in calendar.js) on Stav plánu: the five topics where a review pays the most points */
+function renderReviewQueue(){
+  const host = $("#reviewQueue");
+  if(!host) return;
+  const all = reviewQueue(), q = all.slice(0, 5), top = q.length ? q[0].pri : 1;
+  const li = o => `<li><a href="#/tema/${o.id}/precvic"><i class="dot l${o.v}"></i>${esc(shortName(BY_ID[o.id]))}</a>
+      <span class="rq-why">${ecNum(o.pts, 2)} b./test · ${esc(o.why)}</span>
+      <span class="bar"><span class="bar-fill" style="width:${Math.max(4, o.pri / top * 100)}%"></span></span></li>`;
+  host.innerHTML = `<h2>Na zopakovanie podľa bodov</h2>
+    ${q.length ? `<ol class="rq-list">${q.map(li).join("")}</ol>${all.length > 5 ? `<p class="muted pp-hint">a ďalších ${all.length - 5} s menšou váhou</p>` : ""}`
+      : `<p class="muted">Nič: každá prebratá téma v rozsahu je buď v pláne na opakovanie, alebo ide dobre.</p>`}
+    ${foldTxt("Body z testu × slabosť: hore je opakovanie, ktoré dá najviac bodov.", `Body = koľko bodov priemerného testu EČ dáva téma v tvojom rozsahu. Slabosť = 1 − výsledok posledného testu z témy, a bez testu podľa úrovne (neviem 1, slabo 0,67, ide to 0,33). Sú tu len prebraté témy pod ${Math.round(TEST_WEAK * 100)} % (alebo pod „perfektne“, keď test nemajú), ktoré nemajú opakovanie v pláne na najbližších ${REVIEW_DAYS} dní ani zapísané za posledných ${REVIEW_DAYS}. Na opakovanie ich pridá AI pri úprave plánu (Skopírovať pre AI ich obsahuje).`, "muted pp-hint")}`;
+}
+
 /* one line for the pace card: the measured rate against the rate needed (the whole card is on Stav plánu) */
 function measuredLine(){
   const m = planMeasured();
