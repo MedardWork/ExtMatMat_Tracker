@@ -160,6 +160,14 @@ Reworked the same day on their request:
   help nor hurt until finished: a finished one whose days have begun counts on both sides, one finished before its first day is a
   lead. `open` = past their end and unfinished, in plan order: the pace card's "Najprv dotiahni" (tests: "zapíš body"), "mešká"
   in "Ďalej na rade", and the AI text. Keep these three on `planEndOf`.
+- **Measured pace** (`planMeasured` in calendar.js, 2026-12-14): `state.plan.doneAt[item] = {d, at}` = the day an item was first
+  finished (`planSyncDone` in `render`/`refresh`; the day from the data: a topic's latest subtopic rating, a review's first note,
+  a test's day; `d:null` once it drops below done, merged per item by `at`). Rate = sessions finished in the last 21 days ÷ 3 (total
+  and per track); need = the largest "sessions due by a deadline ÷ weeks to it" (a track's deadline = the end of its last week
+  with a topic, a test its day); forecast walks the unfinished in-scope items in plan order at the rate, items after their
+  deadline are "pod čiarou". Card `#planForecast` on Stav plánu (slider = another rate, `cal.fcRate`), one line in the pace card,
+  `planMeasuredText(m, full)` in `planAiText`; reuse `planMeasured()` / `planMeasuredText()` for any other status text. Minutes
+  come from diary entries with `m` (the zápis `log`) and show only once one has them.
 
 **The plan is data (2026-11-18).** The person never edits it by hand: they copy it for an AI in Kalendár → *Stav plánu* (card Plán),
 ask for a change and paste the answer back; so the format is made to be easy for the next Claude to read and edit.

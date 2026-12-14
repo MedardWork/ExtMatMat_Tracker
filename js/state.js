@@ -26,6 +26,9 @@
      epoch:  timestamp,                         bumped by import / reset: a newer epoch wins outright
      recent: [ topicId ],                       last opened topics, newest first
      prefs:  { noteOrder: "new" | "old", scope: "min" | "ec" | "all" (js/ec.js) }
+     plan:   { tests:{id: {s, at}}, def, at, hist, doneAt:{itemId: {d:"YYYY-MM-DD" | null, at}} }
+                                                the plan (js/planmodel.js); doneAt = the day each plan item was first finished
+                                                (planSyncDone in js/views/calendar.js), d null = no longer finished; at = when set
    }
    Three places progress can live:
      1. window.storage — exists when this page runs inside Claude
@@ -39,7 +42,7 @@ const STATE_V = 4;
 /* untouched copy of an older save, written once before upgrading it */
 const backupKey = v => `maturita-mat-v${v || 1}-backup`;
 
-const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[]}});
+const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[], doneAt:{}}});
 const PLAN_HIST = 10;   /* earlier plans kept in state.plan.hist */
 let state = emptyState();
 let store = "none";
@@ -158,6 +161,12 @@ function tidy(s){
   const okDef = d => isObj(d) && d.format === "maturita-plan-1" && Array.isArray(d.weeks);
   s.plan = {tests:{}, def: okDef(op.def) ? op.def : null, at: +op.at || 0,
     hist: (Array.isArray(op.hist) ? op.hist : []).filter(h => isObj(h) && okDef(h.def) && +h.at).map(h => ({def:h.def, at:+h.at})).slice(0, PLAN_HIST)};
+  const da = isObj(op.doneAt) ? op.doneAt : {};
+  s.plan.doneAt = {};
+  for(const id in da){
+    const x = da[id];
+    if(isObj(x) && +x.at && (x.d === null || (typeof x.d === "string" && /^\d{4}-\d\d-\d\d$/.test(x.d)))) s.plan.doneAt[id] = {d:x.d, at:+x.at};
+  }
   for(const id in pt){
     const x = pt[id];
     if(isObj(x) && +x.at) s.plan.tests[id] = {s: x.s == null || x.s === "" || !isFinite(+x.s) ? null : Math.max(0, Math.min(30, +x.s)), at:+x.at};
@@ -365,6 +374,10 @@ function mergeStates(a, b){
   const ta = (a.plan || {}).tests || {}, tb = (b.plan || {}).tests || {};
   for(const id of new Set([ta, tb].flatMap(Object.keys)))
     out.plan.tests[id] = !tb[id] || (ta[id] && ta[id].at >= tb[id].at) ? ta[id] : tb[id];
+  /* finish dates of plan items: per item, the one set later wins (a cleared one is d:null, so it stays cleared) */
+  const da = (a.plan || {}).doneAt || {}, db = (b.plan || {}).doneAt || {};
+  for(const id of new Set([da, db].flatMap(Object.keys)))
+    out.plan.doneAt[id] = !db[id] || (da[id] && da[id].at >= db[id].at) ? da[id] : db[id];
   /* the plan: the one set later wins, with its history (a restored version leaves the history) */
   const pa = a.plan || {}, pb = b.plan || {}, pw = (pa.at || 0) >= (pb.at || 0) ? pa : pb;
   out.plan.def = pw.def || null;

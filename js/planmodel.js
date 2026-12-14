@@ -548,6 +548,8 @@ function planAiText(){
   const pace = t < PLAN_START ? `plán ešte nezačal (začína ${fmtD(PLAN_START)})`
     : paceOf(pc, true) +
       (PLAN_TRACKS.length ? ["", ...PLAN_TRACKS].map(tr => `\n  - ${planTrackName(tr)}${tr ? ` (stopa ${tr})` : " (položky bez stopy)"}: ${paceOf(planPace(tr))}`).join("") : "");
+  /* the measured pace: rate over the last weeks, the pace needed, forecast and cut line (js/views/calendar.js) */
+  const meas = t < PLAN_START ? "" : planMeasuredText(planMeasured(), true);
   const F = "```";
   return `Toto je môj študijný plán na externú maturitu z matematiky z mojej appky. Uprav ho, prosím, podľa toho, o čo ťa požiadam (pod týmto textom alebo v ďalšej správe).
 
@@ -559,7 +561,8 @@ AKO ODPOVEDAŤ
 ${planFormatText()}
 
 MÔJ STAV (dnes je ${WEEKDAYS[dateOf(t).getDay()]} ${fmtD(t)} ${t.slice(0, 4)})
-- Tempo: ${pace}.
+- Tempo: ${pace}.${meas ? `
+${meas.split("\n").map(l => `- ${l}`).join("\n")}` : ""}
 - Položky plánu po týždňoch:
 ${weeks.join("\n")}
 - Body z testov: ${tests.length ? tests.join(", ") : "zatiaľ žiadne"}.

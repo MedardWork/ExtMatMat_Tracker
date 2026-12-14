@@ -144,6 +144,7 @@ function goBack(hash){ navBack = true; go(hash); }
 
 function render(){
   ensurePlan();
+  planSyncDone();
   const r = ui.route;
   const v = VIEWS[r.view];
   $$(".appbar [data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === r.view || (r.view === "tema" && a.dataset.nav === "temy")));
@@ -157,6 +158,7 @@ function render(){
 /* re-draw whatever is on screen after a data change; views may do it more surgically */
 function refresh(what){
   ensurePlan();
+  planSyncDone();
   const v = VIEWS[ui.route.view];
   if(v.refresh) v.refresh(what); else v.render($("#view"));
   renderMiniClock();

@@ -248,3 +248,29 @@ a.ci:hover{border-color:var(--ink-soft);color:var(--dk)}
 .hm-hint{font-size:12.5px;margin:8px 0 0}
 .cal.stav .ov-grid{grid-template-columns:minmax(0,1fr) 340px}
 @media (max-width:900px){ .cal.stav .ov-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- measured pace and forecast (Stav plánu) ---------- */
+.plan-fc h2{font:600 13px/1.3 var(--sans);color:var(--ink-soft);margin:0 0 10px}
+.plan-fc p{font-size:13.5px;margin:0 0 6px}
+.plan-fc .ahead,.pp-meas .ahead{color:var(--l4);font-weight:600}
+.plan-fc .behind,.pp-meas .behind{color:var(--flag);font-weight:600}
+.plan-fc .fc-big{font:600 20px/1 var(--serif);font-variant-numeric:tabular-nums}
+.plan-fc > .bar{display:block;margin:10px 0 10px}
+.plan-fc .bar-fill.short{background:var(--l2)}
+.pp-meas{font-size:12.5px;margin:8px 0 0}
+.fc-try{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--rule)}
+.fc-try input{flex:1 1 120px;min-width:100px;accent-color:var(--dk)}
+.fc-try b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fc-fin,.fc-head{font-size:12.5px}
+.fc-cut{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:4px}
+.fc-cut li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;opacity:.62}
+.fc-cut li:hover{opacity:1}
+.fc-cut a{color:var(--ink);text-decoration:none}
+.fc-cut a:hover{text-decoration:underline}
+.fc-cut .dot{margin-right:5px}
+.fc-cut em{font-style:normal;color:var(--ink-soft);font-size:11.5px;margin-left:auto;white-space:nowrap}
+.fc-wk,.fc-more{font-size:12px;margin:4px 0 8px}
+.fc-wk summary,.fc-more summary{cursor:pointer;color:var(--ink-soft)}
+.fc-wk ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.fc-wk b{display:inline-block;min-width:44px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.fc-wk .fc-out{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--flag)}

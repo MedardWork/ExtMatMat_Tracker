@@ -41,15 +41,19 @@ const planDaysOf = x => Object.keys(PLAN_BY_DAY).filter(d => PLAN_BY_DAY[d].some
 /* 0 not started, 1 started, 2 done. A review (opak:<topic>) is done by a diary note about its topic, a scored
    test of it, or a note of its own (not a test's task) written in its week or later */
 function planStatus(x){
-  if(PLAN_REVIEW[x.id]){
-    const w = PLAN_WEEKS.find(w => w.id === x.w), t = PLAN_REVIEW[x.id];
-    return state.log.some(e => e.d >= w.from && e.links.some(l => l.t === t) && (e.text.trim() || !e.k))
-      || testsOf(t).some(y => y.d >= w.from && hasScore(t, y))
-      || topicNotes(t).some(n => isoOf(n.c) >= w.from && ((n.title || "").trim() || (n.body || "").trim())) ? 2 : 0;
-  }
+  if(PLAN_REVIEW[x.id]) return reviewDates(x).length ? 2 : 0;
   if(isPlanTest(x)) return planScore(x.id) != null ? 2 : 0;
   const v = lv(x.id);
   return v >= 3 ? 2 : v >= 1 ? 1 : 0;
+}
+/* the days a review was done on: diary notes about its topic, scored tests of it, its own notes, from its week on */
+function reviewDates(x){
+  const w = PLAN_WEEKS.find(w => w.id === x.w), t = PLAN_REVIEW[x.id];
+  return [
+    ...state.log.filter(e => e.d >= w.from && e.links.some(l => l.t === t) && (e.text.trim() || !e.k)).map(e => e.d),
+    ...testsOf(t).filter(y => y.d >= w.from && hasScore(t, y)).map(y => y.d),
+    ...topicNotes(t).filter(n => isoOf(n.c) >= w.from && ((n.title || "").trim() || (n.body || "").trim())).map(n => isoOf(n.c))
+  ];
 }
 const planScore = id => { const t = state.plan.tests[id]; return t && t.s != null ? t.s : null; };
 const planTopicOf = x => PLAN_REVIEW[x.id] || (BY_ID[x.id] ? x.id : null);
@@ -86,6 +90,117 @@ function planPace(tr){
     else if(fin && planStartOf(x) <= t) ex += x.s;
   }
   return {ex, done, delta: done - ex, open};
+}
+
+/* ---------- measured pace: finish dates, rate, forecast, cut line ----------
+   state.plan.doneAt[itemId] = {d, at}: the day the item was first finished. planSyncDone (render / refresh) sets it
+   the first time planStatus gives 2 and clears it (d null) when the item drops below 2. The day comes from the data,
+   not from when the app noticed (a zápis or a merge brings older work): a topic its latest subtopic rating, a review
+   its first note / diary entry / test from its week on, a plan test its day; never later than today. */
+function planDoneDay(x){
+  let d = null;
+  if(PLAN_REVIEW[x.id]) d = reviewDates(x).sort()[0];
+  else if(isPlanTest(x)) d = PLAN_TESTS.find(p => p.id === x.id).d;
+  else { const at = Math.max(0, ...scopeSubs(x.id).map(s => state.slvAt[`${x.id}/${s.k}`] || 0)); d = at ? isoOf(at) : null; }
+  const t = todayIso();
+  return !d || d > t ? t : d;
+}
+const planDoneAt = id => { const x = state.plan.doneAt[id]; return x && x.d || null; };
+function planSyncDone(){
+  if(PLAN_NONE) return;
+  const m = state.plan.doneAt, now = Date.now();
+  let changed = false;
+  for(const x of PLAN_ITEMS){
+    const fin = planStatus(x) === 2, has = !!planDoneAt(x.id);
+    if(fin && !has){ m[x.id] = {d:planDoneDay(x), at:now}; changed = true; }
+    else if(!fin && has){ m[x.id] = {d:null, at:now}; changed = true; }
+  }
+  if(changed) saveSoon();
+}
+
+const PLAN_RATE_DAYS = 21;
+/* the last day for a track's new material: the end of the last week holding one of its topics (else any item of it) */
+function planTrackEnd(tr){
+  const its = PLAN_ITEMS.filter(x => x.tr === tr && !isPlanTest(x));
+  const top = its.filter(x => itemKind(x) === "top"), pick = top.length ? top : its;
+  const ws = pick.map(x => PLAN_WEEKS.find(w => w.id === x.w).to).sort();
+  return ws[ws.length - 1] || PLAN_END;
+}
+/* by when an item must be done for the forecast: a test on its day, anything else by its track's end */
+const planDeadline = (x, ends) => isPlanTest(x) ? PLAN_TESTS.find(p => p.id === x.id).d : ends[x.tr];
+
+/* walk the unfinished items in scope in the plan's order at a rate (sessions a week): the day each one would be
+   finished, and those that would miss their deadline ("pod čiarou"; tests have a fixed day and are never cut) */
+function planForecast(rate, ends){
+  const t = todayIso(), items = [], cut = [], fin = {};
+  let cum = 0;
+  for(const x of PLAN_ITEMS){
+    if(planStatus(x) === 2 || !planItemIn(x)) continue;
+    cum += x.s;
+    const at = rate > 0 ? addDays(t, Math.max(1, Math.ceil(cum / rate * 7)) - 1) : null;
+    items.push({x, at});
+    if(isPlanTest(x)) continue;
+    if(!at || at > planDeadline(x, ends)) cut.push(x);
+    if(at && (!fin[x.tr] || at > fin[x.tr])) fin[x.tr] = at;
+  }
+  return {rate, items, cut, fin};
+}
+
+/* everything about the measured pace in one object; also what "Stav pre sedenie" (the tutor's status) reads.
+   rate: sessions of items finished in the last 21 days (fewer when the plan is younger, at least a week) per week,
+   in total and per track (rates[""] = the maturita). need: sessions a week the items left need to meet every deadline
+   (the largest "sessions due by a day ÷ weeks to that day"), in total and per track. min7 / min21 / minWeek: minutes
+   from the diary (log entries with m, from the zápis), null when no entry has minutes. null before the plan starts. */
+function planMeasured(){
+  const t = todayIso();
+  if(PLAN_NONE || t < PLAN_START) return null;
+  const days = Math.max(7, Math.min(PLAN_RATE_DAYS, dayDiff(PLAN_START, t) + 1)), from = addDays(t, 1 - days), wk = days / 7;
+  const tracks = ["", ...PLAN_TRACKS];
+  const ends = Object.fromEntries(tracks.map(tr => [tr, planTrackEnd(tr)]));
+  const recent = PLAN_ITEMS.filter(x => planStatus(x) === 2 && (planDoneAt(x.id) || "") >= from);
+  const rateOf = tr => recent.filter(x => tr == null || x.tr === tr).reduce((a, x) => a + x.s, 0) / wk;
+  const left = PLAN_ITEMS.filter(x => planStatus(x) !== 2 && planItemIn(x));
+  const needOf = tr => {
+    const its = left.filter(x => tr == null || x.tr === tr).map(x => ({s:x.s, d:planDeadline(x, ends)})).sort((a, b) => a.d.localeCompare(b.d));
+    let cum = 0, need = 0;
+    for(const it of its){
+      cum += it.s;
+      const w = (dayDiff(t, it.d) + 1) / 7;
+      need = Math.max(need, w > 0 ? cum / w : Infinity);
+    }
+    return need;
+  };
+  const hasMin = state.log.some(e => +e.m > 0);
+  const minIn = n => state.log.filter(e => e.d > addDays(t, -n) && e.d <= t && +e.m > 0).reduce((a, e) => a + +e.m, 0);
+  const rate = rateOf();
+  return {from, days, rate, need:needOf(), ends,
+    rates:Object.fromEntries(tracks.map(tr => [tr, rateOf(tr)])), needs:Object.fromEntries(tracks.map(tr => [tr, needOf(tr)])),
+    left:left.reduce((a, x) => a + x.s, 0), recent,
+    min7:hasMin ? minIn(7) : null, min21:hasMin ? minIn(days) : null, minWeek:hasMin ? minIn(days) / wk : null,
+    fc:planForecast(rate, ends)};
+}
+const rateTxt = r => r === Infinity ? "∞" : calNum(r);
+/* the measured pace as plain text, for the AI (planAiText) and the tutor's status; full adds the forecast by weeks */
+function planMeasuredText(m = planMeasured(), full){
+  if(!m) return "";
+  const tr = PLAN_TRACKS.length ? ["", ...PLAN_TRACKS] : null;
+  const per = (o, f) => tr ? ` (${tr.map(k => `${planTrackName(k)} ${f(o[k])}`).join(", ")})` : "";
+  const L = [];
+  L.push(`Namerané tempo: ${calNum(m.rate)} ${skSed(m.rate)} za týždeň (hotové položky za posledných ${m.days} dní, od ${fmtD(m.from)})${per(m.rates, calNum)}.`);
+  if(m.minWeek != null) L.push(`Čas z denníka: ${m.min7} min za 7 dní, ${m.min21} min za ${m.days} dní (≈ ${Math.round(m.minWeek)} min za týždeň).`);
+  L.push(`Potrebné tempo: ${rateTxt(m.need)} za týždeň, aby sa stihlo všetko v rozsahu (${calNum(m.left)} ${skSed(m.left)})${per(m.needs, rateTxt)}. Nové témy má plán hotové do: ${tr ? tr.map(k => `${planTrackName(k)} ${fmtD(m.ends[k])}`).join(", ") : fmtD(m.ends[""])}`);
+  const fc = m.fc;
+  if(!fc.rate) L.push("Predpoveď: za posledné týždne nie je nič hotové, nedá sa odhadnúť.");
+  else {
+    L.push(`Predpoveď pri tomto tempe: ${Object.keys(fc.fin).map(k => `${tr ? planTrackName(k) + ": " : ""}nové témy hotové okolo ${fmtD(fc.fin[k])} (termín ${fmtD(m.ends[k])})`).join(", ") || "všetko hotové"}.`);
+    L.push(fc.cut.length ? `Pod čiarou (pri tomto tempe sa nestihne, ${calNum(fc.cut.reduce((a, x) => a + x.s, 0))} ${skSed(fc.cut.reduce((a, x) => a + x.s, 0))}): ${fc.cut.map(x => x.id).join(", ")}.` : "Pod čiarou: nič, pri tomto tempe sa stihne všetko.");
+    if(full){
+      const wk = new Map();
+      for(const it of fc.items){ const k = mondayOf(it.at); wk.set(k, [...(wk.get(k) || []), it.x.id]); }
+      L.push(`Predpoveď po týždňoch (pondelok: položky, ktoré by sa v ten týždeň dokončili): ${[...wk].map(([k, ids]) => `${fmtD(k)} ${ids.join(" ")}`).join("; ")}.`);
+    }
+  }
+  return L.join("\n");
 }
 
 function eventsOn(d){ return PLAN_EVENTS.filter(e => e.d === d || (e.to && d > e.d && d <= e.to)); }
@@ -334,6 +449,7 @@ function stavHtml(){
     </div>
     <div class="ov-side">
       <section class="card plan-pace" id="planPace"></section>
+      <section class="card plan-fc" id="planForecast"></section>
       <section class="card" id="milestones"></section>
       ${planRulesHtml()}
     </div></div>`;
@@ -497,7 +613,7 @@ VIEWS.kalendar = {
       <div class="cal-main">${main}</div>
     </div>`;
     if(stav){
-      renderScopeCard(); renderPlanPace(); renderMilestones();
+      renderScopeCard(); renderPlanPace(); renderPlanForecast(); renderMilestones();
       if(ui.openPlan != null){ const t = ui.openPlan; ui.openPlan = null; openPlanBox(t); }
       /* from "Zmeniť plán" and the like; after the route's own scroll to the top */
       if(ui.showPlan){ ui.showPlan = false; setTimeout(() => { const c = $("#planCard"); if(c) c.scrollIntoView({block:"start"}); }, 0); }

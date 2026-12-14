@@ -96,8 +96,70 @@ function renderPlanPace(){
   host.innerHTML = `<h2>Tempo podľa plánu</h2><p>${pace}</p>
     <div class="bar"><div class="bar-fill" style="width:${Math.min(100, pc.done / PLAN_TOTAL * 100)}%"></div><div class="tick" style="left:${Math.min(100, pc.ex / PLAN_TOTAL * 100)}%"></div></div>
     ${tracks}
+    ${measuredLine()}
     ${avg != null ? `<p class="muted pp-hint">Testy: priemer <b>${calNum(avg)}/30</b> z ${scored.length}.</p>` : ""}
     ${ui.route.view === "kalendar" ? foldTxt("Červená čiarka: kde by si mal byť dnes.", "Téma sa ráta až od „ide to“ a hotová má byť po poslednom dni, ktorý jej dáva plán. Témy na dnes a ďalšie dni ti sklz nerobia; keď niektorú dokončíš vopred, máš náskok.", "muted pp-hint") : ""}`;
+}
+
+/* the measured pace (planMeasured in calendar.js) on Stav plánu: the rate against the pace needed, the forecast and
+   the cut line. The slider tries another rate and the cut line follows it (cal.fcRate, null = the measured rate) */
+function renderPlanForecast(){
+  const host = $("#planForecast");
+  if(!host) return;
+  const m = PLAN_NONE ? null : planMeasured();
+  host.style.display = m ? "" : "none";
+  if(!m) return;
+  const tr = PLAN_TRACKS.length ? ["", ...PLAN_TRACKS] : null;
+  const top = Math.max(m.rate, isFinite(m.need) ? m.need : 0, 1) * 1.15;
+  const bar = (r, n) => `<span class="bar"><span class="bar-fill${r + 0.05 < n ? " short" : ""}" style="width:${Math.min(100, r / top * 100)}%"></span>${isFinite(n) ? `<span class="tick" style="left:${Math.min(100, n / top * 100)}%"></span>` : ""}</span>`;
+  const ok = m.rate + 0.05 >= m.need;
+  const verdict = !m.left ? "Všetko v rozsahu je hotové."
+    : !isFinite(m.need) ? `<span class="behind">Posledný týždeň nových tém už minul</span>, zostáva ${calNum(m.left)} ${skSed(m.left)}.`
+    : ok ? `<span class="ahead">Stíhaš:</span> pri tomto tempe sa stihne všetko.`
+    : `<span class="behind">Chýba ${calNum(m.need - m.rate)} ${skSed(m.need - m.rate)} za týždeň.</span>`;
+  const tracks = tr ? `<ul class="pp-tr">${tr.map(k => `<li><span class="pp-tn"><b>${esc(planTrackName(k))}</b> ${calNum(m.rates[k])} · potrebné ${rateTxt(m.needs[k])} · do ${fmtD(m.ends[k])}</span>${bar(m.rates[k], m.needs[k])}</li>`).join("")}</ul>` : "";
+  const mins = m.minWeek == null ? "" : `<p class="muted pp-hint">Čas z denníka: ${m.min7} min za 7 dní, ${m.min21} min za ${m.days} dní, teda ≈ <b>${calNum(m.minWeek / 60)} h</b> za týždeň.</p>`;
+  const hi = Math.max(12, Math.ceil(Math.max(m.rate, isFinite(m.need) ? m.need : 0) * 1.4));
+  const r0 = cal.fcRate != null ? Math.min(hi, cal.fcRate) : m.rate;
+  host.innerHTML = `<h2>Skutočné tempo</h2>
+    <p><b class="fc-big">${calNum(m.rate)}</b> ${skSed(m.rate)} za týždeň · potrebné <b class="fc-big">${rateTxt(m.need)}</b></p>
+    ${bar(m.rate, m.need)}
+    <p>${verdict}</p>
+    ${tracks}${mins}
+    <label class="fc-try">Čo ak tempo <input type="range" min="0.5" max="${hi}" step="0.5" value="${Math.max(0.5, Math.min(hi, Math.round(r0 * 2) / 2))}" data-in="fc-rate" aria-label="Tempo za týždeň"> <b id="fcRateV">${calNum(r0)}</b>/týž.</label>
+    <div id="fcCut">${fcCutHtml(m, r0)}</div>
+    ${foldTxt("Tempo = sedenia hotových položiek za posledných " + m.days + " dní, na týždeň.", `Položka je hotová od „ide to“ (opakovanie zapísané v poznámkach, test s bodmi) a ráta sa deň, keď sa to stalo. Potrebné tempo = čo zostáva v rozsahu (${calNum(m.left)} ${skSed(m.left)}) ÷ týždne do posledného týždňa nových tém (${fmtD(m.ends[""])}). Plán je zoradený podľa bodov za hodinu, takže pod čiarou sú témy, ktoré na teste dajú najmenej.`, "muted pp-hint")}`;
+}
+/* the forecast at a rate: when the new material would be done, and what falls under the line */
+function fcCutHtml(m, rate){
+  const fc = rate === m.rate ? m.fc : planForecast(rate, m.ends);
+  if(!fc.rate) return fc.items.length ? `<p class="fc-head">Za posledných ${m.days} dní nie je nič hotové, takže sa nedá odhadnúť, čo stihneš. Skús tempo posuvníkom.</p>` : "";
+  const link = x => { const tid = planTopicOf(x); const n = `<i class="dot l${itemLevel(x)}"></i>${esc(itemName(x))}`; return tid ? `<a href="#/tema/${tid}">${n}</a>` : n; };
+  const pts = x => { const t = itemKind(x) === "top" && planTopicOf(x); return t ? ecTopicIn(t).pts : 0; };
+  const fin = Object.keys(fc.fin).map(k => `${PLAN_TRACKS.length ? planTrackName(k) + " " : ""}nové témy hotové okolo <b>${fmtD(fc.fin[k])}</b>${fc.fin[k] > m.ends[k] ? ` <span class="behind">(termín ${fmtD(m.ends[k])})</span>` : ` (termín ${fmtD(m.ends[k])})`}`).join(", ");
+  const li = x => `<li>${link(x)}<em>${calNum(x.s)} ${skSed(x.s)}${pts(x) >= 0.05 ? ` · ${calNum(pts(x))} b.` : ""}</em></li>`;
+  const s = fc.cut.reduce((a, x) => a + x.s, 0), p = fc.cut.reduce((a, x) => a + pts(x), 0);
+  const wk = new Map();
+  for(const it of fc.items){ const k = mondayOf(it.at); wk.set(k, [...(wk.get(k) || []), it.x]); }
+  return `${fin ? `<p class="fc-fin">Pri tempe ${calNum(rate)}: ${fin}.</p>` : ""}
+    ${fc.cut.length ? `<p class="fc-head">Pri tempe ${calNum(rate)} za týždeň sa nestihne ${fc.cut.length} ${plural(fc.cut.length, "položka", "položky", "položiek")} (${calNum(s)} ${skSed(s)}${p >= 0.05 ? `, ≈ ${calNum(p)} b. z testu` : ""}):</p>
+    <ul class="fc-cut">${fc.cut.slice(0, 8).map(li).join("")}</ul>${fc.cut.length > 8 ? `<details class="fc-more"><summary>a ešte ${fc.cut.length - 8}</summary><ul class="fc-cut">${fc.cut.slice(8).map(li).join("")}</ul></details>` : ""}`
+    : fc.items.length ? `<p class="fc-head">Pri tempe ${calNum(rate)} za týždeň sa stihne všetko.</p>` : ""}
+    ${wk.size ? `<details class="fc-wk"><summary>Predpoveď po týždňoch</summary><ul>${[...wk].map(([k, xs]) => `<li><b>${fmtD(k)}</b> ${xs.map(x => `<span class="${fc.cut.includes(x) ? "fc-out" : ""}">${esc(x.id)}</span>`).join(" ")}</li>`).join("")}</ul></details>` : ""}`;
+}
+onInput("fc-rate", el => {
+  const r = +el.value, m = planMeasured();
+  cal.fcRate = r;
+  $("#fcRateV").textContent = calNum(r);
+  if(m) $("#fcCut").innerHTML = fcCutHtml(m, r);
+});
+
+/* one line for the pace card: the measured rate against the rate needed (the whole card is on Stav plánu) */
+function measuredLine(){
+  const m = planMeasured();
+  if(!m || !m.left) return "";
+  const ok = m.rate + 0.05 >= m.need;
+  return `<p class="pp-meas">Skutočné tempo <b>${calNum(m.rate)}</b> za týždeň, potrebné <b class="${ok ? "ahead" : "behind"}">${rateTxt(m.need)}</b>${!ok && m.fc.cut.length ? ` · pod čiarou ${m.fc.cut.length} ${plural(m.fc.cut.length, "položka", "položky", "položiek")}` : ""}${ui.route.view === "kalendar" ? "" : ` · <a href="#/kalendar/s">predpoveď</a>`}</p>`;
 }
 
 function renderMilestones(){
