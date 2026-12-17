@@ -21,9 +21,7 @@ const notes = lines.slice(start + 1, end).join("\n").trim();
 
 const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY || "MedardWork/ExtMatMat_Tracker"}`;
 const download = `### Stiahnutie
-- **Windows** — \`Maturita-…-Windows.exe\` (ak sa objaví „Windows protected your PC“: *More info → Run anyway*)
 - **macOS** — \`Maturita-…-macOS.dmg\`, len pre Mac s čipom M (prvýkrát: otvor ju, potom *System Settings → Privacy & Security → Open Anyway*)
-- **Linux** — \`Maturita-…-Linux.AppImage\` (\`chmod +x\`, potom spustiť)
 
 Už nainštalovaná aplikácia (od verzie 1.5.3) si novú verziu stiahne sama, ak sa zmenili len jej súbory. Ak treba novú inštaláciu, povie to.
 

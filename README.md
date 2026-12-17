@@ -12,15 +12,12 @@ Three ways to run it:
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md) (in Slovak).
 
-Download the installer for your system (step by step below), then install it:
+Download the installer (step by step below), then install it. Releases are built for macOS only since 2.4.0
+(Windows and Linux: build it yourself, see *Building it yourself*, or use the web version or Docker):
 
-- **Windows** — `Maturita-…-Windows.exe`. Installs for your user only and adds a desktop and Start menu
-  shortcut. The installer isn't signed, so Windows may show "Windows protected your PC": click
-  *More info → Run anyway*.
 - **macOS** — `Maturita-…-macOS.dmg` (Apple Silicon only, M1 and later), drag the app to Applications. It is signed ad hoc, not by Apple: the first
   time, open it, then go to *System Settings → Privacy & Security* and click *Open Anyway*. If macOS
   says the app "is damaged", run `xattr -cr "/Applications/Maturita z matematiky.app"` in Terminal.
-- **Linux** — `Maturita-…-Linux.AppImage`: make it executable (`chmod +x`) and run it.
 
 Every change is saved by itself a moment after you make it — there's nothing to copy or paste, and
 closing the window waits for the last save. Opening the app a second time just brings the running
@@ -64,27 +61,27 @@ GitHub builds the installers itself (`.github/workflows/desktop.yml`). There are
 1. Open the [Releases](https://github.com/MedardWork/ExtMatMat_Tracker/releases) page (on the
    repository's main page, *Releases* in the right-hand column).
 2. Click the newest release, scroll down to **Assets**.
-3. Click the file for your system: `…-Windows.exe`, `…-macOS.dmg` or `…-Linux.AppImage`.
+3. Click `…-macOS.dmg`.
 
 If there's no release yet, make one (the workflow file has to be on `main` first):
 
 1. On the repository page, click *Releases → Draft a new release* (or *Create a new release*).
 2. *Choose a tag* → type a new version, e.g. `v1.0.0` → *Create new tag*. Target: `main`.
 3. Give it a title (e.g. the same `v1.0.0`) and click **Publish release**.
-4. Creating the tag starts the build. After about 3–5 minutes the three installers appear under
+4. Creating the tag starts the build. After about 3–5 minutes the installer appears under
    **Assets** of that release (refresh the page). Progress is visible on the *Actions* tab.
 
 For a later version, bump `version` in `package.json` and repeat with the next tag (`v1.0.1`, …).
 
 **B. From a build on the Actions tab** — every push that changes the app builds it too. You have to be
-signed in to GitHub, and builds are deleted after 90 days:
+signed in to GitHub, and builds are deleted after 7 days:
 
 1. Open the repository's **Actions** tab (top bar, between *Pull requests* and *Projects*).
 2. On the left, click **Desktop app**.
 3. Click the newest run with a green ✓ (its title is the commit message).
 4. Scroll to the very bottom of the run page, to the box **Artifacts**.
-5. Click **Maturita-Windows**, **Maturita-macOS** or **Maturita-Linux** — a `.zip` downloads.
-6. Unzip it (Windows: right-click → *Extract All*; macOS: double-click). Inside is the installer.
+5. Click **Maturita-macOS** — a `.zip` downloads.
+6. Double-click it to unzip. Inside is the installer.
 
 *Actions → Desktop app → Run workflow* (button on the right) builds the installers and publishes them
 as a release `v<version>` from `package.json` — so bump the version first if that release already exists.
@@ -97,8 +94,8 @@ npm run desktop     # run the app from the source
 npm run dist        # build the installer for this system into dist/
 ```
 
-Pushing a tag such as `v1.0.1` (or creating a release with a new tag, as above) builds Windows, macOS
-and Linux installers on GitHub Actions and attaches them to the release.
+Pushing a tag such as `v1.0.1` (or creating a release with a new tag, as above) builds the macOS
+installer on GitHub Actions and attaches them to the release.
 
 ## Docker
 

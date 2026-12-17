@@ -2,7 +2,7 @@
 
 Zmeny v aplikácii Maturita z matematiky, najnovšie navrchu.
 
-## Pripravuje sa (ešte nevydané)
+## 2.4.0 (2026-12-17)
 
 Plán sa mení ľahšie a kalendár ukáže celý tvoj deň.
 
@@ -11,6 +11,7 @@ Plán sa mení ľahšie a kalendár ukáže celý tvoj deň.
 - **Šablóna dňa z inej:** deň môže byť iný deň posunutý v čase, napríklad víkend o hodinu neskôr.
 - **Odtlačok plánu:** krátky kód na karte Plán a v texte pre AI hneď ukáže, či máš rovnaký plán ako AI.
 - **Kontrola plánu bez appky:** `node dev/plan-check.js` vypíše chyby, rozvrh po dňoch a čo sa v rozvrhu zmenilo.
+- **Inštalačka len pre Mac:** novú verziu na stiahnutie robím už len pre macOS; webová verzia funguje ďalej všade.
 
 ## 2.3.0 (2026-12-14)
 

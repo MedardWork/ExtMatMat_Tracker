@@ -511,7 +511,7 @@ Things that bite:
   person and users; short and qualitative, one line per change, no technical details (the person, 2026-12-14); the workflow puts it on the release page via `dev/release-notes.js` and
   fails without it; started 2026-12-14 with 2.3.0), bump `version` in `package.json` and both `version` fields at the top of `package-lock.json`,
   merge to `main`, then push the tag `v<version>` (or *Actions → Desktop app → Run workflow* on `main`). The workflow
-  builds the three installers and publishes them under Releases. Do it only when the person asks for a new version
+  builds the macOS installer (Windows and Linux dropped on the person's word, 2026-12-17: unused, storage) and publishes it under Releases with web.json. Do it only when the person asks for a new version
   (2026-11-21: never on your own after a change; they check for bugs first and then say so).
   From a cloud session a tag push hangs up ("remote end hung up"); start the workflow with the GitHub tool
   `actions_run_trigger` (`run_workflow`, `desktop.yml`, ref `main`) instead: it tags `v<version>` itself (1.2.0 and 1.2.1, 2026-11-16).
