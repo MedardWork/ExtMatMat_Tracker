@@ -426,7 +426,7 @@ Things that bite:
 - `if:` and coordinates accept a number, an expression string or `P => …`.
 - In `out`, use `h.tn(n)` inside formulas (decimal comma) and `h.n(n)` in plain text; `h.eq(i)` prints
   function i with current values, coloured.
-- `shortName()` cuts topic names at the first comma/colon/dash; that is existing app behaviour.
+- `shortName()` cuts topic names at the first comma/colon/dash outside brackets (a32 keeps "(sss, sus, …)"; 2026-12-17).
 - `.gitignore` ignores `/data/` at the root only. `js/data/` is tracked.
 - A plain-SVG tool (`statistika`, `postupnost`) is the quicker kind to write: `svg(P, st)` returns the
   whole picture on every change, `bind(el, st)` adds clicks once. Hand theory its computed values through

@@ -72,8 +72,18 @@ const skNotes  = n => plural(n, "poznámka", "poznámky", "poznámok");
 const skEntries= n => plural(n, "záznam", "záznamy", "záznamov");
 
 /* ---------- text ---------- */
-/* first words of a topic name, for chips and "najprv:" hints */
-const shortName = x => x.n.split(/[:—,]/)[0].trim();
+/* first words of a topic name, for chips and "najprv:" hints: cut at the first ":", "—" or ","
+   outside brackets, so "(sss, sus, …)" stays whole */
+const shortName = x => {
+  let d = 0, i = 0;
+  for(const n = x.n; i < n.length; i++){
+    const c = n[i];
+    if(c === "(") d++;
+    else if(c === ")") d = Math.max(0, d - 1);
+    else if(!d && (c === ":" || c === "—" || c === ",")) break;
+  }
+  return x.n.slice(0, i).trim();
+};
 
 /* strip markdown down to a one-line snippet */
 function plainText(md, max = 160){
