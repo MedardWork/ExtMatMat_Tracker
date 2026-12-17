@@ -285,6 +285,8 @@ to that test; shown in the calendar per day and topic, and wherever else it help
 - A scored test counts as the plan's review (`opak:<topic>`) from that week on (`planStatus`). Tests don't feed the pace or the
   estimate. `planFormatText`, `planAiText` and `planCreateText` mention them.
 - `node dev/eccheck.js` checks the EČ data (see *EČ scope*).
+- Which check when (the person, 2026-12-17, to save time): `node dev/check.js` (~5 min, in parts) only after changing theory or
+  tools; after changes to the plan, calendar or other app pages `node dev/app-check.js` is enough.
 - `node dev/app-check.js` drives the app's own pages and the tests end to end (fresh profile, file://, about 30 s; `SHOTS=<dir>`
   saves pictures). Run it after touching state, the topic page, the calendar or the overview.
 
