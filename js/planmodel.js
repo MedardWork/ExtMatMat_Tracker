@@ -19,7 +19,7 @@ let PLAN;                 /* the def compiled last (undefined before the first c
 let PLAN_ERR = null;      /* errors of a stored def that could not be used (then the default is shown) */
 let PLAN_NONE = false;    /* no plan at all: nothing pasted and no default */
 let PLAN_START, PLAN_EXAM, PLAN_END, PLAN_EXAMS, PLAN_TRACKS, PLAN_WEEKS, PLAN_ITEMS, PLAN_TESTS, PLAN_PHASE2, PLAN_MILESTONES, PLAN_DAYS,
-    PLAN_EVENTS, PLAN_RULES, PLAN_REVIEW, PLAN_SLOTS, PLAN_OVER, PLAN_BY_DAY, PLAN_TOTAL, planDayType;
+    PLAN_EVENTS, PLAN_RULES, PLAN_REVIEW, PLAN_SLOTS, PLAN_OVER, PLAN_BY_DAY, PLAN_TOTAL, PLAN_HOURS, planDayType;
 
 const planDef = () => state.plan.def || PLAN_DEFAULT;
 const planIsCustom = () => !!state.plan.def && !PLAN_ERR;
@@ -37,15 +37,16 @@ function ensurePlan(){
   if(!P && PLAN_DEFAULT) P = compilePlan(PLAN_DEFAULT);
   PLAN_NONE = !P;
   usePlan(P || {start:"", exam:"", end:"", exams:[], tracks:[], weeks:[], items:[], tests:[], texts:[], milestones:[], days:{}, events:[], rules:[], review:{},
-    slots:{}, over:{}, byDay:{}, total:0, dayType:() => null});
+    slots:{}, over:{}, byDay:{}, total:0, hours:[7, 23], dayType:() => null});
   PLAN = def;
 }
 function usePlan(P){
   ({start:PLAN_START, exam:PLAN_EXAM, end:PLAN_END, exams:PLAN_EXAMS, tracks:PLAN_TRACKS, weeks:PLAN_WEEKS, items:PLAN_ITEMS, tests:PLAN_TESTS, texts:PLAN_PHASE2,
     milestones:PLAN_MILESTONES, days:PLAN_DAYS, events:PLAN_EVENTS, rules:PLAN_RULES, review:PLAN_REVIEW,
-    slots:PLAN_SLOTS, over:PLAN_OVER, byDay:PLAN_BY_DAY, total:PLAN_TOTAL, dayType:planDayType} = P);
+    slots:PLAN_SLOTS, over:PLAN_OVER, byDay:PLAN_BY_DAY, total:PLAN_TOTAL, hours:PLAN_HOURS, dayType:planDayType} = P);
 }
 
+const planMin = s => +s.slice(0, 2) * 60 + +s.slice(3);
 const planAddDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return isoOf(d); };
 
 /* ---------- def → tables. Internal shapes (short keys) are what calendar.js and plancards.js use. ---------- */
@@ -156,6 +157,10 @@ function compilePlan(def){
     if(m.size) P.byDay[d] = [...m.values()].map(e => ({...e, amt: testBy[e.it.id] ? e.it.s : e.blocks / 2}));
   }
   P.total = P.items.reduce((a, x) => a + x.s, 0);
+  /* the calendar's hour window: from the earliest start to the latest end of any day in the plan, in whole hours */
+  let lo = 24 * 60, hi = 0;
+  for(const d in P.slots) for(const x of P.slots[d]){ lo = Math.min(lo, planMin(x.f)); hi = Math.max(hi, planMin(x.t)); }
+  P.hours = hi > lo ? [Math.floor(lo / 60), Math.ceil(hi / 60)] : [7, 23];
   return P;
 }
 
@@ -165,7 +170,7 @@ function validatePlan(def){
   if(!isObj(def)) return ["Plán musí byť jeden objekt { … }."];
   const str = x => typeof x === "string" && x.trim() !== "";
   const iso = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && isoOf(dateOf(x)) === x;
-  const hm = x => typeof x === "string" && /^\d\d:\d\d$/.test(x) && x >= "07:00" && x <= "23:00" && +x.slice(3) < 60;
+  const hm = x => typeof x === "string" && /^\d\d:\d\d$/.test(x) && x <= "24:00" && +x.slice(3) < 60;
   const arr = (x, path, req) => { if(x == null && !req) return []; if(!Array.isArray(x)){ err(path, "musí byť zoznam [ … ]"); return []; } return x; };
   const date = (x, path) => { if(!iso(x)) err(path, `dátum musí byť "RRRR-MM-DD", je ${JSON.stringify(x)}`); };
   const range = (o, path) => {
@@ -206,7 +211,7 @@ function validatePlan(def){
       const [f, t, k2, l, tr] = s;
       trkErr(tr, q + "[4]");
       if(tr != null) slotTracks.add(tr);
-      if(!hm(f) || !hm(t)) err(q, `časy musia byť "HH:MM" medzi 07:00 a 23:00 (kalendár ukazuje 7 – 23 h), sú ${JSON.stringify(f)}, ${JSON.stringify(t)}`);
+      if(!hm(f) || !hm(t)) err(q, `časy musia byť "HH:MM" medzi 00:00 a 24:00, sú ${JSON.stringify(f)}, ${JSON.stringify(t)}`);
       else if(f >= t) err(q, "začiatok musí byť pred koncom");
       else if(prev && f < prev) err(q, `začína ${f}, ale predošlý blok končí ${prev} (bloky idú po sebe a neprekrývajú sa)`);
       if(!PLAN_KIND[k2]) err(q, `neznámy druh ${JSON.stringify(k2)}; povolené: ${Object.keys(PLAN_KIND).join(", ")}`);
@@ -234,7 +239,7 @@ function validatePlan(def){
     if(!isObj(c)){ err(q, "musí byť objekt {date, from, to, kind, label}"); return; }
     date(c.date, q + ".date");
     if(iso(c.date) && !inside(c.date)) err(q + ".date", `leží mimo plánu (${span})`);
-    if(!hm(c.from) || !hm(c.to)) err(q, `časy from / to musia byť "HH:MM" medzi 07:00 a 23:00`);
+    if(!hm(c.from) || !hm(c.to)) err(q, `časy from / to musia byť "HH:MM" medzi 00:00 a 24:00`);
     else if(c.from >= c.to) err(q, "from musí byť pred to");
     if(!PLAN_KIND[c.kind]) err(q + ".kind", `neznámy druh ${JSON.stringify(c.kind)}; povolené: ${Object.keys(PLAN_KIND).join(", ")}`);
     if(c.label != null && typeof c.label !== "string") err(q + ".label", "musí byť text");
@@ -448,7 +453,7 @@ function planFormatText(){
   - capacity je počet sedení, ktoré sa do týždňa zmestia; appka ho len ukáže. Týždeň fázy testov má namiesto neho "phase": 2.
   - notes sú poznámky k týždňu, ukážu sa v kalendári.
 - tests: testy na čas {id, date, name, year, day?, points?}. V deň testu platí šablóna dňa z day (napr. iný čas alebo dĺžka testu), bez day šablóna "test"; tá šablóna musí mať blok druhu "test". points je najviac bodov za test, bez neho 30. Body si zapisujem v appke.
-- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis] alebo [od, do, druh, popis, stopa], idú po sebe, neprekrývajú sa a ležia medzi 07:00 a 23:00. Blok so stopou (piaty prvok, napr. "uva") berie len položky s rovnakou stopou, blok bez stopy berie hocičo. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
+- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis] alebo [od, do, druh, popis, stopa], idú po sebe, neprekrývajú sa a ležia medzi 00:00 a 24:00 (deň končiaci o polnoci má posledný blok do "24:00"). Kalendár ukazuje hodiny od najskoršieho začiatku po najneskorší koniec v celom pláne. Blok so stopou (piaty prvok, napr. "uva") berie len položky s rovnakou stopou, blok bez stopy berie hocičo. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
 - Ktorá šablóna platí v ktorý deň: v deň testu jeho day alebo "test"; inak prvé obdobie z periods, do ktorého dátum padne (weekdays_only: true znamená, že obdobie platí len Po–Pi a cez víkend sa ide ďalej); inak podľa weekdays (Po … Ne).
 - changes: zmena jedného dňa {date, from, to, kind, label, track?}. Nahradí všetko, čo v šablóne leží v tom čase (oslava, písomka, voľné doobedie). track funguje ako piaty prvok bloku.
 - events: udalosti {date, to?, name, note?, kind?}, kind je "free" (voľno) alebo "exam". Iba sa zobrazia a rozvrh nemenia; na to sú changes a periods.

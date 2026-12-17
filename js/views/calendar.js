@@ -303,7 +303,7 @@ function planCell(d, o){
 /* ============================================================
    TÉMY — week, hour by hour
    ============================================================ */
-const H0 = 7, H1 = 23, PX = 52;    /* the grid shows 7:00–23:00, PX pixels an hour */
+const PX = 52;    /* pixels an hour; the grid shows the plan's hours, PLAN_HOURS (7:00–23:00 without a plan) */
 
 function weekHead(m, notes){
   const days = [0,1,2,3,4,5,6].map(k => addDays(m, k));
@@ -366,7 +366,7 @@ function dayHeader(d){
 function weekGrid(anchor){
   const m = mondayOf(anchor), t = todayIso();
   const days = [0,1,2,3,4,5,6].map(k => addDays(m, k));
-  const hours = [];
+  const [H0, H1] = PLAN_HOURS, hours = [];
   for(let h = H0; h <= H1; h += 1) hours.push(`<span style="top:${(h - H0) * PX}px">${h}:00</span>`);
   const H = (H1 - H0) * PX;
   let heads = `<div class="wk-corner"></div>`, cols = `<div class="wk-hours" style="height:${H}px">${hours.join("")}</div>`, agenda = "";
