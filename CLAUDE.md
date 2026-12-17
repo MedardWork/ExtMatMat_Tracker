@@ -194,6 +194,16 @@ ask for a change and paste the answer back; so the format is made to be easy for
   on a change: a tracked block takes only its track's items, an untracked one anything (each track fills its blocks first, the
   rest in plan order; an item split between both is renumbered by time). `planPace(tr)` counts one track ("" = maturita);
   the pace card and the AI text list them when `PLAN_TRACKS` is not empty. Compiled `PLAN_END`, `PLAN_EXAMS`, `PLAN_TRACKS`.
+- **Hours, patches, derived templates, fingerprint, CLI check (2026-12-17):** slot times run 00:00–24:00; the week grid shows
+  `PLAN_HOURS` = whole hours from the earliest start to the latest end of any compiled day (7–23 without a plan), one window
+  for the whole plan. A template `{base, shift:"+1:00", name?, note?}` is the base's slots moved (`planDays()` resolves it for
+  `compilePlan`, `validatePlan` and `planDiff`; no `slots` beside `base`). A patch `{"format":"maturita-plan-patch-1", base, …}`
+  (`planPatch`): top-level keys replace (null removes), `days` / `weekdays` merge per key, `weeks` as an object keyed by `from`
+  merges fields into that week (null removes, new from adds), as a list replaces all. `base` = `planPrint(def)`, a 7-character
+  hash of the content (key order does not matter), shown on the plan card and in `planAiText`; a patch for another print gets a
+  warning in the preview. Applying a plan has "Späť" in the toast (it must set a fresh `at`, or the merge in `save` keeps the newer
+  plan). `node dev/plan-check.js plan.json [new-or-patch.json] [--write out.json] [--from d --to d]`: errors, print, hours, items per
+  block per day; with two files the app's diff and every day whose blocks changed.
 - Template of a date: a test that day → its `day` or `"test"`; else the first `periods` entry it falls in (`weekdays_only` skips
   Sat/Sun); else `weekdays`. Ids: a topic id, `"opak:<topic>"` for a review, or a test id; each at most once.
 - The UI (card, preview, history, `setPlan`) is in `js/views/info.js`. "Skopírovať len plán" copies `planText(planDef())` (the bare JSON, no AI instructions; 2026-11-20). Pasting a plan into "Vložiť postup" routes it to the plan card.

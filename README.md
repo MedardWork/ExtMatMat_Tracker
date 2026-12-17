@@ -236,12 +236,15 @@ starts without one; you make it with an AI chat (Claude, ChatGPT, …) and never
 
 **Changing it later** — when you are ahead or behind, click **Skopírovať pre AI** (the same card): the text now
 holds your plan and your progress (pace, which topics are done, test scores). Tell the AI what to change and paste
-its answer back the same way. Before anything changes you see what moves, what is added or removed and whether a
-week overflows. The last 10 plans can be restored and the plan can be deleted.
+its answer back the same way. For a small change the AI sends only a *patch* (`"format": "maturita-plan-patch-1"`) with the
+parts that change instead of the whole plan. Before anything changes you see what moves, what is added or removed and whether a
+week overflows; **Späť** in the message undoes it. The last 10 plans can be restored and the plan can be deleted. The plan card
+and the text for the AI show the plan's *odtlačok*, a short code of its content: the same code means the same plan.
 
 **How the app reads a plan** — a plan is a list of weeks, each with its topics in order and the number of
 sessions each needs (1 session = 2 blocks of 45 minutes), plus day templates (school day, weekend, test day …)
-with their time blocks. The app fills each week's maths blocks with its topics in order; what does not fit goes
+with their time blocks (00:00–24:00; the week view shows the hours the plan uses). A template can also be another one
+moved in time (`{"base": "vikend", "shift": "+1:00"}`). The app fills each week's maths blocks with its topics in order; what does not fit goes
 into the reserve blocks of the reserve days, and anything left is shown as a warning. A topic counts as done at
 level *ide to* or better and as started at *neviem* / *slabo*, so there is nothing to tick off by hand; a review counts
 once you write a note about its topic (in the diary or among the topic's notes) or a scored test on it that week or later; a test counts once its score is typed into its
@@ -384,6 +387,8 @@ js/main.js                         theme, global keys, startup
 dev/release-notes.js               the release page text: a version's section of CHANGELOG.md + download notes
 dev/check.js                       opens theory and tool pages in a browser and reports errors
 dev/eccheck.js                     checks js/data/ec.js against the subtopics and prints the scopes (`list`: every subtopic)
+dev/plan-check.js plan.json [b.json]  checks a plan file without the app: errors, fingerprint, topics per block per day;
+                                   with a second plan or a patch, what changes and which days' blocks moved
 dev/app-check.js                   drives the app's own pages (overview, list, topic, calendar, Stav plánu, Nastavenia) incl. topic tests
 dev/desktop-check.js               starts the real desktop app and checks pages, saving, export, links, closing
 CLAUDE.md                          notes for continuing the theory work with Claude Code

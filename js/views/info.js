@@ -148,8 +148,8 @@ function importText(txt){
   let data = null;
   try{ data = JSON.parse(txt.trim()); }catch(err){}
   /* a plan (or an AI's answer with one) pasted here goes to the plan card instead of replacing the progress */
-  const pl = (!data || data.format === PLAN_FORMAT) && planFromText(txt);
-  if(pl && pl.def && pl.def.format === PLAN_FORMAT){
+  const pl = (!data || data.format === PLAN_FORMAT || data.format === PLAN_PATCH) && planFromText(txt);
+  if(pl && (pl.patch || pl.def && pl.def.format === PLAN_FORMAT)){
     $("#importBox").hidden = true;
     ui.openPlan = txt;
     go("#/kalendar/s");
@@ -210,11 +210,11 @@ function planCardHtml(){
   const count = d => d.weeks.reduce((a, w) => a + (w.items || []).length, 0);
   return `<section class="card" id="planCard">
     <h2>Plán</h2>
-    <p>${PLAN_NONE ? "Zatiaľ nemáš študijný plán." : `${planIsCustom() ? `${PLAN_DEFAULT ? "Upravený plán" : "Plán"} z ${fmtStamp(state.plan.at)}` : "Pôvodný plán"} · ${nWeeks(PLAN_WEEKS.length)} · ${nItems(PLAN_ITEMS.length)} · ${calNum(PLAN_TOTAL)} ${skSed(PLAN_TOTAL)} · maturita ${fmtD(PLAN_EXAM)}${PLAN_END > PLAN_EXAM ? ` · koniec plánu ${fmtD(PLAN_END)}` : ""}`}</p>
+    <p>${PLAN_NONE ? "Zatiaľ nemáš študijný plán." : `${planIsCustom() ? `${PLAN_DEFAULT ? "Upravený plán" : "Plán"} z ${fmtStamp(state.plan.at)}` : "Pôvodný plán"} · ${nWeeks(PLAN_WEEKS.length)} · ${nItems(PLAN_ITEMS.length)} · ${calNum(PLAN_TOTAL)} ${skSed(PLAN_TOTAL)} · maturita ${fmtD(PLAN_EXAM)}${PLAN_END > PLAN_EXAM ? ` · koniec plánu ${fmtD(PLAN_END)}` : ""} · <span class="muted" title="Odtlačok obsahu plánu: rovnaký plán má vždy rovnaký odtlačok (aj v texte pre AI a v node dev/plan-check.js)">odtlačok <code>${planPrint(planDef())}</code></span>`}</p>
     ${PLAN_ERR ? `<p class="warn">Uložený plán sa nedá použiť${PLAN_NONE ? "" : ", kalendár preto ukazuje pôvodný"}: ${esc(PLAN_ERR.slice(0, 3).join(" · "))}</p>` : ""}
     ${PLAN_NONE
       ? foldTxt("Plán si vytvoríš s AI (Claude, ChatGPT…).", "Klikni na „Vytvoriť plán s AI“, vlož text do chatu a odpovedz na jej otázky (kedy maturuješ, ako vyzerá tvoj týždeň, koľko času máš na matiku). Keď ti pošle plán, vlož celú jej odpoveď cez „Vložiť plán“. Appka ho skontroluje a ukáže, než ho použije.", "muted")
-      : foldTxt("Plán zmeníš cez AI (Claude, ChatGPT…).", "Keď si napred alebo pozadu, skopíruj plán pre AI, napíš, čo treba zmeniť, a celú odpoveď vlož späť. Appka plán skontroluje a ukáže zmeny. Mení sa len plán: hodnotenia, poznámky a body z testov zostanú.", "muted")}
+      : foldTxt("Plán zmeníš cez AI (Claude, ChatGPT…).", "Keď si napred alebo pozadu, skopíruj plán pre AI, napíš, čo treba zmeniť, a celú odpoveď vlož späť. Pri malej zmene ti AI pošle len záplatu so zmenenými časťami. Appka plán aj záplatu skontroluje a ukáže zmeny. Mení sa len plán: hodnotenia, poznámky a body z testov zostanú.", "muted")}
     <div class="tools">
       <button class="btn ${PLAN_NONE ? "" : "ghost"}" data-act="plan-copy">${PLAN_NONE ? "Vytvoriť plán s AI" : "Skopírovať pre AI"}</button>
       <button class="btn ghost" data-act="ses-copy" title="Krátky stav (plán, tempo, úrovne) na začiatok sedenia s AI">Stav pre sedenie</button>
@@ -255,26 +255,37 @@ function planCheck(txt){
   if(!txt.trim()){ host.innerHTML = ""; return; }
   const got = planFromText(txt);
   if(!got){ host.innerHTML = `<p class="warn">V texte nie je žiadny plán (JSON). Vlož celú odpoveď od AI alebo obsah stiahnutého súboru.</p>`; return; }
-  const def = got.def || PLAN_DEFAULT;
+  let def = got.def || PLAN_DEFAULT, note = "";
+  if(got.patch){
+    const base = PLAN_NONE ? null : planDef();
+    if(!base){ host.innerHTML = `<p class="warn">Toto je záplata plánu, ale zatiaľ nemáš plán, na ktorý by sa dala použiť. Požiadaj AI o celý plán.</p>`; return; }
+    const pp = planPatch(base, got.patch);
+    if(pp.errs.length) return planBad(host, pp.errs, "Táto záplata sa nedá použiť.");
+    def = pp.def;
+    const pr = planPrint(base);
+    note = got.patch.base == null ? "" : got.patch.base === pr ? " (záplata k tvojmu terajšiemu plánu)"
+      : `<p class="warn">Záplata bola písaná k inému plánu (odtlačok ${esc(String(got.patch.base))}, tvoj má ${pr}). Skontroluj zmeny nižšie, či sedia.</p>`;
+  }
   if(!def){ host.innerHTML = `<p class="warn">V tejto zálohe nie je žiadny plán.</p>`; return; }
   const errs = validatePlan(def);
-  if(errs.length){
-    planErrs = errs;
-    host.innerHTML = `<div class="plan-check bad"><p><b>Tento plán sa nedá použiť.</b> Pošli AI chyby nižšie, nech ho opraví.</p>
-      <ul>${errs.slice(0, 15).map(e => `<li><code>${esc(e)}</code></li>`).join("")}${errs.length > 15 ? `<li class="muted">… a ďalších ${errs.length - 15}</li>` : ""}</ul>
-      <button class="btn ghost small" data-act="plan-errs-copy">Skopírovať chyby pre AI</button></div>`;
-    return;
-  }
+  if(errs.length) return planBad(host, errs, got.patch ? "Plán po tejto záplate sa nedá použiť." : "Tento plán sa nedá použiť.");
   const diff = PLAN_NONE ? [["Nový plán", [`${fmtD(def.start)} ${def.start.slice(0, 4)} – maturita ${fmtD(def.exam)} ${def.exam.slice(0, 4)}`]]] : planDiff(planDef(), def);
   if(!diff.length){ host.innerHTML = `<p class="muted">Tento plán je rovnaký ako ten, ktorý už máš.</p>`; return; }
   const P = compilePlan(def);
   const over = Object.entries(P.over).map(([wid, o]) => { const w = P.weeks.find(w => w.id === wid); return `týždeň ${fmtD(w.from)} – ${fmtD(w.to)}: ${o.map(x => `${x.it.n} (${x.blocks} ${skBlocks(x.blocks)})`).join(", ")}`; });
   planPending = def;
-  host.innerHTML = `<div class="plan-check"><p><b>Čo sa zmení${got.backup ? " (plán zo zálohy postupu)" : ""}</b></p>
+  const lead = note.startsWith("<p") ? note : "";
+  host.innerHTML = `<div class="plan-check">${lead}<p><b>Čo sa zmení${got.backup ? " (plán zo zálohy postupu)" : lead ? " po záplate" : esc(note)}</b></p>
     ${diff.map(([hd, ls]) => `<h4>${esc(hd)}</h4><ul>${ls.slice(0, 12).map(l => `<li>${esc(l)}</li>`).join("")}${ls.length > 12 ? `<li class="muted">… a ďalších ${ls.length - 12}</li>` : ""}</ul>`).join("")}
     ${over.length ? `<p class="warn">Nezmestí sa do blokov ani do rezervy: ${esc(over.join("; "))}.</p>` : ""}
     <p class="muted">Nový plán: ${nWeeks(P.weeks.length)}, ${nItems(P.items.length)}, ${calNum(P.total)} ${skSed(P.total)}.${PLAN_NONE ? "" : " Terajší plán sa odloží medzi predošlé verzie."}</p>
     <button class="btn" data-act="plan-apply">Použiť tento plán</button></div>`;
+}
+function planBad(host, errs, head){
+  planErrs = errs;
+  host.innerHTML = `<div class="plan-check bad"><p><b>${esc(head)}</b> Pošli AI chyby nižšie, nech ho opraví.</p>
+    <ul>${errs.slice(0, 15).map(e => `<li><code>${esc(e)}</code></li>`).join("")}${errs.length > 15 ? `<li class="muted">… a ďalších ${errs.length - 15}</li>` : ""}</ul>
+    <button class="btn ghost small" data-act="plan-errs-copy">Skopírovať chyby pre AI</button></div>`;
 }
 onInput("plan-check", el => planCheck(el.value));
 
@@ -304,10 +315,17 @@ async function copyOr(txt, ok){
 action("plan-copy", () => { ensurePlan(); copyOr(planAiText(), PLAN_NONE ? "Text je v schránke. Vlož ho do chatu s AI a odpovedz na jej otázky." : "Plán je v schránke. Vlož ho do chatu s AI a napíš, čo treba zmeniť."); });
 action("plan-copy-raw", () => { ensurePlan(); const d = planDef(); if(d) copyOr(planText(d), "Plán (bez pokynov pre AI) je v schránke."); });
 action("plan-errs-copy", () => planErrs && copyOr(
-  `Appka tento plán neprijala. Oprav, prosím, tieto chyby a pošli znova celý plán ako jeden blok \`\`\`json:\n${planErrs.map(e => "- " + e).join("\n")}\n`,
+  `Appka tento plán neprijala. Oprav, prosím, tieto chyby a pošli znova plán (alebo záplatu) ako jeden blok \`\`\`json:\n${planErrs.map(e => "- " + e).join("\n")}\n`,
   "Chyby sú v schránke. Vlož ich do chatu s AI."));
 action("plan-paste", () => { const b = $("#planBox"); if(b.hidden) openPlanBox(); else b.hidden = true; });
-action("plan-apply", () => { if(!planPending) return; setPlan(planPending); toast("Plán zmenený, kalendár sa prepočítal."); });
+action("plan-apply", () => {
+  if(!planPending) return;
+  const p = state.plan, prev = {def:p.def, hist:[...p.hist]};
+  const def = planPending;
+  planPending = null;
+  setPlan(def);
+  toast("Plán zmenený, kalendár sa prepočítal.", () => { Object.assign(state.plan, prev, {at:Date.now()}); save(); render(); toast("Vrátil som predošlý plán."); });
+});
 action("plan-reset", () => {
   if(!confirm(PLAN_DEFAULT ? "Vrátiť pôvodný plán? Terajší sa odloží medzi predošlé verzie." : "Zmazať plán? Odloží sa medzi predošlé verzie.")) return;
   setPlan(null); toast(PLAN_DEFAULT ? "Kalendár ukazuje pôvodný plán." : "Plán zmazaný.");

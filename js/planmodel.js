@@ -9,6 +9,7 @@
    and checked by validatePlan(); keep the three in step when the format grows.
    ============================================================ */
 const PLAN_FORMAT = "maturita-plan-1";
+const PLAN_PATCH = "maturita-plan-patch-1";   /* only what changes, see planPatch */
 /* kinds of slots in a day template (CSS: .k-<kind> in calendar.css) */
 const PLAN_KIND = {math:"blok na tému z plánu", rev:"opakovanie", test:"test na čas", dses:"príprava na iný predmet (napríklad ústnu skúšku)",
   school:"škola alebo stáž", food:"jedlo", flex:"škola alebo rezerva; sem idú témy, ktoré sa nezmestia", free:"voľno", break:"prestávka"};
@@ -47,6 +48,39 @@ function usePlan(P){
 }
 
 const planMin = s => +s.slice(0, 2) * 60 + +s.slice(3);
+const planHm = n => String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+const planShiftMin = x => { const m = /^([+-]?)(\d{1,2}):([0-5]\d)$/.exec(x == null ? "0:00" : String(x)); return m ? (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +m[3]) : null; };
+
+/* day templates with {base, shift, name?, note?} turned into ordinary ones: the base's slots moved by shift ("+1:00", "-0:30").
+   Returns {days, errs: [[path, msg]]}; a template that cannot be resolved is null in days. */
+function planDays(days){
+  const out = {}, errs = [], ok = x => typeof x === "string" && /^\d\d:[0-5]\d$/.test(x);
+  const get = (k, seen) => {
+    if(out[k] !== undefined) return out[k];
+    const v = days[k], p = `days.${k}`;
+    if(!isObj(v) || v.base == null) return out[k] = v;
+    let r = null;
+    const sh = planShiftMin(v.shift);
+    if(v.slots != null) errs.push([p, "šablóna má buď slots, alebo base (+ shift), nie oboje"]);
+    else if(typeof v.base !== "string" || !isObj(days[v.base])) errs.push([p + ".base", `neznáma šablóna ${JSON.stringify(v.base)}; sú: ${Object.keys(days).join(", ")}`]);
+    else if(seen.includes(v.base)) errs.push([p + ".base", `šablóny sa odvodzujú jedna od druhej dokola (${[...seen, v.base].join(" → ")})`]);
+    else if(sh == null) errs.push([p + ".shift", `posun musí byť "+H:MM" alebo "-H:MM", napríklad "+1:00", je ${JSON.stringify(v.shift)}`]);
+    else{
+      const b = get(v.base, [...seen, v.base]);
+      if(isObj(b) && Array.isArray(b.slots)){
+        const sl = b.slots.map(x => Array.isArray(x) && ok(x[0]) && ok(x[1]) ? [planMin(x[0]) + sh, planMin(x[1]) + sh, ...x.slice(2)] : x);
+        if(sl.some(x => typeof x[0] === "number" && (x[0] < 0 || x[1] > 24 * 60)))
+          errs.push([p + ".shift", `posun ${v.shift} vysunie bloky šablóny ${v.base} mimo 00:00 – 24:00`]);
+        else r = {name:v.name != null ? v.name : b.name, note:v.note != null ? v.note : b.note,
+          slots:sl.map(x => typeof x[0] === "number" ? [planHm(x[0]), planHm(x[1]), ...x.slice(2)] : x), base:v.base, shift:v.shift};
+      }
+    }
+    return out[k] = r;
+  };
+  for(const k in days) get(k, [k]);
+  return {days:out, errs};
+}
+
 const planAddDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return isoOf(d); };
 
 /* ---------- def → tables. Internal shapes (short keys) are what calendar.js and plancards.js use. ---------- */
@@ -68,7 +102,7 @@ function compilePlan(def){
   P.texts = (def.day_texts || []).map(p => ({d:p.date, to:p.to, w:p.text}));
   P.events = (def.events || []).map(e => ({d:e.date, to:e.to, n:e.name, note:e.note, k:e.kind}));
   P.milestones = (def.milestones || []).map(m => ({d:m.date, t:m.text, ids:m.ids && m.ids.length ? m.ids : null, exam:!!m.exam}));
-  P.days = Object.fromEntries(Object.entries(def.days).map(([k, v]) => [k, {n:v.name, note:v.note || "", s:v.slots}]));
+  P.days = Object.fromEntries(Object.entries(planDays(def.days).days).map(([k, v]) => [k, {n:v.name, note:v.note || "", s:v.slots}]));
   P.rules = (def.rules || []).map(r => [r.title, r.points || []]);
 
   /* which template a date follows: a test that day → its own template (day, default "test"); else the first
@@ -195,9 +229,19 @@ function validatePlan(def){
   });
 
   /* day templates */
-  const days = isObj(def.days) ? def.days : (err("days", "chýba objekt so šablónami dní"), {});
-  for(const k in days){
-    const p = `days.${k}`, v = days[k];
+  const raw = isObj(def.days) ? def.days : (err("days", "chýba objekt so šablónami dní"), {});
+  const rd = planDays(raw), days = rd.days;
+  rd.errs.forEach(([p, m]) => err(p, m));
+  for(const k in raw){
+    const p = `days.${k}`, v = raw[k];
+    if(isObj(v) && v.base != null){
+      /* derived: its slots are the base's, checked there */
+      if(!/^[a-z0-9_]+$/.test(k)) err(p, "názov šablóny len z malých písmen bez diakritiky, číslic a _");
+      if(v.name != null && !str(v.name)) err(p + ".name", "názov musí byť text");
+      if(v.note != null && typeof v.note !== "string") err(p + ".note", "musí byť text");
+      for(const x of days[k] ? days[k].slots : []) if(Array.isArray(x) && x[4] != null) slotTracks.add(x[4]);
+      continue;
+    }
     if(!/^[a-z0-9_]+$/.test(k)) err(p, "názov šablóny len z malých písmen bez diakritiky, číslic a _");
     if(!isObj(v)){ err(p, "musí byť objekt {name, note, slots}"); continue; }
     if(!str(v.name)) err(p + ".name", "chýba názov");
@@ -220,7 +264,7 @@ function validatePlan(def){
     });
   }
   const hasTest = k => isObj(days[k]) && Array.isArray(days[k].slots) && days[k].slots.some(s => Array.isArray(s) && s[2] === "test");
-  const dayKey = (x, path) => { if(!days[x]) err(path, `neznáma šablóna dňa ${JSON.stringify(x)}; sú: ${Object.keys(days).join(", ")}`); };
+  const dayKey = (x, path) => { if(!raw[x]) err(path, `neznáma šablóna dňa ${JSON.stringify(x)}; sú: ${Object.keys(days).join(", ")}`); };
 
   /* which template when */
   if(!isObj(def.weekdays)) err("weekdays", `chýba objekt {${PLAN_WD.slice(1).concat("Ne").map(x => `"${x}": …`).join(", ")}}`);
@@ -260,7 +304,7 @@ function validatePlan(def){
     if(!str(t.name)) err(q + ".name", "chýba názov");
     if(t.day != null){
       dayKey(t.day, q + ".day");
-      if(days[t.day] && !hasTest(t.day)) err(q + ".day", `šablóna ${JSON.stringify(t.day)} nemá blok druhu "test"`);
+      if(raw[t.day] && !hasTest(t.day)) err(q + ".day", `šablóna ${JSON.stringify(t.day)} nemá blok druhu "test"`);
     }
     if(t.points != null && !(Number.isInteger(t.points) && t.points > 0)) err(q + ".points", `najviac bodov musí byť kladné celé číslo, je ${JSON.stringify(t.points)}`);
   });
@@ -347,6 +391,44 @@ function planOrdered(def){
   return out;
 }
 
+/* ---------- a patch (format maturita-plan-patch-1): only what changes ----------
+   A top-level key replaces the plan's (null removes it). days and weekdays change per key (a template set to null goes).
+   weeks as an object keyed by a week's from changes only the fields given in that week (null removes the week, a new from
+   adds one); weeks as a list replaces them all. base = planPrint of the plan the patch was written for.
+   Returns {def, errs}; the def still has to pass validatePlan. */
+function planPatch(def, patch){
+  const out = JSON.parse(JSON.stringify(def)), errs = [];
+  for(const k in patch){
+    if(k === "format" || k === "base") continue;
+    const v = patch[k];
+    if(!PLAN_TOP.includes(k)){ errs.push(`${k}: neznámy kľúč; plán má ${PLAN_TOP.join(", ")}`); continue; }
+    if(v === null) delete out[k];
+    else if((k === "days" || k === "weekdays") && isObj(v) && isObj(out[k])){
+      for(const n in v) if(v[n] === null) delete out[k][n]; else out[k][n] = v[n];
+    }else if(k === "weeks" && isObj(v) && Array.isArray(out.weeks)){
+      for(const f in v){
+        const i = out.weeks.findIndex(w => w.from === f);
+        if(v[f] === null){ if(i >= 0) out.weeks.splice(i, 1); else errs.push(`weeks.${f}: taký týždeň v pláne nie je, nedá sa zmazať`); }
+        else if(!isObj(v[f])) errs.push(`weeks.${f}: musí byť objekt so zmenenými poľami týždňa alebo null`);
+        else if(i >= 0) out.weeks[i] = {...out.weeks[i], ...v[f]};
+        else out.weeks.push({from:f, ...v[f]});
+      }
+      out.weeks.sort((a, b) => String(a.from).localeCompare(String(b.from)));
+    }else out[k] = v;
+  }
+  return {def:JSON.parse(JSON.stringify(out)), errs};
+}
+
+/* a short fingerprint of a plan's content (key order and spacing do not matter): shown with the plan, carried by a patch */
+function planPrint(def){
+  const st = v => Array.isArray(v) ? `[${v.map(st).join(",")}]`
+    : isObj(v) ? `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + st(v[k])).join(",")}}` : JSON.stringify(v);
+  const t = st(def);
+  let h = 2166136261;
+  for(let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36).padStart(7, "0");
+}
+
 /* ---------- a plan out of pasted text: the AI's whole answer, a ```json block, the bare JSON or a full backup ---------- */
 function planFromText(txt){
   const t = String(txt || "").trim();
@@ -363,6 +445,7 @@ function planFromText(txt){
     try{ o = JSON.parse(c); }catch(err){ continue; }
     if(!isObj(o)) continue;
     if(o.format === PLAN_FORMAT) return {def:o};
+    if(o.format === PLAN_PATCH) return {patch:o};
     if(isObj(o.slv) && isObj(o.plan)) found ||= {def:o.plan.def || null, backup:true};
     else found ||= {def:o};
   }
@@ -428,7 +511,7 @@ function planDiff(a, b){
   keyed("Texty k dňom", a.day_texts, b.day_texts, x => x.date, x => `${when(x)}: ${x.text}`);
   keyed("Míľniky", a.milestones, b.milestones, x => x.date, x => `${fmtD(x.date)}: ${x.text}`);
   keyed("Obdobia", a.periods, b.periods, x => x.from + x.day, x => `${x.day} ${fmtD(x.from)} – ${fmtD(x.to)}`);
-  keyed("Šablóny dní", Object.entries(a.days || {}), Object.entries(b.days || {}), x => x[0], x => `${x[0]} (${x[1].name})`);
+  keyed("Šablóny dní", Object.entries(planDays(a.days || {}).days), Object.entries(planDays(b.days || {}).days), x => x[0], x => `${x[0]} (${x[1] ? x[1].name : "?"}${x[1] && x[1].base ? `, z ${x[1].base} ${x[1].shift || ""}` : ""})`);
   keyed("Pravidlá", a.rules, b.rules, x => x.title, x => x.title);
   const other = [];
   if(JSON.stringify(a.weekdays) !== JSON.stringify(b.weekdays)) other.push("ktorá šablóna platí v ktorý deň týždňa (weekdays)");
@@ -453,7 +536,7 @@ function planFormatText(){
   - capacity je počet sedení, ktoré sa do týždňa zmestia; appka ho len ukáže. Týždeň fázy testov má namiesto neho "phase": 2.
   - notes sú poznámky k týždňu, ukážu sa v kalendári.
 - tests: testy na čas {id, date, name, year, day?, points?}. V deň testu platí šablóna dňa z day (napr. iný čas alebo dĺžka testu), bez day šablóna "test"; tá šablóna musí mať blok druhu "test". points je najviac bodov za test, bez neho 30. Body si zapisujem v appke.
-- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis] alebo [od, do, druh, popis, stopa], idú po sebe, neprekrývajú sa a ležia medzi 00:00 a 24:00 (deň končiaci o polnoci má posledný blok do "24:00"). Kalendár ukazuje hodiny od najskoršieho začiatku po najneskorší koniec v celom pláne. Blok so stopou (piaty prvok, napr. "uva") berie len položky s rovnakou stopou, blok bez stopy berie hocičo. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
+- days: šablóny dňa {name, note, slots}. slots sú [od, do, druh, popis] alebo [od, do, druh, popis, stopa], idú po sebe, neprekrývajú sa a ležia medzi 00:00 a 24:00 (deň končiaci o polnoci má posledný blok do "24:00"). Kalendár ukazuje hodiny od najskoršieho začiatku po najneskorší koniec v celom pláne. Šablóna môže vzniknúť z inej posunutím v čase: {base, shift, name?, note?}, napríklad {"base": "vikend", "shift": "+1:00", "name": "Víkend, neskorší spánok"}; bloky sú potom tie z base, posunuté o shift ("+H:MM" alebo "-H:MM"), a zmena v base sa prenesie aj sem. Blok so stopou (piaty prvok, napr. "uva") berie len položky s rovnakou stopou, blok bez stopy berie hocičo. Druhy blokov: ${Object.entries(PLAN_KIND).map(([k, v]) => `"${k}" (${v})`).join(", ")}.
 - Ktorá šablóna platí v ktorý deň: v deň testu jeho day alebo "test"; inak prvé obdobie z periods, do ktorého dátum padne (weekdays_only: true znamená, že obdobie platí len Po–Pi a cez víkend sa ide ďalej); inak podľa weekdays (Po … Ne).
 - changes: zmena jedného dňa {date, from, to, kind, label, track?}. Nahradí všetko, čo v šablóne leží v tom čase (oslava, písomka, voľné doobedie). track funguje ako piaty prvok bloku.
 - events: udalosti {date, to?, name, note?, kind?}, kind je "free" (voľno) alebo "exam". Iba sa zobrazia a rozvrh nemenia; na to sú changes a periods.
@@ -564,7 +647,11 @@ function planAiText(){
   return `Toto je môj študijný plán na externú maturitu z matematiky z mojej appky. Uprav ho, prosím, podľa toho, o čo ťa požiadam (pod týmto textom alebo v ďalšej správe).
 
 AKO ODPOVEDAŤ
-- Vráť celý upravený plán ako jeden blok ${F}json, nie iba zmenené časti. Appka si ho z odpovede vyberie sama, skontroluje ho a pred použitím mi ukáže, čo sa mení.
+- Pri menšej zmene vráť len záplatu: jeden blok ${F}json s {"format": "${PLAN_PATCH}", "base": "${planPrint(planDef())}", …} a v ňom len to, čo sa mení:
+  - kľúč na najvyššej úrovni (changes, periods, tests, events, rules …) nahradí celý ten kľúč plánu, preto ho daj celý; null ho zmaže;
+  - days a weekdays sa menia po jednotlivých šablónach a dňoch: {"days": {"vikend": {…}}} zmení len šablónu vikend, šablóna s null sa zmaže;
+  - weeks ako objekt podľa from: {"weeks": {"2026-12-21": {"notes": […]}}} zmení v tom týždni len uvedené polia (items daj celé), null týždeň zmaže, nový from pridá týždeň (s to, items …); weeks ako zoznam nahradí všetky týždne.
+- Pri veľkej zmene vráť celý upravený plán ako jeden blok ${F}json. Appka si plán alebo záplatu z odpovede vyberie sama, skontroluje ich a pred použitím mi ukáže, čo sa mení.
 - Pod blok napíš v pár vetách, čo si zmenil a prečo.
 - Meň len to, čo treba. Názvy polí a formát nechaj tak.
 
@@ -581,7 +668,7 @@ ${weeks.join("\n")}
 ${rqText ? `- Návrhy opakovaní (body EČ za test × slabosť; prebraté témy bez opakovania v pláne na najbližších ${REVIEW_DAYS} dní, najväčšia priorita prvá; zaraď ich ako opak:<téma> do najbližších týždňov, ak sa zmestia): ${rqText}.
 ` : ""}- Témy, ktoré v pláne nie sú (id, názov, moja úroveň): ${outside.join("; ") || "žiadne"}.
 ${ecAiText()}
-PLÁN
+PLÁN (odtlačok ${planPrint(planDef())})
 ${F}json
 ${planJson(def)}
 ${F}
