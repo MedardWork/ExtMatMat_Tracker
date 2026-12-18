@@ -33,7 +33,7 @@ const navMem = (() => {
   let m = null;
   try{ m = JSON.parse(localStorage.getItem(NAV_KEY)); }catch(e){}
   if(!m || typeof m !== "object") m = {};
-  for(const k of ["cal", "list", "pane", "sub"]) if(!m[k] || typeof m[k] !== "object") m[k] = {};
+  for(const k of ["cal", "list", "pane", "sub", "prog"]) if(!m[k] || typeof m[k] !== "object") m[k] = {};
   return m;
 })();
 let navTimer = null;
@@ -95,6 +95,7 @@ function parseRoute(){
     case "dennik": { const e = p[1] && p[1] !== "t" && state.log.find(x => x.id === p[1]);
                      return {view:"kalendar", mode:"t", d:e ? e.d : null, notes:true, entry:e ? e.id : null}; }
     case "info": case "nastavenia": return {view:"nastavenia"};
+    case "pokrok": return {view:"pokrok"};
     case "kalendar":
       if(!p[1]){ const c = navMem.cal;
         return c.pane === "s" ? {view:"kalendar", pane:"s", mode:"m", d:null, notes:false}
@@ -132,6 +133,7 @@ function originOf(r, hash){
     case "kalendar":   return {hash, label:r.pane === "s" ? "Stav plánu" : r.notes ? "Poznámky" : "Kalendár"};
     case "nastroje":   return {hash, label:r.tool && TOOLS[r.tool] ? TOOLS[r.tool].name : "Nástroje"};
     case "nastavenia": return {hash, label:"Nastavenia"};
+    case "pokrok":     return {hash, label:"Pokrok"};
     default:           return null;
   }
 }
@@ -145,6 +147,7 @@ function goBack(hash){ navBack = true; go(hash); }
 function render(){
   ensurePlan();
   planSyncDone();
+  lvLogSync();
   const r = ui.route;
   const v = VIEWS[r.view];
   $$(".appbar [data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === r.view || (r.view === "tema" && a.dataset.nav === "temy")));
@@ -159,6 +162,7 @@ function render(){
 function refresh(what){
   ensurePlan();
   planSyncDone();
+  lvLogSync();
   const v = VIEWS[ui.route.view];
   if(v.refresh) v.refresh(what); else v.render($("#view"));
   renderMiniClock();

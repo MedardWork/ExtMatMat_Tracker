@@ -136,6 +136,13 @@ choose the folder).
     topic (saved as you type) and the earlier diary notes that mention it.
 - **Teória** (`#/tema/a21/teoria`) — the topic explained in short pieces, each followed by an
   interactive example with only the relevant values unlocked. See *Theory and tools* below.
+- **Pokrok** (`#/pokrok`) — everything the app records, for a period you choose (this or last week, 14 / 30 days, this
+  month, from the start, or your own dates), compared with the period before: tiles (sessions, time, study days,
+  finished plan items, worked examples, topic tests, Part C speed, notes, the estimate), a chart of any of them by day,
+  week or month, when you study (weekday × hour), the plan against what was done with a forecast, the topics of the
+  period in a sortable table, a map of every topic's level on any day, Part C tries against 5 minutes, tests, worked
+  examples by block, levels and the estimate over time, and the period as a short text for an AI or a CSV. Levels over
+  time are kept from the day this page arrived; before that only each subtopic's last change is known.
 - **Nástroje** — the same interactive tools on their own, fully unlocked: function graphs, sequences, a triangle
   with its lines and circles, mean / median / mode.
 - **Kalendár** — your study plan as a month view and a week view split into the day's time blocks, each maths
@@ -344,6 +351,7 @@ css/editor.css, css/palette.css    note editor, quick search
 css/theory.css                     Teória tab, tool widgets, Nástroje pages
 css/tests.css                      topic tests: the section on the topic page, scores in the list, calendar, overview
 css/scope.css                      the scope switch, the card Rozsah učenia (+ Zmestí sa?), EČ badges, faded out-of-scope rows
+css/progress.css                   the Pokrok page: period controls, tiles, charts, topic table
 vendor/katex/                      KaTeX 0.16 (MIT) — formula rendering, bundled for offline use
 vendor/jsxgraph/                   JSXGraph 1.13 (MIT) — graphs and geometry; loaded when first needed
 js/data/levels.js                  test areas (with item counts), levels, tab labels
@@ -361,6 +369,7 @@ js/ec.js                           scopes, points and hours per subtopic, does t
 js/theory.js                       theory blocks → HTML, loading theory files
 js/exercise.js                     worked examples as tasks: answer first, check numbers, marks ✓ ½ ✗ (state.ex)
 js/ecspeed.js                      EČ speed: timer on past tasks (state.ecRuns), median time vs 5 min, accuracy
+js/progress.js                     numbers of a period for Pokrok, level history (state.lvLog), estimate over time, text/CSV
 js/tools/core.js                   tool engine: expressions, sliders and locking, mounting, drawing helpers
 js/tools/<id>.js                   the tools themselves, one file each (the table in CLAUDE.md lists them)
 js/components/editor.js            note editor: toolbar, symbols, live preview, list keys
@@ -376,6 +385,7 @@ js/views/topictests.js             the Testy section of the topic page (#/tema/<
 js/views/theory.js                 #/tema/<id>/teoria
 js/views/tools.js                  #/nastroje, #/nastroje/<tool>
 js/views/calendar.js               #/kalendar (plan + diary; data in js/data/plan.js)
+js/views/progress.js               #/pokrok: progress for a chosen period (tiles, charts, topic table, level map)
 js/planmodel.js                    the plan as data: compile, check, compare, copy for an AI (Kalendár → Stav plánu)
 js/data/plan.js                    the default plan (none in the public app: PLAN_DEFAULT = null)
 js/views/info.js                   #/info

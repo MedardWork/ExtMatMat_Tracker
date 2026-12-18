@@ -173,9 +173,9 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
       notes:[{note:a1, level:4}, {note:"mvs322zkf8ft", level:2}]},
     {topic:n14, level:"slabo"},
     {topic:"Téma, ktorá nie je", level:2}]}, null, 2) + "\n```\nHotovo.", [d2, await ev(() => BY_ID.a14.n), a1]);
-  const before = await ev(() => JSON.stringify(state));
   await page.goto(BASE + "#/info");
   await wait(250);
+  const before = await ev(() => JSON.stringify(state));   /* after the page is drawn: drawing keeps derived data (lvLog, doneAt) up to date */
   await page.click('[data-act="import-toggle"]');
   await page.fill("#importArea", '{"format":"niečo iné", "slv":{}}');
   await page.click('[data-act="import"]');
@@ -434,8 +434,13 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
   await wait(300);
   check(await ev(() => location.hash === "#/kalendar/s" && !document.querySelector("#planBox").hidden), "a plan pasted in Nastavenia opens in Stav plánu");
 
+  /* ---------- Pokrok: level history and the period summary ---------- */
+  const pg = await ev(() => { const k = SUB_LIST.a9[0].k; setSubLevel("a9", k, 3); render();
+    return {log: state.lvLog.some(x => x.k === "a9/" + k && x.v === 3), txt: progText(progO()), csv: progCsv(progO()).split("\n").length}; });
+  check(pg.log && /^POKROK/.test(pg.txt) && pg.csv > 2, "a level change is kept in the level history, Pokrok sums up the period and gives a CSV");
+
   /* ---------- every page, both widths ---------- */
-  const pages = ["#/", "#/temy/a", "#/tema/a5", "#/tema/a5/precvic", "#/tema/a5/poznamky", `#/tema/a5/t/${xid}`, "#/kalendar/m", "#/kalendar/t", `#/kalendar/m/${d2}/p`, `#/kalendar/t/${d2}/p`, `#/kalendar/g/${d2}/p`, "#/kalendar/s", "#/nastavenia"];
+  const pages = ["#/", "#/temy/a", "#/tema/a5", "#/tema/a5/precvic", "#/tema/a5/poznamky", `#/tema/a5/t/${xid}`, "#/kalendar/m", "#/kalendar/t", `#/kalendar/m/${d2}/p`, `#/kalendar/t/${d2}/p`, `#/kalendar/g/${d2}/p`, "#/kalendar/s", "#/pokrok", "#/nastavenia"];
   for(const w of [1280, 400]){
     await page.setViewportSize({ width: w, height: 880 });
     for(const h of pages){

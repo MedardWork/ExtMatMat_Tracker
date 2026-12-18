@@ -24,6 +24,8 @@
      ecRuns: { "year/task": [ {s, r, at, t} ] }  timed tries of a past EČ task (js/ecspeed.js): s = seconds, r = "ok" |
                                                 "part" | "bad", at = when it ended, t = topic page it was timed on; a removed
                                                 try leaves the tombstone del["ecr:year/task@at"]
+     lvLog:  [ {k:"topicId/subKey", v:0–4, at} ]  every level a subtopic has had, from when (js/progress.js lvLogSync):
+                                                what the Pokrok page draws levels and the estimate over time from; started from slvAt
      upd:    { topicId: timestamp },            last change to levels or notes
      log:    [ {id, d:"YYYY-MM-DD", text, ts, u, k?, m?, from?, to?, links:[{t, n?}]} ]
                                                 study diary; links point at topics / notes. k = "day" (note about the day),
@@ -49,7 +51,7 @@ const STATE_V = 4;
 /* untouched copy of an older save, written once before upgrading it */
 const backupKey = v => `maturita-mat-v${v || 1}-backup`;
 
-const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, ecRuns:{}, upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[], doneAt:{}}});
+const emptyState = () => ({v:STATE_V, slv:{}, slvAt:{}, subs:{}, rel:{}, notes:{}, tests:{}, ex:{}, ecRuns:{}, lvLog:[], upd:{}, log:[], del:{}, epoch:0, recent:[], prefs:{}, plan:{tests:{}, def:null, at:0, hist:[], doneAt:{}}});
 const PLAN_HIST = 10;   /* earlier plans kept in state.plan.hist */
 let state = emptyState();
 let store = "none";
@@ -83,6 +85,7 @@ function migrate(old){
     for(const k of ["slv","slvAt","subs","rel","notes","tests","ex","ecRuns","upd","del","prefs","plan"]) if(isObj(old[k])) s[k] = old[k];
     s.epoch = +old.epoch || 0;
     if(Array.isArray(old.log)) s.log = old.log;
+    if(Array.isArray(old.lvLog)) s.lvLog = old.lvLog;
     if(Array.isArray(old.recent)) s.recent = old.recent;
     if(isObj(old.lv)) levels = old.lv;          /* v2, v3: one level per topic */
     if(isObj(old.lvAt)) levelAt = old.lvAt;
@@ -159,6 +162,8 @@ function tidy(s){
       .map(x => ({s: Math.round(+x.s), r: x.r, at: +x.at, t: BY_ID[x.t] ? x.t : ""})) : [];
     if(runs.length) s.ecRuns[k] = runs.sort((a, b) => a.at - b.at); else delete s.ecRuns[k];
   }
+  s.lvLog = (Array.isArray(s.lvLog) ? s.lvLog : []).filter(x => isObj(x) && typeof x.k === "string" && BY_ID[x.k.split("/")[0]] && +x.at > 0 && x.v >= 0 && x.v <= 4)
+    .map(x => ({k:x.k, v:Math.round(+x.v), at:+x.at})).sort((a, b) => a.at - b.at);
   for(const id in s.subs){
     const list = Array.isArray(s.subs[id]) ? s.subs[id].filter(x => isObj(x) && String(x.n || "").trim()).map(x => ({
       id: String(x.id || "u" + uid()), n: String(x.n).trim(), c: +x.c || Date.now(), u: +x.u || +x.c || Date.now()
@@ -384,6 +389,9 @@ function mergeStates(a, b){
       .filter(x => !seen.has(x.at) && seen.add(x.at) && !out.del[`ecr:${k}@${x.at}`]).sort((x, y) => x.at - y.at);
     if(runs.length) out.ecRuns[k] = runs;
   }
+  const seenLv = new Set();      /* level history: every entry of either copy, once */
+  out.lvLog = [...(a.lvLog || []), ...(b.lvLog || [])].filter(x => { const id = x.k + "@" + x.at; return !seenLv.has(id) && seenLv.add(id); })
+    .sort((x, y) => x.at - y.at);
   for(const id of new Set([a.rel, b.rel].flatMap(Object.keys))){
     const ra = a.rel[id], rb = b.rel[id];
     out.rel[id] = !rb || (ra && ra.at >= rb.at) ? ra : rb;

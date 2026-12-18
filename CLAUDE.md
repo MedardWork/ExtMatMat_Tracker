@@ -368,6 +368,22 @@ The person asked that the app remember where each view was left and that "←" g
   plan's order ("z plánu"). The desktop app (no browser buttons) takes Cmd+[ / Cmd+], Alt+← / Alt+→ and the mouse side buttons (main.js).
 - The app still starts on Prehľad.
 
+### Pokrok (2026-12-18)
+
+The person asked for a page to see all the data the app collects, for a period they choose, with charts. A fifth nav
+tab **Pokrok** (`#/pokrok`, js/views/progress.js, numbers in js/progress.js, css/progress.css), approved from a mockup:
+period chips + custom dates, compare with the period before, grouping, block filter, scope, track; tiles, a chart of one
+metric (`PROG_METRICS`), weekday × hour heat map (sessions' from / to), plan burn-up with the forecast (planMeasured),
+topic table (`progTopics`, sortable), level map with a day slider, Part C scatter by difficulty (`PROG_DIFF` from
+EC_TESTS), tests timeline, examples by block, levels + estimate over time, `progText` (for an AI) and `progCsv`.
+Switches are kept per device in `navMem.prog`.
+
+- **Level history:** `state.lvLog = [{k:"topic/sub", v, at}]`, appended by `lvLogSync()` in `render` / `refresh` whenever a
+  subtopic's level differs from its last entry (time = slvAt), merged as a union, started from slvAt; `state.prefs.histFrom`
+  = the day it began (before it only each subtopic's last change is known, the page says so). `lvAtDays(days)`, `lvWith`,
+  `estWith` give levels / the estimate on any day; use them for anything "over time". STATE_V stays 4.
+- Drawing a page now writes derived data (lvLog, doneAt): a test comparing the state before / after must read it after a render.
+
 ### Tools on their own page (2026-11-16, Fable)
 
 The person found the tools awkward to use standalone. What the engine (`js/tools/core.js`) offers for that now,
