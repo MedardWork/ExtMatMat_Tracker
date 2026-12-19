@@ -148,6 +148,8 @@ Reworked the same day on their request:
   (`state.log` entry `k:"day"`) and per topic per day (`k:"t"`, links[0].t), saved as you type; the topics of a
   day are the planned ones plus those rated (`slvAt`) or noted that day. Entries without `k` are the old ones.
   The topic page's "Dnes v denníku" box writes the `k:"t"` note of today.
+- **Topic page head** (`topicPlanHtml` in topic.js, 2026-12-19): one line per plan item of the topic (its own blocks, its review):
+  the days as links to that calendar week, sessions, status (hotové / mešká / o n dní / práve teraz); "not in the plan" otherwise.
 - **Overview** (js/components/plancards.js): today by the plan, next in the plan's order (replaced "Čo ďalej"),
   last study day (replaced "Pokračuj"), pace, milestones, rules.
 - No separate ticks: a topic is done at level "ide to" or more (a lower level says nothing about work done: people rate

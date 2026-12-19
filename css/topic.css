@@ -262,3 +262,15 @@
 .t-rel-note{color:var(--ink-soft)}
 .t-weight.off{color:var(--flag);font-weight:600}
 @media (min-width:1400px){ .page.topic{max-width:1320px} }
+
+/* when the plan has the topic (topicPlanHtml): its days as links to the calendar's week */
+.t-plan{margin-top:8px;font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t-plan-k{font-weight:600;color:var(--ink)}
+.t-pday{padding:1px 7px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-pday:hover{background:var(--hover)}
+.t-pday.past{color:var(--ink-soft)}
+.t-pday.today{border-color:var(--ink);font-weight:600}
+.t-plan-i:not(:empty)::after{content:" ·"}
+.t-plan-st.late{color:var(--flag);font-weight:600}
+.t-plan-st.ok{color:var(--l4)}
+.t-plan-o{font-style:italic}

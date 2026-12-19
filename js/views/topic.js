@@ -168,8 +168,41 @@ function drawTHead(){
     <div class="t-rel">${isOff(id)
       ? `<span class="t-rel-note">Táto téma je v <b>Nerelevantné</b> — nepočíta sa do odhadu ani do „Čo ďalej“.</span> <button class="btn ghost small" data-act="rel" data-id="${id}">↩ Vrátiť ${TAB_INTO[x.t]}</button>`
       : `<button class="linkish rel-link" data-act="rel" data-id="${id}">⊘ Nebude na teste — vyradiť z odhadu</button>`}</div>
+    ${topicPlanHtml(id)}
     ${ecLine}
     ${x.m ? `<p class="t-remark">${x.m}</p>` : ""}`;
+}
+
+/* ---------- when the plan has the topic: its own blocks and its reviews, by day (links to the calendar's week) ---------- */
+function topicPlanHtml(id){
+  if(PLAN_NONE) return "";
+  const its = PLAN_ITEMS.filter(x => planTopicOf(x) === id);
+  if(!its.length) return `<div class="t-plan"><span class="t-plan-st">Táto téma v pláne nie je.</span> <a href="#/kalendar/s" data-act="plan-goto">Stav plánu</a></div>`;
+  const t = todayIso();
+  const row = x => {
+    const rev = !!PLAN_REVIEW[x.id], days = planDaysOf(x), w = PLAN_WEEKS.find(w => w.id === x.w);
+    const over = (PLAN_OVER[x.w] || []).find(o => o.it === x);
+    const chips = days.map(d => {
+      const e = (PLAN_BY_DAY[d] || []).find(e => e.it === x);
+      return `<a class="t-pday${d === t ? " today" : d < t ? " past" : ""}" href="${calHash("t", d)}" title="${e ? `${e.blocks} ${skBlocks(e.blocks)}` : ""}">${fmtDW(d)}</a>`;
+    }).join("");
+    const nxt = PLAN_WEEKS[PLAN_WEEKS.findIndex(y => y.id === x.w) + 1];
+    const extra = !over ? "" : days.length
+      ? ` <span class="t-plan-o">+ ${over.blocks} ${skBlocks(over.blocks)} v rezerve${nxt ? ` týždňa od ${fmtD(nxt.from)}` : ""}</span>`
+      : ` <a class="t-pday" href="${calHash("t", w.from)}">týždeň ${fmtD(w.from)} – ${fmtD(w.to)}</a> <span class="t-plan-o">nezmestí sa do blokov</span>`;
+    let st, cls = "";
+    if(planStatus(x) === 2){ const dd = rev ? reviewDates(x).sort()[0] : planDoneAt(x.id); st = `hotové${dd ? " " + fmtD(dd) : ""}`; cls = "ok"; }
+    else {
+      const end = planEndOf(x), beg = planStartOf(x);
+      if(end < t){ const n = dayDiff(end, t); st = `mešká ${n} ${skDays(n)}`; cls = "late"; }
+      else if(beg > t){ const n = dayDiff(t, beg); st = n === 1 ? "zajtra" : `o ${n} ${skDays(n)}`; }
+      else st = end === t ? "dnes" : `práve teraz, do ${fmtD(end)}`;
+    }
+    const info = [rev ? "" : `${calNum(x.s)} ${skSed(x.s)}`, x.tr ? esc(planTrackName(x.tr)) : ""].filter(Boolean).join(" · ");
+    const out = planItemIn(x) ? "" : ` · <span class="t-plan-o">mimo rozsahu</span>`;
+    return `<div class="t-plan${cls === "ok" ? " done" : ""}"><span class="t-plan-k">${rev ? "Opakovanie" : "V pláne"}</span> ${chips}${extra}<span class="t-plan-i">${info}</span><span class="t-plan-st ${cls}">${st}</span>${out}</div>`;
+  };
+  return its.map(row).join("");
 }
 
 /* ---------- subtopics ---------- */
