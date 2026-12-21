@@ -159,7 +159,8 @@ choose the folder).
 
 Press `/` (or Ctrl+K) anywhere to jump to a topic or note. On a topic page: `←` `→` previous /
 next topic on the same tab, `↑` `↓` pick a subtopic, `0`–`4` set its level (on Podtémy), `N` new note (opens Poznámky),
-`T` new test (opens Precvičovanie), `Esc` back to the list.
+`T` new test (opens Precvičovanie), `Esc` back to the list. The arrows at the left of the top bar (also
+`Cmd+[` / `Cmd+]`) go one step back or forward through the pages in the order they were opened.
 
 ### How levels add up
 

@@ -439,6 +439,28 @@ const check = (cond, what) => { if(!cond) bad++; console.log(`${cond ? "ok  " : 
     return {log: state.lvLog.some(x => x.k === "a9/" + k && x.v === 3), txt: progText(progO()), csv: progCsv(progO()).split("\n").length}; });
   check(pg.log && /^POKROK/.test(pg.txt) && pg.csv > 2, "a level change is kept in the level history, Pokrok sums up the period and gives a CSV");
 
+  /* ---------- the back / forward arrows in the top bar ---------- */
+  {
+    const at = () => ev(() => location.hash), step = async id => { await page.click(id); await wait(250); };
+    const off = id => ev(i => document.querySelector(i).disabled, id);
+    await page.goto(BASE + "#/kalendar/t"); await wait(250);
+    await ev(() => { location.hash = "#/tema/a6/podtemy"; }); await wait(250);
+    await page.click('a[href="#/tema/a6/teoria"]'); await wait(400);
+    check(await off("#stepFwd") && await ev(() => document.querySelector("#stepBack").title === "Späť: Množiny"), "calendar → topic → its Teória: ← names the step before, → is off");
+    await step("#stepBack"); const one = await at();
+    await step("#stepBack"); const two = await at();
+    check(one === "#/tema/a6/podtemy" && two === "#/kalendar/t" && !await off("#stepFwd"), "← ← : the topic's first tab, then the same calendar view");
+    await step("#stepFwd"); const f1 = await at();
+    await step("#stepFwd");
+    check(f1 === one && await at() === "#/tema/a6/teoria", "→ → : the same way forward");
+    await page.reload(); await wait(600);
+    await page.click(".t-back"); await wait(250);
+    check(await at() === "#/kalendar/t" && !await off("#stepFwd"), "after a reload the topic's own '← Kalendár' still works and → leads back to the topic");
+    await ev(() => { location.hash = "#/pokrok"; }); await wait(250);
+    check(await off("#stepFwd"), "a new page drops what was ahead");
+    await page.keyboard.press("Escape");
+  }
+
   /* ---------- every page, both widths ---------- */
   const pages = ["#/", "#/temy/a", "#/tema/a5", "#/tema/a5/precvic", "#/tema/a5/poznamky", `#/tema/a5/t/${xid}`, "#/kalendar/m", "#/kalendar/t", `#/kalendar/m/${d2}/p`, `#/kalendar/t/${d2}/p`, `#/kalendar/g/${d2}/p`, "#/kalendar/s", "#/pokrok", "#/nastavenia"];
   for(const w of [1280, 400]){

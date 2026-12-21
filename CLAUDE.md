@@ -368,6 +368,10 @@ The person asked that the app remember where each view was left and that "←" g
   page's scroll position comes back (`scrollMem`, `navBack`). Every history entry gets `{nav, from}` as its state, so browser
   back / forward restores scroll and origin too; pass `history.state` to any `replaceState`. From the calendar's Témy, ‹ › walk the
   plan's order ("z plánu"). The desktop app (no browser buttons) takes Cmd+[ / Cmd+], Alt+← / Alt+→ and the mouse side buttons (main.js).
+- **Arrows ← → at the left of the top bar** (the person, 2026-12-22: "ísť tam a naspäť v tých oknách, ako som postupne išiel"):
+  exactly the opened pages in order, a topic's tabs included. `navStack` / `navCur` in core.js (session storage, survives a
+  reload) mirror the browser's history; `navStep(±1)`, also Cmd+[ / Cmd+] and the mouse side buttons. A topic's "← Kalendár"
+  jumps to that page's own entry (`backEntry`), so → leads back to the topic.
 - The app still starts on Prehľad.
 
 ### Pokrok (2026-12-18)

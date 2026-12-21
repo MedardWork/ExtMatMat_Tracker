@@ -8,6 +8,7 @@ const SHORTCUTS = [
   ["<kbd>0</kbd> – <kbd>4</kbd>", "nastaviť úroveň vybranej podtémy"],
   ["<kbd>N</kbd>", "nová poznámka k otvorenej téme (otvorí Poznámky)"],
   ["<kbd>T</kbd>", "nový test k otvorenej téme (otvorí Precvičovanie)"],
+  ["<kbd>⌘ [</kbd> <kbd>⌘ ]</kbd>", "o krok späť, o krok dopredu (aj šípky vľavo hore)"],
   ["<kbd>Esc</kbd>", "zavrieť editor, späť na zoznam"],
   ["<kbd>Ctrl</kbd>+<kbd>Enter</kbd>", "uložiť a zavrieť poznámku"],
   ["Kalendár: <kbd>←</kbd> <kbd>→</kbd> · <kbd>M</kbd> <kbd>T</kbd> <kbd>G</kbd> · <kbd>P</kbd> · <kbd>S</kbd>", "predošlý / ďalší · mesiac / týždeň / mriežka poznámok · témy alebo poznámky · stav plánu"],

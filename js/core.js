@@ -110,7 +110,9 @@ const PANES = ["teoria", "precvic", "poznamky"];
 const go = hash => { if(location.hash === hash) render(); else location.hash = hash; };
 const scrollMem = {};
 let navBack = false;   /* the next route change goes back somewhere: restore its scroll position */
-let navN = 0;          /* history entries made in this run; each gets {nav: n, from} as its state */
+/* the history of this window: one {hash, label} per entry (session storage, so it survives a reload); an entry's
+   history state is {nav: its index here, from}. The arrows in the top bar (navStep) walk it. */
+let navStack = [], navCur = 0, navGoing = 0;
 let navRestoring = false;   /* render() is drawing a page we came back to (theory: don't jump to the last subtopic) */
 
 /* remember where things are (navMem) after a route change or a click */
@@ -141,8 +143,72 @@ function originOf(r, hash){
 function topicBack(id){
   return ui.from || {hash:`#/temy/${tabOf(BY_ID[id])}`, label:TAB_LABEL[tabOf(BY_ID[id])]};
 }
-action("nav-back", () => { navBack = true; });
-function goBack(hash){ navBack = true; go(hash); }
+/* back to an origin: to its own history entry when there is one, so that "forward" leads here again */
+function backEntry(hash){
+  for(let i = navCur - 1; i >= 0; i--) if(navStack[i].hash === hash) return i;
+  return -1;
+}
+action("nav-back", (el, e) => {
+  if(e.metaKey || e.ctrlKey || e.shiftKey) return;   /* opens in another tab or window */
+  const i = backEntry(el.getAttribute("href"));
+  if(i < 0){ navBack = true; return; }
+  e.preventDefault();
+  navGo(i);
+});
+function goBack(hash){
+  const i = backEntry(hash);
+  if(i >= 0) navGo(i); else { navBack = true; go(hash); }
+}
+
+/* ---------- one step back / forward: the arrows in the top bar ----------
+   Exactly the pages in the order they were opened, the tabs of a topic included (the person, 2026-12-22). */
+const PANE_LABEL = {teoria:"Teória", precvic:"Precvičovanie", poznamky:"Poznámky"};
+function navEntry(r, hash){
+  if(r.view === "tema"){
+    const p = PANE_LABEL[topicPane(r)];
+    return {hash, label:shortName(BY_ID[r.id]) + (p ? ` · ${p}` : "")};
+  }
+  const o = originOf(r, hash);
+  return {hash, label:o ? o.label : "Prehľad"};
+}
+function navGo(i){
+  if(Date.now() - navGoing < 500) return;   /* the step before has not arrived yet */
+  navGoing = Date.now();
+  history.go(i - navCur);
+}
+function navStep(dir){ if(navStack[navCur + dir]) navGo(navCur + dir); }
+action("step-back", () => navStep(-1));
+action("step-fwd", () => navStep(1));
+function drawSteps(){
+  try{ sessionStorage.setItem("maturita-steps", JSON.stringify(navStack)); }catch(e){}
+  for(const [id, dir, word] of [["#stepBack", -1, "Späť"], ["#stepFwd", 1, "Dopredu"]]){
+    const b = $(id), to = navStack[navCur + dir];
+    b.disabled = !to;
+    b.title = to ? `${word}: ${to.label}` : word;
+    b.setAttribute("aria-label", b.title);
+  }
+}
+/* the entry now shown: known (back / forward / reload) or a new one, which drops what was ahead */
+function navArrive(from){
+  const st = history.state;
+  navGoing = 0;
+  if(st && typeof st.nav === "number" && navStack[st.nav]) navCur = st.nav;
+  else {
+    navCur = navStack.length ? navCur + 1 : 0;
+    navStack.length = navCur;
+    navStack.push(navEntry(ui.route, location.hash || "#/"));
+    history.replaceState({nav:navCur, from}, "");
+  }
+  drawSteps();
+}
+/* start of the app: after a reload the history goes on where it was */
+function navStart(){
+  const st = history.state;
+  try{ navStack = JSON.parse(sessionStorage.getItem("maturita-steps")) || []; }catch(e){ navStack = []; }
+  if(!(st && navStack[st.nav])){ navStack = []; history.replaceState(null, ""); }
+  else if(ui.route.view === "tema") ui.from = st.from || null;
+  navArrive(null);
+}
 
 function render(){
   ensurePlan();
@@ -188,7 +254,7 @@ window.addEventListener("hashchange", e => {
       }
     }
   }
-  if(!seen) history.replaceState({nav:++navN, from:ui.route.view === "tema" ? ui.from : null}, "");
+  navArrive(ui.route.view === "tema" ? ui.from : null);
   const restore = seen || navBack;
   navBack = false;
   closePalette();

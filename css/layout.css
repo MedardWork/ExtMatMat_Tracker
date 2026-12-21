@@ -8,6 +8,13 @@
   border-bottom:1px solid var(--rule);
 }
 .appbar-in{max-width:1180px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:22px}
+.steps{display:flex;gap:4px;margin-right:-8px}
+.steps button{
+  display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;appearance:none;cursor:pointer;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;
+}
+.steps button:hover{border-color:var(--ink-soft)}
+.steps button:disabled{opacity:.35;cursor:default;border-color:var(--rule)}
 .brand{font:600 17px/1 var(--serif);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
 .brand span{color:var(--ink-soft);font-weight:400}
 
@@ -19,7 +26,7 @@
 }
 .mainnav a:hover{color:var(--ink)}
 .mainnav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.mainnav svg, .search-btn svg, .theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mainnav svg, .search-btn svg, .theme-btn svg, .steps svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mainnav .nav-search{display:none}
 
 .appbar-tools{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -97,13 +104,27 @@
 .toast.show{transform:translate(-50%, 0);opacity:1}
 .toast button{appearance:none;border:0;background:none;cursor:pointer;color:var(--on-ink);font:700 13px/1 var(--sans);text-decoration:underline;padding:2px}
 
+/* ---------- narrow windows: the bar gives up words before it scrolls sideways ---------- */
+@media (max-width:1180px){
+  .appbar-in{gap:16px}
+  .brand span{display:none}
+  .search-btn{font-size:0;gap:0;min-width:0;padding:6px}
+  .search-btn kbd{display:none}
+}
+@media (max-width:940px){
+  .appbar-in{gap:12px}
+  .mini-clock{display:none}
+  .mainnav a{padding:0 7px;gap:5px}
+}
+
 /* ---------- phones: section nav moves to a bottom bar ---------- */
 @media (max-width:760px){
   :root{--bar-h:50px}
   .appbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--panel)}
   .appbar-in{gap:12px;padding:0 14px}
   .brand{font-size:16px}
-  .brand span{display:none}
+  .steps button{width:40px;height:38px}
+  .mini-clock{display:block}
   .search-btn{display:none}
   .mainnav{
     position:fixed;left:0;right:0;bottom:0;height:auto;z-index:25;
