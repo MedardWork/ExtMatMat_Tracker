@@ -148,8 +148,8 @@ function planForecast(rate, ends){
 
 /* everything about the measured pace in one object; also what "Stav pre sedenie" (the tutor's status) reads.
    rate: sessions of items finished in the last 21 days (fewer when the plan is younger, at least a week) per week,
-   in total and per track (rates[""] = the maturita). need: sessions a week the items left need to meet every deadline
-   (the largest "sessions due by a day ÷ weeks to that day"), in total and per track. min7 / min21 / minWeek: minutes
+   in total and per track (rates[""] = the maturita). need: the slowest rate at which the forecast meets every deadline
+   (the largest "sessions up to an item in plan order ÷ weeks to its deadline"), in total and per track. min7 / min21 / minWeek: minutes
    from the diary (log entries with m, from the zápis), null when no entry has minutes. null before the plan starts. */
 function planMeasured(){
   const t = todayIso();
@@ -160,12 +160,16 @@ function planMeasured(){
   const recent = PLAN_ITEMS.filter(x => planStatus(x) === 2 && (planDoneAt(x.id) || "") >= from);
   const rateOf = tr => recent.filter(x => tr == null || x.tr === tr).reduce((a, x) => a + x.s, 0) / wk;
   const left = PLAN_ITEMS.filter(x => planStatus(x) !== 2 && planItemIn(x));
+  /* the same walk as planForecast (plan order, tests take time but are never cut), so at a rate >= need nothing falls
+     under the line and below it something does. Not by deadline first: the plan interleaves tracks, so a later exam's
+     items take time before the maturita's last ones (a deadline-first sum said 9,3 while 9,5 still missed 21. 2.) */
   const needOf = tr => {
-    const its = left.filter(x => tr == null || x.tr === tr).map(x => ({s:x.s, d:planDeadline(x, ends)})).sort((a, b) => a.d.localeCompare(b.d));
     let cum = 0, need = 0;
-    for(const it of its){
-      cum += it.s;
-      const w = (dayDiff(t, it.d) + 1) / 7;
+    for(const x of left){
+      if(tr != null && x.tr !== tr) continue;
+      cum += x.s;
+      if(isPlanTest(x)) continue;
+      const w = (dayDiff(t, planDeadline(x, ends)) + 1) / 7;
       need = Math.max(need, w > 0 ? cum / w : Infinity);
     }
     return need;

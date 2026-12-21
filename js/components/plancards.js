@@ -130,7 +130,7 @@ function renderPlanForecast(){
     ${tracks}${mins}
     <label class="fc-try">Čo ak tempo <input type="range" min="0.5" max="${hi}" step="0.5" value="${Math.max(0.5, Math.min(hi, Math.round(r0 * 2) / 2))}" data-in="fc-rate" aria-label="Tempo za týždeň"> <b id="fcRateV">${calNum(r0)}</b>/týž.</label>
     <div id="fcCut">${fcCutHtml(m, r0)}</div>
-    ${foldTxt("Tempo = sedenia hotových položiek za posledných " + m.days + " dní, na týždeň.", `Položka je hotová od „ide to“ (opakovanie zapísané v poznámkach, test s bodmi) a ráta sa deň, keď sa to stalo. Potrebné tempo = čo zostáva v rozsahu (${calNum(m.left)} ${skSed(m.left)}) ÷ týždne do posledného týždňa nových tém (${fmtD(m.ends[""])}). Plán je zoradený podľa bodov za hodinu, takže pod čiarou sú témy, ktoré na teste dajú najmenej.`, "muted pp-hint")}`;
+    ${foldTxt("Tempo = sedenia hotových položiek za posledných " + m.days + " dní, na týždeň.", `Položka je hotová od „ide to“ (opakovanie zapísané v poznámkach, test s bodmi) a ráta sa deň, keď sa to stalo. Potrebné tempo = najpomalšie tempo, pri ktorom predpoveď v poradí plánu stihne všetko v rozsahu (${calNum(m.left)} ${skSed(m.left)}) do posledného týždňa nových tém (${fmtD(m.ends[""])}); posuvník nastavený naň teda nič nepošle pod čiaru. Plán je zoradený podľa bodov za hodinu, takže pod čiarou sú témy, ktoré na teste dajú najmenej.`, "muted pp-hint")}`;
 }
 /* the forecast at a rate: when the new material would be done, and what falls under the line */
 function fcCutHtml(m, rate){
