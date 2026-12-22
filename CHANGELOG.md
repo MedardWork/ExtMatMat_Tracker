@@ -2,6 +2,16 @@
 
 Zmeny v aplikácii Maturita z matematiky, najnovšie navrchu.
 
+## 2.5.0 (2026-12-22)
+
+Uvidíš, ako si sa posunul, a ľahšie sa vrátiš tam, kde si bol.
+
+- **Pokrok:** nová karta s grafmi za obdobie, ktoré si vyberieš: čas učenia, úrovne tém, testy aj odhad bodov.
+- **Kedy je téma v pláne:** hore na stránke témy vidíš jej dni, počet sedení, stav aj opakovanie. Klik na deň otvorí kalendár.
+- **Šípky späť a dopredu:** vľavo hore prejdeš stránky presne v poradí, ako si ich otváral. Na Macu aj cez ⌘[ a ⌘].
+- **Potrebné tempo sedí s predpoveďou:** obe teraz počítajú témy v poradí plánu, takže si už neprotirečia.
+- **Horná lišta** sa zmestí aj do užšieho okna, nič už netreba posúvať do strany.
+
 ## 2.4.0 (2026-12-17)
 
 Plán sa mení ľahšie a kalendár ukáže celý tvoj deň.
