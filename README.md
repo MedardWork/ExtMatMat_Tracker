@@ -361,6 +361,7 @@ js/data/subtopics.js               SUBS: the subtopics of every topic
 js/data/ec.js                      every task of the past external-part tests mapped to subtopics; EC_NEEDS
 js/data/descriptions.js            "O čom to je" text and a typical task per topic
 js/data/theory/index.js            which topics have theory
+js/data/dkterms.js                 Danish terms shown above the theory of the Danish topics
 js/data/theory/<id>.js             one topic's theory; loaded when its Teória tab opens
 js/utils.js                        escaping, dates, Slovak plurals, plain-text snippets
 js/markdown.js                     Markdown + math → HTML (escapes everything first)

@@ -1,6 +1,6 @@
 # Working on this repository
 
-A tracker for preparing for the Slovak external maths maturita (plus Danish Matematik A): 128 topics with theory, interactive
+A tracker for preparing for the Slovak external maths maturita (plus Danish Matematik A): 130 topics with theory, interactive
 tools, a study plan and a diary. Plain `<script>` tags sharing one global scope, **no build step**; the page must keep working
 from `file://`, from `server/main.js` (Docker, the desktop app) and on GitHub Pages.
 

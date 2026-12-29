@@ -1,6 +1,6 @@
 # Writing theory and tools
 
-All 128 topics have theory and every tool is written. This file is for improving them and for adding a topic or a tool.
+All 130 topics have theory and every tool is written. This file is for improving them and for adding a topic or a tool.
 README.md (*Theory and tools*) has the first steps; block types are listed at the top of `js/theory.js`, the graph tool's options
 at the top of `js/tools/graf.js`, the engine at the top of `js/tools/core.js`.
 
@@ -31,6 +31,12 @@ at the top of `js/tools/graf.js`, the engine at the top of `js/tools/core.js`.
 The read-through of 2026-11-16 left out a18–a37 and b6–b30; those are only machine-checked.
 The Danish topics were compared with the stx Matematik A curriculum of 2024 (UVM's guidance of November 2025) on 2026-12-03: nothing
 in its core content is missing. That added c43, c44, c14 "y′ = f(x)", c30 "Estimating p" and c42 "Proofs named in the curriculum".
+On 2026-12-29 they were compared with the exam itself (the same guidance and the ministry's sample tasks of December 2025, uvm.dk). Facts to
+keep: 5 hours = part 1, 3 h with only the clean formula booklet + part 2, 2 h with all aids; **not in the written exam**: descriptive
+statistics, estimating p, hypothesis tests, numerical solutions of differential equations (part 2), solving by separation by hand.
+That added c45 and c46 (exam-style tasks: text in Danish, solution in English, texts and numbers our own), the by-hand subtopics of c41,
+two proof subtopics in c42, the sample tasks' missing types in c3–c33, and the Danish terms: `DK_TERMS` in js/data/dkterms.js, folded
+above the theory of every `c…` topic (a new Danish topic needs an entry). Not seen: the A-level probability sample tasks (B level used).
 A picture left out because a tool lacks an option gets a `/* TOOL-TODO: … */` line in its theory file (none now).
 
 ## Things that bite in theory
