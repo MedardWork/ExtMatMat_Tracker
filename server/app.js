@@ -22,7 +22,7 @@ const TYPES = {
 
 /* the relay the page may send a locked copy of the progress to ("Poslať do telefónu"); the same address as RELAY_URL in
    js/data/relay.js (dev/logic/transfer.test.js compares them), "" = none */
-const RELAY = "";
+const RELAY = "https://maturita-prenos.mistykatsi.workers.dev";
 /* everything else comes from here; the inline bits are the theme script and KaTeX's styles */
 const csp = relay => `default-src 'self'; connect-src 'self'${relay ? " " + relay : ""}; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'`;
 
