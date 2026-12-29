@@ -1,0 +1,19 @@
+{
+  "format": "maturita-plan-1",
+  "start": "2027-01-04",
+  "exam": "2027-02-05",
+  "weeks": [
+    {"from": "2027-01-04", "to": "2027-01-10", "capacity": 5, "items": [{"id": "a5", "sessions": 2}, {"id": "a6", "sessions": 2}, {"id": "a7", "sessions": 1}]},
+    {"from": "2027-01-11", "to": "2027-01-17", "capacity": 5, "items": [{"id": "a8", "sessions": 3}, {"id": "a9", "sessions": 2}, {"id": "a10", "sessions": 1}]},
+    {"from": "2027-01-18", "to": "2027-01-24", "capacity": 5, "items": [{"id": "a12", "sessions": 6}, {"id": "opak:a5", "sessions": 0.5, "name": "Opakovanie a5"}]},
+    {"from": "2027-01-25", "to": "2027-01-31", "capacity": 5, "items": [{"id": "a13", "sessions": 2}, {"id": "t1", "sessions": 1}, {"id": "opak:a6", "sessions": 0.5}]}
+  ],
+  "tests": [{"id": "t1", "date": "2027-01-30", "name": "Test 1", "year": "2025"}],
+  "weekdays": {"Po": "skola", "Ut": "skola", "St": "skola", "Št": "skola", "Pi": "skola", "So": "vikend", "Ne": "vikend"},
+  "reserve_days": ["vikend"],
+  "days": {
+    "skola": {"name": "Školský deň", "slots": [["08:00", "14:00", "school", "Škola"], ["15:30", "16:15", "math", "Blok 1"], ["16:15", "16:30", "break", ""], ["16:30", "17:15", "math", "Blok 2"]]},
+    "vikend": {"name": "Víkend", "slots": [["10:00", "10:45", "flex", "Rezerva"], ["11:00", "20:00", "free", "Voľno"]]},
+    "test": {"name": "Test", "slots": [["08:00", "10:30", "test", "Test na čas"], ["11:00", "12:00", "math", "Rozbor"]]}
+  }
+}

@@ -142,6 +142,8 @@ action("import-file", () => {
   input.onchange = async () => { if(input.files[0]) importText(await input.files[0].text()); };
   input.click();
 });
+/* a save of this app: v2 and later carry their version, v1 was {topic id: level} */
+const isBackup = o => isObj(o) && !o.format && (o.v != null ? o.v >= 2 && o.v <= STATE_V : Object.keys(o).some(id => BY_ID[id]));
 function importText(txt){
   /* a zápis from an old session (js/zapis.js) is added to the progress, after a preview */
   const zs = zapisFromText(txt);
@@ -157,8 +159,9 @@ function importText(txt){
     toast("Toto je plán, nie celý postup. Skontroluj zmeny v karte Plán a potvrď ich.");
     return;
   }
-  /* something else with a format of its own is not a backup: never let it replace the progress */
-  if(isObj(data) && data.format){ toast("Tento text nie je záloha postupu, nič som nezmenil."); return; }
+  /* an unreadable text (a cut-off answer, an empty box) or anything else that is no backup never replaces the progress */
+  if(!data){ toast("Text sa nedal prečítať, nič som nezmenil. Skontroluj, či je celý."); return; }
+  if(!isBackup(data)){ toast("Tento text nie je záloha postupu, nič som nezmenil."); return; }
   try{
     state = migrate(data);
     newEpoch();   /* the import replaces what other open tabs hold */
