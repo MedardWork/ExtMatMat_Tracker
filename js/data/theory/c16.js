@@ -57,6 +57,7 @@ THEORY.c16 = {
      ["For h = 0,1.", R`0{,}29 \cdot 0{,}1 \approx 0{,}03`]
    ],
    res:R`About $0{,}03$, five times smaller than with $h = 0{,}5$.`, ans:[0.03]},
+  {tip:"Euler's method belongs to the curriculum and can come up at the oral exam, but the written exam does not ask for numerical solutions in part 2, and the formula booklet does not contain the method. Learn the step formula by heart.", label:"What the exam asks"},
   {warn:R`A smaller step only helps if you still reach the same $x$: with $h = 0{,}1$ you need 20 steps to get from 0 to 2, not 4.`}
 ]
 

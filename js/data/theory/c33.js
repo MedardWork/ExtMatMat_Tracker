@@ -37,6 +37,18 @@ THEORY.c33 = {
    goal:P => Math.abs(Math.abs(P.A) - 2) < 1e-6 && Math.abs(P.d - 3) < 1e-6 && Math.abs(P.w - 1) < 1e-6,
    cfg:{fns:["A*sin(w*x + f) + d"], params:{A:{v:1, min:-3, max:3, step:.5, color:"a"}, w:{v:2, min:.5, max:3, step:.25, color:"b"}, f:{v:0, min:-3, max:3, step:.25, color:"c", lock:true}, d:{v:0, min:-2, max:4, step:.5, color:"d"}},
      view:[-7, 7, 7, -4]}},
+  {ex:R`$f(x) = 3\sin(2x) + 5$. For which values of $k$ does the equation $f(x) = k$ have no solutions?`,
+   steps:[
+     ["Largest and smallest value.", R`5 + 3 = 8 \qquad 5 - 3 = 2`],
+     ["Between them (ends included) the graph is met, outside never.", R`k < 2 \vee k > 8`]
+   ],
+   opts:[
+     R`$k < 2$ or $k > 8$`,
+     R`$2 \leq k \leq 8$`,
+     R`$k < -3$ or $k > 3$`,
+     R`$k > 5$`
+   ],
+   res:R`For $k < 2$ and for $k > 8$.`},
   {warn:R`The period is $\frac{2\pi}{\omega}$, not $\omega$, and with a period of 12 months $\omega = \frac{2\pi}{12} \approx 0{,}524$. Use radians in CAS.`}
 ],
 
@@ -69,6 +81,13 @@ THEORY.c33 = {
      R`$L(t) = 12{,}25\sin(0{,}0172\,t + \varphi) + 5{,}25$`
    ],
    res:R`$L(t) = 5{,}25\sin(0{,}0172\,t + \varphi) + 12{,}25$; $\varphi$ places the longest day at about day 172 (21 June).`},
+  {ex:R`The water level in a harbour is $h(t) = 1{,}5\sin(0{,}5t) + 4$ metres, $t$ hours after midnight. How fast does the level change at $t = 0$, and what does the sign mean?`,
+   steps:[
+     ["Differentiate (chain rule).", R`h'(t) = 1{,}5 \cdot 0{,}5\cos(0{,}5t) = 0{,}75\cos(0{,}5t)`],
+     [R`At $t = 0$.`, R`h'(0) = 0{,}75`]
+   ],
+   ans:[0.75],
+   res:"0,75 metres per hour. It is positive, so at midnight the water is rising."},
   {warn:R`A sinusoidal regression needs a reasonable starting guess in some CAS programs; if the result looks wild (period far too short), give your estimates from the data as a start.`}
 ]
 

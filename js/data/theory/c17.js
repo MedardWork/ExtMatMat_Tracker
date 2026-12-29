@@ -68,6 +68,7 @@ THEORY.c17 = {
    hint:"Put A on the line, for example A = [0; 1] or [1; 2].",
    goal:(P, st) => !!S(st) && Math.abs(S(st).y0 - S(st).x0 - 1) < 1e-6,
    cfg:{f:"y - x", en:true, start:[0, 2]}},
+  {tip:"In the written exam you read a slope field and sketch a solution curve on it by hand, usually in part 1 on a printed sheet. Drawing the field itself with a program is not required.", label:"What the exam asks"},
   {warn:R`Do not sketch a solution that turns back on itself or goes vertical: a solution of $y' = F(x, y)$ is a function of $x$, one $y$ for each $x$.`}
 ]
 

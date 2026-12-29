@@ -45,6 +45,13 @@ THEORY.c25 = {
      "$X = (1, 1, 1) + t(1, 1, 1)$"
    ],
    res:R`$X = (0, 0, 6) + t(1, 1, -2)$.`},
+  {ex:R`Do the points $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 3)$ and $D(2, 2, -6)$ lie in one plane?`,
+   steps:[
+     ["The plane through A, B, C (normal vector from the cross product).", R`6x + 3y + 2z - 6 = 0`],
+     ["Put in D.", R`6 \cdot 2 + 3 \cdot 2 + 2 \cdot (-6) - 6 = 0`]
+   ],
+   opts:["Yes, $D$ satisfies the equation of the plane $ABC$", "No, $D$ lies outside the plane $ABC$"],
+   res:"Yes: D satisfies the equation of the plane through A, B and C."},
   {warn:R`The intersection of two planes is a line, not a point: you get two equations for three unknowns, so one coordinate stays free.`}
 ],
 
@@ -68,6 +75,14 @@ THEORY.c25 = {
      ["Normals.", R`(1, 1, 1) \cdot (1, -1, 0) = 0`]
    ],
    res:R`$90^\circ$: the planes are perpendicular.`},
+  {ex:R`One side of a roof lies in the plane $x + z = 4$, the flat ceiling below it in the plane $z = 1$. Find the acute angle between the two planes, and the obtuse one.`,
+   steps:[
+     [R`Normal vectors $(1, 0, 1)$ and $(0, 0, 1)$.`, R`\cos v = \frac{|0 + 0 + 1|}{\sqrt{2} \cdot 1} = \frac{1}{\sqrt{2}}`],
+     ["Acute angle.", R`v = 45^\circ`],
+     ["The obtuse angle is its supplement.", R`180^\circ - 45^\circ = 135^\circ`]
+   ],
+   ans:[45, 135],
+   res:R`$45^\circ$ and $135^\circ$. The formula with the absolute value always gives the acute angle; whether the angle between two faces is that one or its supplement, you see from the figure.`},
   {warn:R`For the angle between a line and a plane use **sine** (with the normal vector). Using cosine gives the angle between the line and the normal, i.e. $90^\circ - v$.`}
 ],
 
@@ -98,6 +113,14 @@ THEORY.c25 = {
   {tool:"vektory3d", ask:R`The line and the point from the example. Check the distance.`,
    take:R`the tool gets $\approx 3{,}21$ and marks the closest point of the line.`,
    cfg:{typ:"priamka", en:true, on:{bod:true}}},
+  {ex:R`Show that the planes $2x - y + 2z = 3$ and $2x - y + 2z = 15$ are parallel, and find the distance between them.`,
+   steps:[
+     ["Same normal vector, different constants.", R`\vec n = (2, -1, 2) \Rightarrow \text{parallel}`],
+     ["Take any point of the first plane.", R`P(0, -3, 0):\ 0 + 3 + 0 = 3`],
+     ["Its distance to the second plane.", R`\frac{|0 + 3 + 0 - 15|}{\sqrt{4 + 1 + 4}} = \frac{12}{3} = 4`]
+   ],
+   ans:[4],
+   res:"The distance is 4."},
   {warn:R`In the point–plane formula use the equation with everything on one side ($= 0$). For $x + y + 2z = 6$ the constant is $d = -6$, not $6$.`}
 ]
 

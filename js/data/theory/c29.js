@@ -31,6 +31,7 @@ THEORY.c29 = {
    take:R`about 188 cm: 90 % are shorter, 10 % taller.`,
    goal:P => P.p === 90,
    cfg:{typ:"skupiny", en:true, p:{v:50}}},
+  {tip:"The written Matematik A exam has no tasks in descriptive statistics. The topic is taught and can be drawn at the oral exam, so when time is short, learn it after everything the written exam asks.", label:"What the exam asks"},
   {warn:R`Plot the cumulative frequency at the **right** end of each interval: by 160 cm, all of the 150–160 group is counted, not by 150 cm.`}
 ],
 

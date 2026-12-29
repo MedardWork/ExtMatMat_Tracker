@@ -4,9 +4,9 @@
 THEORY.c39 = {
   mins:15,
   brief:[
-    R`The official formula booklet (formelsamling) is allowed in the exam, also in the part without other aids.`,
+    R`The official formula booklet (formelsamling) is the **only** aid in part 1 of the written exam (3 hours). The school hands it out clean, so you cannot use a copy with your own notes.`,
     R`It contains, among other things: derivatives and integrals of the basic functions, the rules, the standard differential equations with solutions, vectors, lines, planes, the circle and sphere, statistics and probability formulas, and the regression models.`,
-    R`It does not explain when to use what, and it does not replace knowing the basics by heart.`,
+    R`It does not explain when to use what, and it does not contain Euler's method. Know the basics by heart.`,
     R`Know its layout: where each area is and in which notation.`
   ],
   subs:{
@@ -18,7 +18,8 @@ THEORY.c39 = {
     {t:"Calculus", d:"Derivatives and antiderivatives of the basic functions, the rules (sum, product, chain), tangent, volume of revolution."},
     {t:"Differential equations", d:"y′ = ky, y′ = b − ay, logistic growth, with their solutions."},
     {t:"Geometry and vectors", d:"Triangles (sine and cosine rules), vectors in 2D and 3D, dot and cross product, lines, planes, circle and sphere, distances."},
-    {t:"Statistics and probability", d:"Mean, quartiles, binomial and normal distribution, tests."}
+    {t:"Statistics and probability", d:"Mean, quartiles, K(n, r), binomial and normal distribution, the binomial test."},
+    {t:"Tables", d:"Exact and tabulated values of sin, cos and tan, a multiplication table, area and volume formulas, an index of terms (stikordsregister)."}
   ]},
   {ex:R`Which formula from the booklet do you need, and which do you know by heart? $\frac{d}{dx}\big(5e^{-0{,}2x}\big)$.`,
    steps:[
@@ -30,7 +31,7 @@ THEORY.c39 = {
 ],
 
 "Finding things fast":[
-  R`In the exam every minute counts. Get to know the booklet before the exam: read it once from start to end, mark (if allowed) the pages you use most, and practise old tasks with it in your hand.`,
+  R`In the exam every minute counts. Get to know the booklet before the exam: read it once from start to end, mark the pages you use most in your own practice copy (the one at the exam is clean), and practise tasks with it in your hand. The current edition for the 2024 curriculum is on the ministry's site, uvm.dk.`,
   {steps:[
     {t:"Before", d:"Read the table of contents and the section headings; know which part holds vectors, which calculus, which statistics."},
     {t:"While practising", d:"Each time you look something up, note the page. After a few weeks the common pages are familiar."},

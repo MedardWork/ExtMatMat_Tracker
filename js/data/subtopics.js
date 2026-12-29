@@ -150,8 +150,10 @@ c37: ["Solving equations in CAS", "Differentiating and integrating in CAS", "Gra
 c38: ["Spreadsheets", "Importing data into CAS"],
 c39: ["What's in the formula booklet", "Finding things fast"],
 c40: ["Decimal comma and notation", "Task wording — „bestem“, „aflæs“, „vis“"],
-c41: ["Differentiation by hand", "Equations by hand", "Simple integrals by hand"],
-c42: ["Choosing and learning the proofs", "Proofs named in the curriculum", "Presenting a proof orally"],
+c41: ["How part 1 works", "Differentiation by hand", "Equations by hand", "Simple integrals by hand", "Algebra and functions by hand", "Geometry and vectors by hand", "Differential equations and probability by hand"],
+c42: ["Choosing and learning the proofs", "Proofs named in the curriculum", "Proofs in calculus", "Proofs in functions and vectors", "Presenting a proof orally"],
 c43: ["Reading a piecewise rule", "Graphs and continuity", "Piecewise models"],
-c44: ["How calculus came about", "Probability and statistics through history", "Danish mathematicians", "History at the oral exam"]
+c44: ["How calculus came about", "Probability and statistics through history", "Danish mathematicians", "History at the oral exam"],
+c45: ["Short questions (opgave 1)", "Functions and derivatives", "Integrals and differential equations", "Vectors, space and triangles", "Probability"],
+c46: ["How part 2 works", "Models and regression", "Functions and optimisation", "Integrals and volumes", "Space and plane", "Differential equations and probability"]
 };

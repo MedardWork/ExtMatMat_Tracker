@@ -110,6 +110,21 @@ THEORY.c13 = {
   {tool:"smerpole", ask:R`$y' = x - y$ through $A = [0, 1]$. The slope at $A$ is printed: compare it with the example.`,
    take:R`the slope at $A$ is $-1$, the tangent from the example.`,
    cfg:{f:"x - y", en:true, start:[0, 1], fixed:true}},
+  {def:"Line element (linjeelement)", tex:R`(\va{x_0},\ \vb{y_0};\ y') \qquad y' = F(\va{x_0}, \vb{y_0})`,
+   note:"A point of the solution curve together with the slope there. „Bestem linjeelementet i P“ asks for exactly this."},
+  {ex:R`A solution of $y' = a \cdot y + x$ has the line element $(1, 4;\ 9)$. Find $a$.`,
+   steps:[
+     [R`Put $x = 1$, $y = 4$, $y' = 9$ into the equation.`, R`9 = 4a + 1 \iff a = 2`]
+   ],
+   ans:[2],
+   res:R`$a = 2$.`},
+  {ex:R`$y' = y^2 - 6$. For which values of $y$ do the solution curves have slope 10?`,
+   steps:[
+     ["Set the right side equal to 10.", R`y^2 - 6 = 10 \iff y^2 = 16`],
+     ["Both signs.", R`y = 4 \vee y = -4`]
+   ],
+   ans:[4, -4],
+   res:R`For $y = 4$ and $y = -4$.`},
   {warn:R`An equilibrium is a whole horizontal line, so $F(x, y_0)$ must be 0 for **every** $x$. In $y' = x - y$ there is none: $x - y = 0$ is the line $y = x$, not a horizontal one.`}
 ]
 

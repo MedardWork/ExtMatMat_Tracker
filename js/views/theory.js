@@ -59,6 +59,7 @@ function drawTheory(ok){
     <p class="th-meta">${secs.length} ${plural(secs.length, "podtéma", "podtémy", "podtém")} · ${tools} ${plural(tools, "interaktívna ukážka", "interaktívne ukážky", "interaktívnych ukážok")}${th.mins ? ` · asi ${th.mins} minút` : ""}</p>
     <p class="th-meta th-exmeta" id="thExMeta"></p>
     ${th.brief ? `<details class="th-brief"><summary>V skratke (na zopakovanie)</summary><div class="md">${md(th.brief.map(l => "- " + l).join("\n"))}</div></details>` : ""}
+    ${DK_TERMS[id] ? `<details class="th-brief"><summary>Dánske pojmy (${DK_TERMS[id].length})</summary><dl class="th-terms">${DK_TERMS[id].map(x => `<div><dt lang="da">${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></details>` : ""}
     ${secs.map((s, i) => theorySectionHtml(id, s, i, secs.length)).join("")}`;
 
   /* highlight in the list whichever subtopic is being read */

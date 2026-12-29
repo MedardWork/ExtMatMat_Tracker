@@ -42,6 +42,21 @@ THEORY.c9 = {
   {tool:"integral", ask:R`The example: $f(x) = x^2 - 2x$ from 0 to 3. Compare the integral with the area.`,
    take:R`the integral counts the part below the axis with a minus sign; for the area, split at the zero $x = 2$.`,
    cfg:{typ:"plocha", en:true, F:"x^3/3 - x^2", a:L(0), b:L(3)}},
+  {ex:R`Areas can be given instead of a formula. Between $x = -1$ and $x = 2$ the graph of $f$ and the $x$-axis enclose a region of area 5 **above** the axis, between $x = 2$ and $x = 6$ one of area 8 **below** it. Find $\int_{-1}^{6} f(x)\,dx$.`,
+   steps:[
+     ["Above the axis the integral is the area, below it is minus the area.", R`\int_{-1}^{2} f\,dx = 5 \qquad \int_{2}^{6} f\,dx = -8`],
+     ["Add.", R`5 + (-8) = -3`]
+   ],
+   ans:[-3],
+   res:R`$-3$. The total area would be 13.`},
+  {ex:R`$f(x) = 2x + 4$. Find $k > 0$ so that the area between the graph, the $x$-axis and the lines $x = 0$ and $x = k$ is 21.`,
+   steps:[
+     ["The area as a function of k.", R`\int_0^k (2x + 4)\,dx = \left[x^2 + 4x\right]_0^k = k^2 + 4k`],
+     ["Set it equal to 21.", R`k^2 + 4k - 21 = 0 \iff (k + 7)(k - 3) = 0`],
+     [R`Only $k > 0$ counts.`, R`k = 3`]
+   ],
+   ans:[3],
+   res:R`$k = 3$.`},
   {warn:R`An area is never negative. If $f$ changes sign on $[a, b]$, find its zeros and integrate each piece separately, taking absolute values.`}
 ],
 
@@ -80,6 +95,19 @@ THEORY.c9 = {
      R`$\sqrt{x} - 1$`
    ],
    res:R`$\sqrt{x}$ (no integration needed).`},
+  {ex:R`$F$ is an antiderivative of $f$, and $f(x) \geq 0$. A table gives $F(1) = 2$, $F(4) = 9$, $f(1) = 3$ and $f(4) = 1$. Find the area under the graph of $f$ from $x = 1$ to $x = 4$.`,
+   steps:[
+     ["Only the values of F are needed.", R`\int_1^4 f(x)\,dx = F(4) - F(1) = 9 - 2 = 7`]
+   ],
+   ans:[7],
+   res:"The area is 7. The values of f are in the table to tempt you."},
+  {ex:R`The **mean value** of $f$ on $[a, b]$ is $\frac{1}{b - a}\int_a^b f(x)\,dx$. Find it for $f(x) = 3x^2$ on $[0, 4]$.`,
+   steps:[
+     ["Integral.", R`\int_0^4 3x^2\,dx = \left[x^3\right]_0^4 = 64`],
+     ["Divide by the length of the interval.", R`\frac{64}{4} = 16`]
+   ],
+   ans:[16],
+   res:R`16: a rectangle of height 16 over $[0, 4]$ has the same area as the region under the graph.`},
   {warn:R`In $\int_a^x f(t)\,dt$ the letter $t$ is only a dummy variable; the result is a function of $x$. Do not mix the two inside one formula.`}
 ]
 

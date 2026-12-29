@@ -79,6 +79,18 @@ THEORY.c6 = {
      "Maximum $[-1, -e]$"
    ],
    res:R`Local (and global) maximum $\left[1, \frac{1}{e}\right]$.`},
+  {ex:R`The sign chart of $f'$: $f'(x) > 0$ for $x < -2$, $f'(-2) = 0$, $f'(x) < 0$ for $-2 < x < 1$, $f'(1) = 0$, $f'(x) > 0$ for $x > 1$. Which description fits the graph of $f$?`,
+   steps:[
+     ["Plus then minus at −2: rising, then falling.", R`x = -2:\ \text{local maximum}`],
+     ["Minus then plus at 1: falling, then rising.", R`x = 1:\ \text{local minimum}`]
+   ],
+   opts:[
+     "A local maximum at $x = -2$ and a local minimum at $x = 1$",
+     "A local minimum at $x = -2$ and a local maximum at $x = 1$",
+     "Zeros at $x = -2$ and $x = 1$",
+     "A local maximum at $x = -2$ and no extremum at $x = 1$"
+   ],
+   res:R`Local maximum at $x = -2$, local minimum at $x = 1$. The zeros of $f'$ are not the zeros of $f$.`},
   {warn:R`A local maximum need not be the largest value overall. On a closed interval compare the local extrema with the values at the **endpoints**.`}
 ],
 
@@ -128,6 +140,14 @@ THEORY.c6 = {
    ],
    ans:[5.41926],
    res:R`$r \approx 5{,}42$ cm and $h \approx 10{,}84$ cm (height = diameter), surface about $554\ \text{cm}^2$.`},
+  {ex:R`A rectangle has two sides on the positive axes and one corner on the line $y = 8 - 2x$. Find the largest possible area.`,
+   steps:[
+     [R`Width $x$, height $8 - 2x$, for $0 < x < 4$.`, R`A(x) = x(8 - 2x) = 8x - 2x^2`],
+     ["Stationary point.", R`A'(x) = 8 - 4x = 0 \iff x = 2`],
+     ["A′ is positive before 2 and negative after, so this is a maximum.", R`A(2) = 2 \cdot 4 = 8`]
+   ],
+   ans:[8],
+   res:R`The largest area is 8, for $x = 2$.`},
   {warn:R`The function must have **one** variable. Use the condition (fixed fence length, fixed volume) to get rid of the second one before you differentiate.`}
 ]
 

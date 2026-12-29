@@ -137,8 +137,10 @@ c37:["Počítačový systém na riešenie rovníc, derivovanie, grafy a regresiu
 c38:["Práca s tabuľkou dát a jej prenesenie do CAS.","Načítaj dáta z Excelu a urob z nich regresiu."],
 c39:["Oficiálny zošit vzorcov na skúšku: vedieť, čo v ňom je a kde to rýchlo nájsť.","Nájdi vo formulári riešenie logistickej rovnice."],
 c40:["Desatinná čiarka, typické formulácie zadaní a čo presne sa od teba v odpovedi čaká.","Aký je rozdiel medzi „bestem ved beregning“ (vypočítaj) a „aflæs“ (odčítaj z grafu)?"],
-c41:["Prvá časť písomky, v ktorej sa všetko počíta ručne, s pomocou jedine formulára: derivácie, rovnice, jednoduché integrály.","Bez CAS zderivuj funkciu a urči, kde rastie a kde klesá."],
+c41:["Prvá časť písomky, v ktorej sa všetko počíta ručne, s pomocou jedine formulára: algebra, funkcie, derivácie, integrály, diferenciálne rovnice, vektory a trojuholníky.","Bez CAS zderivuj funkciu a urči, kde rastie a kde klesá."],
 c42:["Súbor dôkazov (napr. derivácia súčinu alebo vzorec pre obsah pod grafom), ktoré treba vedieť predviesť na ústnej skúške.","Dokáž, že derivácia x² je 2x."],
 c43:["Funkcia daná viacerými predpismi na rôznych intervaloch (gaffelforskrift): výpočet hodnoty, graf, spojitosť v bode zlomu a modely ako taxík, paušál alebo daň.","Taxík stojí 40 kr za prvé 2 km a potom 12 kr za km. Zapíš cenu ako funkciu a vypočítaj cenu za 10 km."],
-c44:["Dejiny matematiky ako doplnkové učivo na ústnu skúšku: vznik diferenciálneho a integrálneho počtu, pravdepodobnosti a štatistiky a dánski matematici.","Ako rozdelili Pascal a Fermat vklad prerušenej hry?"]
+c44:["Dejiny matematiky ako doplnkové učivo na ústnu skúšku: vznik diferenciálneho a integrálneho počtu, pravdepodobnosti a štatistiky a dánski matematici.","Ako rozdelili Pascal a Fermat vklad prerušenej hry?"],
+c45:["Úlohy v štýle prvej časti dánskej písomky (3 hodiny, len vzorcovník), zadané po dánsky a s riešením po anglicky: krátke otázky, funkcie, integrály, vektory, pravdepodobnosť.","Bestem monotoniforholdene for f(x) = x³ − 6x² + 9x + 1."],
+c46:["Úlohy v štýle druhej časti dánskej písomky (2 hodiny, s CAS), zadané po dánsky a s riešením po anglicky: regresia, optimalizácia, objemy, telesá v priestore, diferenciálne rovnice.","Benyt regression til at bestemme a og b v modeli f(x) = b · aˣ."]
 };

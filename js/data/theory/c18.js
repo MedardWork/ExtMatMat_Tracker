@@ -43,6 +43,18 @@ THEORY.c18 = {
      R`$y' = ky - 10\,000$`
    ],
    res:R`$y' = ky(10\,000 - y)$, a logistic equation with $M = 10\,000$.`},
+  {ex:R`Water runs out of a tank. The height $h$ of the water (in metres) decreases at a rate proportional to $\sqrt{h}$, with the constant $0{,}02$ ($t$ in minutes). Set up the equation and find the rate when $h = 2{,}25$.`,
+   steps:[
+     ["Rate of change of h; it decreases, so the sign is negative.", R`h' = -0{,}02 \cdot \sqrt{h}`],
+     [R`Put in $h = 2{,}25$.`, R`h' = -0{,}02 \cdot 1{,}5 = -0{,}03`]
+   ],
+   opts:[
+     R`$h' = -0{,}02\sqrt{h}$; the height falls by 0,03 m per minute`,
+     R`$h' = 0{,}02\sqrt{h}$; the height rises by 0,03 m per minute`,
+     R`$h' = -0{,}02h$; the height falls by 0,045 m per minute`,
+     R`$h = -0{,}02\sqrt{t}$; the height falls by 0,03 m per minute`
+   ],
+   res:R`$h' = -0{,}02\sqrt{h}$; at $h = 2{,}25$ m the height falls by 0,03 m per minute.`},
   {warn:R`"Proportional to $y$ and to $M - y$" is the product $ky(M - y)$, not the sum. And a percentage per time unit becomes a decimal: 20 % → 0,2.`}
 ],
 

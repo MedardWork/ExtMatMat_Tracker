@@ -108,6 +108,7 @@ THEORY.c15 = {
      "$y = 3 + e^{x^2}$"
    ],
    res:R`$y = 1 + 2e^{x^2}$.`},
+  {tip:"In Danish stx the method is taught, but solving by separation with pen and paper is not required: in the written exam such equations come in part 2, where CAS solves them. By hand you need the four set types of [[c14]] and checking a given solution.", label:"What the exam asks"},
   {warn:R`Determine the constant from the condition **after** integrating, never before; and when the solution has two branches (like $\pm\sqrt{\ }$), the sign of $y_0$ decides which one.`}
 ]
 

@@ -158,6 +158,8 @@ const T = [
 {id:"c39",t:"c", area:"dkVrk", n:"The official Matematik A formula booklet", dk:"Formelsamlingen"},
 {id:"c40",t:"c", area:"dkVrk", n:"Exam wording and notation — decimal comma, \"find by calculation\" vs \"read off\"", dk:"„bestem ved beregning“ vs. „aflæs“"},
 {id:"c41",t:"c", area:"dkVrk", n:"Part 1 of the written paper: 3 hours, no tools, everything by hand", dk:"Delprøve 1 uden hjælpemidler", pre:["c39"]},
+{id:"c45",t:"c", area:"dkVrk", n:"Part 1 practice: exam-style tasks in Danish, by hand", dk:"Træning til delprøve 1", pre:["c41"]},
+{id:"c46",t:"c", area:"dkVrk", n:"Part 2 practice: exam-style tasks in Danish, with CAS", dk:"Træning til delprøve 2", pre:["c37"]},
 {id:"c42",t:"c", area:"dkVrk", n:"Proofs prepared for the oral exam", dk:"Beviser til den mundtlige prøve", pre:["a9"]},
 {id:"c44",t:"c", area:"dkVrk", n:"Mathematics in history", dk:"Matematikhistoriske perspektiver", m:"Supplementary material (at least 10 % of the teaching); it can come up at the oral exam."}
 ];

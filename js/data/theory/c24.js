@@ -77,6 +77,28 @@ THEORY.c24 = {
    hint:"Go 3 along one axis from C, e.g. Q = (1, 1, 4), or use 2² + 2² + 1² = 9: Q = (3, 3, 2).",
    goal:P => Math.abs(Math.hypot(P.Q1 - 1, P.Q2 - 1, P.Q3 - 1) - 3) < 1e-9,
    cfg:{typ:"gula", en:true, C:[1, 1, 1], lock:["C1", "C2", "C3"], R:L(3), on:{bod:true}}},
+  {def:"Tangent plane of a sphere", tex:R`\vec n = \overrightarrow{CP} \qquad \text{the plane through } P \text{ with normal } \overrightarrow{CP}`,
+   note:"The radius to the point of contact is perpendicular to the tangent plane, just as with a circle and its tangent."},
+  {ex:R`The sphere $(x - 1)^2 + (y - 2)^2 + (z + 1)^2 = 9$ passes through $P(3, 3, 1)$. Find the tangent plane at $P$.`,
+   steps:[
+     ["Check that P is on the sphere.", R`2^2 + 1^2 + 2^2 = 9`],
+     [R`Normal vector from the centre $C(1, 2, -1)$ to $P$.`, R`\overrightarrow{CP} = (2, 1, 2)`],
+     ["Plane through P.", R`2(x - 3) + (y - 3) + 2(z - 1) = 0 \iff 2x + y + 2z - 11 = 0`]
+   ],
+   opts:[
+     "$2x + y + 2z - 11 = 0$",
+     "$2x + y + 2z - 9 = 0$",
+     "$3x + 3y + z - 19 = 0$",
+     "$2x + y + 2z = 0$"
+   ],
+   res:"$2x + y + 2z - 11 = 0$."},
+  {ex:R`Is the plane $2x - y + 2z + 7 = 0$ a tangent plane of the sphere with centre $C(1, 0, 0)$ and radius 3?`,
+   steps:[
+     ["Distance from the centre to the plane.", R`\frac{|2 \cdot 1 - 0 + 0 + 7|}{\sqrt{4 + 1 + 4}} = \frac{9}{3} = 3`],
+     ["Compare with the radius.", R`3 = r`]
+   ],
+   opts:["Yes, the distance equals the radius", "No, the plane cuts the sphere", "No, the plane misses the sphere"],
+   res:"Yes: the distance from the centre is 3, exactly the radius."},
   {warn:R`Signs flip in the equation: $(y + 2)^2$ means the centre has $y = -2$. And the right side is $r^2$: for $= 16$ the radius is 4, not 16.`}
 ]
 

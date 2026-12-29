@@ -47,6 +47,19 @@ THEORY.c8 = {
      "$2x^2 + 2$"
    ],
    res:R`$F(x) = x^2 + 3$.`},
+  {ex:R`$f(x) = 2x + 1$. The line $y = 5x - 1$ is a tangent to the graph of an antiderivative $F$. Find $F$.`,
+   steps:[
+     [R`The slope of $F$ is $f$, so the point of contact is where $f(x) = 5$.`, R`2x + 1 = 5 \iff x = 2`],
+     ["The point of contact lies on the line.", R`F(2) = 5 \cdot 2 - 1 = 9`],
+     [R`Find $C$ in $F(x) = x^2 + x + C$.`, R`4 + 2 + C = 9 \iff C = 3`]
+   ],
+   opts:[
+     "$F(x) = x^2 + x + 3$",
+     "$F(x) = x^2 + x - 1$",
+     "$F(x) = x^2 + x + 9$",
+     "$F(x) = 2x^2 + x - 1$"
+   ],
+   res:R`$F(x) = x^2 + x + 3$.`},
   {warn:R`Always check an antiderivative by differentiating it. That is quicker than the integration and catches most mistakes (a wrong factor, a wrong sign).`}
 ],
 

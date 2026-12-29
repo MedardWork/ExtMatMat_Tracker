@@ -42,6 +42,18 @@ THEORY.c7 = {
   {tool:"derivacia", ask:R`$f(x) = x^3 - x - 1$ from $x_0 = 1{,}5$. Compare the iterates with the example.`,
    take:R`the first step already lands close; from then on every step adds correct digits.`,
    cfg:{typ:"newton", en:true, f:"x^3 - x - 1", x0:{v:1.5}, view:[-1, 4, 3, -2], apart:false}},
+  {ex:R`Newton by hand, as in part 1: $f(3) = 2$ and $f'(3) = 4$. Start at $x_0 = 3$ and find $x_1$.`,
+   steps:[
+     ["Only the value and the slope at the start are needed.", R`x_1 = 3 - \frac{f(3)}{f'(3)} = 3 - \frac{2}{4} = 2{,}5`]
+   ],
+   res:R`$x_1 = 2{,}5$. On a graph this is where the tangent at $x_0 = 3$ meets the $x$-axis.`,
+   ans:[2.5]},
+  {ex:R`The tangent to the graph of $f$ at $x_0 = 1$ has the equation $y = -2x + 5$. Newton's method starts at $x_0 = 1$. Find $x_1$.`,
+   steps:[
+     [R`$x_1$ is the zero of the tangent.`, R`-2x + 5 = 0 \iff x = 2{,}5`]
+   ],
+   ans:[2.5],
+   res:R`$x_1 = 2{,}5$.`},
   {warn:R`Stop when two successive guesses agree to the accuracy you need, and check by substituting: $f(x_n)$ should be close to 0.`}
 ],
 

@@ -66,6 +66,14 @@ THEORY.c11 = {
      ["Evaluate.", R`\tfrac{2}{3} - \tfrac{1}{3} = \tfrac{1}{3}`]
    ],
    res:R`$A = \frac{1}{3}$.`},
+  {ex:R`The line $y = cx$ with $c > 0$ and the parabola $y = x^2$ enclose a region of area 36. Find $c$.`,
+   steps:[
+     ["Intersections.", R`x^2 = cx \iff x = 0 \vee x = c`],
+     ["Area with c as a letter.", R`\int_0^c (cx - x^2)\,dx = \left[\frac{cx^2}{2} - \frac{x^3}{3}\right]_0^c = \frac{c^3}{6}`],
+     ["Solve.", R`\frac{c^3}{6} = 36 \iff c^3 = 216 \iff c = 6`]
+   ],
+   ans:[6],
+   res:R`$c = 6$.`},
   {warn:R`When the graphs cross between the limits, $\int (f - g)\,dx$ over the whole interval subtracts one part from the other. Split at every crossing and add the absolute values.`}
 ]
 

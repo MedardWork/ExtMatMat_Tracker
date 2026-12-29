@@ -84,6 +84,7 @@ THEORY.c30 = {
    hint:"The smallest value of the critical region: P(X ≥ x) ≤ 0,05.",
    goal:P => P.x === 18,
    cfg:{typ:"test", en:true, n:L(40), p:L(.3), alfa:L(.05), x:{v:12}, strana:"prava"}},
+  {tip:"Estimating $p$ and the binomial test are not in the written Matematik A exam; they belong to the oral one. The curriculum asks for the **two-sided** test. Binomial probabilities themselves ([[c27]]) are in the written exam.", label:"What the exam asks"},
   {warn:R`The hypotheses are about the population ($p$), not about the sample. "$H_0$: 18 out of 40 buy again" is not a hypothesis; "$H_0$: $p = 0{,}3$" is.`}
 ],
 

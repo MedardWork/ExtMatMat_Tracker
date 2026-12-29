@@ -70,6 +70,14 @@ THEORY.c12 = {
      ["Integral.", R`V = \pi \int_0^2 e^x\,dx = \pi \big[e^x\big]_0^2 = \pi(e^2 - 1)`]
    ],
    res:R`$V \approx 20{,}07$.`},
+  {ex:R`The length of the graph of $f$ from $x = a$ to $x = b$ is $L = \int_a^b \sqrt{1 + f'(x)^2}\,dx$. Find the length of $f(x) = \frac{2}{3}x^{3/2}$ from 0 to 3.`,
+   steps:[
+     ["Derivative.", R`f'(x) = \sqrt{x} \qquad 1 + f'(x)^2 = 1 + x`],
+     ["Integrate.", R`L = \int_0^3 \sqrt{1 + x}\,dx = \left[\frac{2}{3}(1 + x)^{3/2}\right]_0^3`],
+     ["Evaluate.", R`\frac{2}{3}(8 - 1) = \frac{14}{3} \approx 4{,}67`]
+   ],
+   res:R`$L = \frac{14}{3} \approx 4{,}67$. Most lengths need CAS; the formula stays the same.`,
+   ans:[4.66666667]},
   {warn:R`For a hollow solid, $\pi\int (f - g)^2\,dx$ is wrong: subtract the squares, $\pi\int (f^2 - g^2)\,dx$. And check the units: lengths in cm give the volume in cm³.`}
 ]
 

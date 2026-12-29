@@ -115,6 +115,13 @@ THEORY.c3 = {
      "$e^{-x^2} - 2x$"
    ],
    res:R`$f'(x) = (1 - 2x^2)e^{-x^2}$.`},
+  {ex:R`In part 1 a composite function may be given only by a table. $f(1) = 4$, $f(2) = 7$, $f(3) = 1$ and $g(1) = 3$, $g(2) = 1$, $g(3) = 2$. Find $f(g(2))$ and $g(f(3))$.`,
+   steps:[
+     ["Work from the inside out.", R`g(2) = 1 \Rightarrow f(g(2)) = f(1) = 4`],
+     ["The other order is a different function.", R`f(3) = 1 \Rightarrow g(f(3)) = g(1) = 3`]
+   ],
+   ans:[4, 3], ord:true,
+   res:R`$f(g(2)) = 4$ and $g(f(3)) = 3$.`},
   {warn:R`Do not forget the inner derivative: $(e^{2x})' = 2e^{2x}$, not $e^{2x}$; $\big((3x + 1)^4\big)' = 12(3x + 1)^3$, not $4(3x + 1)^3$.`}
 ]
 
