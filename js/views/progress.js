@@ -14,11 +14,47 @@ const progO = () => {
 };
 const progSet = (k, v) => { navMem.prog[k] = v; navSave(); };
 
+/* what the numbers are compared with, grouped by and narrowed to (phones: in a sheet) */
+function progFilters(o, P){
+  const opt = (list, cur) => list.map(([k, n]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
+  return `<div class="prog-row">
+          ${P.pFrom ? `<label><span class="prog-lbl">Porovnať</span><select data-in="prog-sel" data-k="cmp">${opt([["1", "s predchádzajúcim obdobím"], ["0", "nič"]], o.cmp ? "1" : "0")}</select></label>` : ""}
+          <label><span class="prog-lbl">Po</span><select data-in="prog-sel" data-k="grp">${opt([["auto", "automaticky"], ["d", "dňoch"], ["w", "týždňoch"], ["m", "mesiacoch"]], o.grp)}</select></label>
+          <label><span class="prog-lbl">Oblasť</span><select data-in="prog-sel" data-k="area">${opt(PROG_AREA_OPTS, o.area)}</select></label>
+          ${PLAN_TRACKS.length ? `<label><span class="prog-lbl">Skúška</span><select data-in="prog-sel" data-k="tr">${opt([["", "všetky"], ...["", ...PLAN_TRACKS].map(t => ["t:" + t, planTrackName(t)])], o.tr)}</select></label>` : ""}
+          <span class="prog-scope"><span class="prog-lbl">Rozsah</span>${ecScopeSwitch("prog")}</span>
+        </div>`;
+}
+/* phones: one part of the page at a time */
+const PROG_PANES = [["suhrn", "Súhrn"], ["plan", "Plán"], ["temy", "Témy"], ["testy", "Testy"]];
+function renderProgPhone(host){
+  const o = progO(), P = progPeriod(o), E = progEvents(), pane = PROG_PANES.some(p => p[0] === navMem.prog.pane) ? navMem.prog.pane : "suhrn";
+  const set = [o.area && PROG_AREA_OPTS.find(x => x[0] === o.area)[1], o.tr && "jedna skúška", o.grp !== "auto" && "po " + {d:"dňoch", w:"týždňoch", m:"mesiacoch"}[o.grp]].filter(Boolean);
+  host.innerHTML = `<div class="page prog phone">
+    <nav class="seg-tabs" aria-label="Časti pokroku">${PROG_PANES.map(([k, n]) => `<button data-act="prog-pane" data-k="${k}" aria-pressed="${k === pane}">${n}</button>`).join("")}</nav>
+    <div class="prog-when">
+      <label><select data-in="prog-per" aria-label="Obdobie">${PROG_PERIODS.map(([k, n]) => `<option value="${k}"${k === o.p ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      <button class="filter-btn${set.length ? " on" : ""}" data-act="prog-more" aria-haspopup="dialog">${set.length ? esc(set.join(", ")) : "Filter"}</button>
+    </div>
+    ${o.p === "custom" ? `<div class="prog-when"><label class="prog-date">od <input type="date" data-in="prog-date" data-k="from" value="${P.from}"></label><label class="prog-date">do <input type="date" data-in="prog-date" data-k="to" value="${P.to}"></label></div>` : ""}
+    <p class="prog-lab">${P.label}${P.pFrom && o.cmp ? ` · porovnané s ${fmtD(P.pFrom)} – ${fmtD(P.pTo)}` : ""}</p>
+    ${pane === "suhrn" ? progTiles(o, P, E) + progChart(o, P, E) + progHeat(P, E)
+      : pane === "plan" ? progBurn(o, P) + `<section class="card plan-pace" id="planPace"></section><section class="card" id="planForecast"></section>`
+      : pane === "temy" ? progMap(o, P) + progLevels(o, P) + progTable(o, P, E)
+      : progTests(o, P, E) + progSpeed(o, P, E) + progExamples(o, P, E)}
+    ${pane === "suhrn" ? `<div class="lv-acts"><button class="btn ghost" data-act="prog-copy">Kopírovať pre AI</button><button class="btn ghost" data-act="prog-csv">Stiahnuť CSV</button></div>` : ""}
+  </div>`;
+  if(pane === "plan"){ renderPlanPace(); renderPlanForecast(); }
+}
+action("prog-pane", el => { progSet("pane", el.dataset.k); render(); scrollTo(0, 0); });
+action("prog-more", () => openSheet(() => `<div class="prog">${progFilters(progO(), progPeriod(progO()))}</div>`, {title:"Čo sa ráta", cls:"fl", live:true}));
+onInput("prog-per", el => { progSet("p", el.value); progUi.asOf = null; render(); });
+
 VIEWS.pokrok = {
   title: () => "Pokrok",
   render(host){
+    if(isPhone()){ renderProgPhone(host); return; }
     const o = progO(), P = progPeriod(o), E = progEvents();
-    const opt = (list, cur) => list.map(([k, n]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
     host.innerHTML = `<div class="page prog">
       <header class="page-head prog-head">
         <div>
@@ -36,13 +72,7 @@ VIEWS.pokrok = {
           ${o.p === "custom" ? `<label class="prog-date">od <input type="date" data-in="prog-date" data-k="from" value="${P.from}"></label>
             <label class="prog-date">do <input type="date" data-in="prog-date" data-k="to" value="${P.to}"></label>` : ""}
         </div>
-        <div class="prog-row">
-          ${P.pFrom ? `<label><span class="prog-lbl">Porovnať</span><select data-in="prog-sel" data-k="cmp">${opt([["1", "s predchádzajúcim obdobím"], ["0", "nič"]], o.cmp ? "1" : "0")}</select></label>` : ""}
-          <label><span class="prog-lbl">Po</span><select data-in="prog-sel" data-k="grp">${opt([["auto", "automaticky"], ["d", "dňoch"], ["w", "týždňoch"], ["m", "mesiacoch"]], o.grp)}</select></label>
-          <label><span class="prog-lbl">Oblasť</span><select data-in="prog-sel" data-k="area">${opt(PROG_AREA_OPTS, o.area)}</select></label>
-          ${PLAN_TRACKS.length ? `<label><span class="prog-lbl">Skúška</span><select data-in="prog-sel" data-k="tr">${opt([["", "všetky"], ...["", ...PLAN_TRACKS].map(t => ["t:" + t, planTrackName(t)])], o.tr)}</select></label>` : ""}
-          <span class="prog-scope"><span class="prog-lbl">Rozsah</span>${ecScopeSwitch("prog")}</span>
-        </div>
+        ${progFilters(o, P)}
       </section>
       ${progTiles(o, P, E)}
       <div class="prog-two">

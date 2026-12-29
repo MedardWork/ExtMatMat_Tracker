@@ -26,7 +26,7 @@
 /* ---------- where each part of the app was left (2026-12-05) ----------
    Per device in localStorage (like the theme), not in the progress or its backups:
    cal  {pane, mode, notes}  the calendar's pane (Témy, Poznámky, Stav plánu) and view (Mesiac, Týždeň, Mriežka)
-   list {tab, filter, showOut, sortPph}  the topic list
+   list {tab, filter, showOut, sortPph, area}  the topic list (area: the block open on a phone)
    pane {topicId: "teoria" | "precvic" | "poznamky"}  the tab a topic was left on (Podtémy: no entry)
    sub  {topicId: subtopic key}  the subtopic last read in the topic's theory; Teória opens there
    deck {topicId: "subtopic key:card", last: topicId}  the card last read in the full-screen theory (phones)
@@ -62,6 +62,7 @@ const ui = {
   pendingSub: null,   /* …filed under this subtopic (set from the theory tab) */
   collapsed: new Set(),
   showOut: !!navMem.list.showOut,   /* topic list: also topics out of the chosen scope (js/ec.js) */
+  area: typeof navMem.list.area === "string" ? navMem.list.area : null,   /* phones: the one block the list shows */
   sortPph: !!navMem.list.sortPph,   /* topic list: by points per hour within a block */
   from: null,         /* {hash, label}: where the open topic was entered from (its "←" and Esc) */
   pastSub: null,      /* topic page, Úlohy z maturít: only the tasks of this subtopic */
@@ -126,7 +127,7 @@ let navRestoring = false;   /* render() is drawing a page we came back to (theor
 /* remember where things are (navMem) after a route change or a click */
 function navKeep(){
   const before = JSON.stringify(navMem), r = ui.route;
-  navMem.list = {tab:ui.tab, filter:ui.filter === "today" ? "all" : ui.filter, showOut:ui.showOut, sortPph:ui.sortPph};
+  navMem.list = {tab:ui.tab, filter:ui.filter === "today" ? "all" : ui.filter, showOut:ui.showOut, sortPph:ui.sortPph, ...(ui.area ? {area:ui.area} : {})};
   if(r.view === "kalendar"){
     navMem.cal = {pane:r.pane === "s" ? "s" : "", mode:r.mode, notes:!!r.notes};
     if(r.d) calSeen = {d:r.d, at:Date.now()};
@@ -335,7 +336,6 @@ function flashEl(el){
 /* a topic's button sets all its subtopics at once — undoable when they differed */
 action("lv", el => {
   const id = el.dataset.id, v = Number(el.dataset.v);
-  ui.openRow = null;   /* phones: the row's level buttons close once a level is chosen (js/views/topics.js) */
   if(allSubsAt(id, v)){ $$(".row.open").forEach(r => r.classList.remove("open")); return; }
   const before = setLevel(id, v);
   save();

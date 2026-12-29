@@ -42,14 +42,7 @@
   .ec-scope{display:flex;flex-wrap:nowrap;width:100%;border-radius:8px}
   .ec-opt{flex:1;padding:0 4px;min-height:40px;text-align:center}
 
-  /* ---------- Prehľad: today first ---------- */
-  .overview .page-head{display:none}
-  .overview .ov-grid{gap:12px;grid-template-columns:minmax(0,1fr)}
-  .overview .ov-main{display:contents}
-  .overview .ov-grid > *, .overview .ov-main > *, .overview .ov-side > *{margin:0}
-  .overview .welcome{margin-bottom:12px}
-  .plan-today{order:1} .gauge{order:2} .overview .next{order:3} .overview .plan-pace{order:4} .overview .tests-card{order:5} .overview .clock{order:6}
-  .overview .card, .overview .next{padding:14px}
+  /* ---------- the estimate (Prehľad on phones is Dnes, css/phone.css) ---------- */
   .gauge-h span{display:none}
   .readout{margin-top:10px}
 
@@ -61,11 +54,6 @@
   .topics .ec-line .muted{line-height:1.9}
   .list-tools{top:calc(var(--top) - 54px);margin-top:4px;padding-bottom:6px;transition:top .2s ease}
   .list-tools .search{height:42px}
-  .filters{margin-top:10px}
-  .filters .desc-all{display:none}
-  .area-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:14px;margin:0 -14px;padding:0 14px}
-  .area-jump > span{display:none}
-  .area-jump button{flex:0 0 auto;min-height:36px;font-size:13px}
   .area{margin-top:14px;scroll-margin-top:calc(var(--bar-h) + 56px)}
   .area-head h3{font-size:17px}
   .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:10px 0 10px 10px;scroll-margin-top:calc(var(--bar-h) + 64px)}
@@ -80,15 +68,8 @@
     font:600 12px/1 var(--sans);padding:8px 10px;
   }
   .row-lv::after{content:"▾";font-size:9px;opacity:.8}
-  .row.open .row-lv::after{content:"▴"}
   .row-lv::before{content:"";position:absolute;inset:-9px -6px -9px -12px}   /* a finger's worth around the pill */
   .row .desc-toggle, .row .row-side{display:none}
-  .row.open .desc-toggle{display:block;font-size:13px;padding:10px 0}
-  .row.open .row-side{display:flex;flex-wrap:wrap;grid-column:1/-1;grid-row:2;margin-top:8px;gap:8px}
-  .row.open .row-side .seg{flex:1 1 100%}
-  .row.open .row-side .seg button{min-height:46px;font-size:12px}
-  .row.open .note-btn{flex:1;font-size:13px;padding:13px 9px;text-align:center}
-  .row.open .rel-btn{border-color:var(--rule);background:var(--panel);min-width:46px;min-height:42px;color:var(--ink-soft)}
 
   /* ---------- topic page ---------- */
   .page.topic{padding-top:6px}
@@ -220,13 +201,6 @@
   /* ---------- Pokrok ---------- */
   .prog .page-head .sub{font-size:13px}
   .prog-ctl{padding:12px 14px}
-  .prog-row:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -14px;padding:0 14px}
-  .prog-row:first-child > *{flex:0 0 auto}
-  .prog-row:first-child > .prog-lbl{display:none}
-  .prog-row:nth-child(2){display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
-  .prog-row:nth-child(2) label, .prog-scope{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0}
-  .prog-row select{width:100%;min-height:42px;text-overflow:ellipsis}
-  .prog-scope{grid-column:1/-1}
   .prog-tiles{grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
   .prog-tile{padding:9px 10px}
   .prog-tile .prog-spark{width:44px}

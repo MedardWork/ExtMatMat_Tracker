@@ -35,7 +35,8 @@ VIEWS.temy = {
       </details>
       <div class="list-tools">
         <input class="search" type="search" data-in="list-search" value="${esc(ui.query)}"
-          placeholder="Hľadať tému, popis alebo text v poznámkach…" aria-label="Hľadať v zozname">
+          placeholder="${isPhone() ? "Hľadať v témach…" : "Hľadať tému, popis alebo text v poznámkach…"}" aria-label="Hľadať v zozname">
+        <button class="filter-btn" id="filterBtn" data-act="filter-sheet" aria-haspopup="dialog"></button>
         <div class="filters" id="filters"></div>
       </div>
       <div class="area-jump" id="areaJump"></div>
@@ -55,7 +56,7 @@ function renderTabs(){
     return `<a class="tab" role="tab" href="#/temy/${t.k}" aria-selected="${ui.tab === t.k}">
       ${t.label}<span class="count" title="ešte nie na perfektne">${left}</span></a>`;
   }).join("");
-  $("#intro").innerHTML = foldFirst(TABS.find(t => t.k === ui.tab).intro) + (ui.tab === "a" ? scopeLine() : "");
+  $("#intro").innerHTML = isPhone() ? "" : foldFirst(TABS.find(t => t.k === ui.tab).intro) + (ui.tab === "a" ? scopeLine() : "");
 }
 
 /* the scope switch over the Slovak list (js/ec.js) */
@@ -72,10 +73,13 @@ function areaItems(key){
   const l = T.filter(x => tabOf(x) === ui.tab && x.area === key && (ui.tab !== "a" || ui.showOut || topicIn(x.id)));
   return ui.sortPph && ui.tab === "a" ? l.map(x => [x, ecTopicIn(x.id).pph]).sort((a, b) => b[1] - a[1]).map(a => a[0]) : l;
 }
-action("ec-show-out", () => { ui.showOut = !ui.showOut; VIEWS.temy.refresh(); });
-action("ec-sort", () => { ui.sortPph = !ui.sortPph; VIEWS.temy.refresh(); });
+action("ec-show-out", () => { ui.showOut = !ui.showOut; VIEWS.temy.refresh(); sheetRefresh(); });
+action("ec-sort", () => { ui.sortPph = !ui.sortPph; VIEWS.temy.refresh(); sheetRefresh(); });
 
 function renderFilters(){
+  const F0 = FILTERS.find(F => F.f === ui.filter);
+  $("#filterBtn").innerHTML = ui.filter === "all" ? "Filter" : `${F0.label} <b>×</b>`;
+  $("#filterBtn").classList.toggle("on", ui.filter !== "all");
   const items = listItems();
   $("#filters").innerHTML = FILTERS.map(F => {
     const n = items.filter(F.test).length;
@@ -141,15 +145,14 @@ function rowHtml(x){
     ? `<a class="note-btn has" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}" title="${notes.length} ${skNotes(notes.length)}">✎ ${notes.length}</a>`
     : `<a class="note-btn" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}" data-new="1" title="Otvorí tému s novou poznámkou">+ Poznámka</a>`;
 
-  const open = ui.openRow === x.id;   /* phones: level buttons, description and the rest of the row (css/mobile.css) */
-  return `<div class="row s${v}${x.t === "a" && !topicIn(x.id) ? " ec-out" : ""}${open ? " open" : ""}" id="row-${x.id}">
+  return `<div class="row s${v}${x.t === "a" && !topicIn(x.id) ? " ec-out" : ""}" id="row-${x.id}">
     <div class="row-main">
       <a class="row-name" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}">${gluedArrow(x.n)}</a>
       ${descHtml}
       <div class="row-meta">${meta}</div>
       ${preview}
     </div>
-    <button class="row-lv lv-pill l${v}" data-act="row-open" data-id="${x.id}" aria-expanded="${open}" aria-label="Úroveň: ${LV[v].label}. Zmeniť úroveň, popis, poznámka">${LV[v].label}</button>
+    <button class="row-lv lv-pill l${v}" data-act="lv-sheet" data-id="${x.id}" aria-haspopup="dialog" aria-label="Úroveň: ${LV[v].label}. Zmeniť úroveň, popis, poznámka">${LV[v].label}</button>
     <div class="row-side">
       ${levelSeg(x.id)}
       ${noteBtn}
@@ -162,19 +165,22 @@ function renderList(){
   const host = $("#list");
   const areas = areasOf(ui.tab);
   let html = "", shown = 0, jump = "";
+  /* phones: one block at a time, chosen by the tabs above; a search or a filter looks through all of them */
+  const one = isPhone() && !ui.query && ui.filter === "all" && ui.tab !== "x" ? phoneArea(areas) : null;
 
   for(const key in areas){
     const all = areaItems(key);
     const items = all.filter(passes);
     if(!items.length) continue;
     shown += items.length;
+    if(one){ jump += areaTab(key, areas[key].name, all, key === one); if(key !== one) continue; }
 
     const done = all.filter(x => lv(x.id) === 4).length;   /* in a narrowed scope: done in that scope */
     const badge = ui.tab === "x" ? `${all.length} ${skPieces(all.length)} mimo odhadu`
       : ui.tab === "c" ? `<b>${done}</b> / ${all.length} perfektne`
       : `<b>${AREAS[key].w}</b> úloh v teste · ${done} / ${all.length} perfektne`;
     const name = areas[key].name;
-    jump += `<button data-act="jump" data-to="area-${key}">${esc(name.split(/[,—]/)[0].trim())}<span>${items.length}</span></button>`;
+    if(!one) jump += `<button data-act="jump" data-to="area-${key}">${esc(name.split(/[,—]/)[0].trim())}<span>${items.length}</span></button>`;
 
     html += `<section class="area" id="area-${key}"><div class="area-head">
       <h3>${name}</h3><div class="area-weight">${badge}</div></div>`;
@@ -184,7 +190,9 @@ function renderList(){
   if(!shown && ui.tab === "x" && !itemsOf("x").length) html = `<p class="empty">Nič tu nie je. Tému sem presunieš tlačidlom ⊘ v jej riadku alebo v okne témy.</p>`;
   else if(!shown) html = `<p class="empty">Pri tomto filtri tu nič nie je.${ui.query || ui.filter !== "all" ? ` <button class="linkish" data-act="clear-filters">Zrušiť filter a hľadanie</button>` : ""}</p>`;
   host.innerHTML = html;
-  $("#areaJump").innerHTML = shown > 6 ? `<span>Skok na:</span>${jump}` : "";
+  $("#areaJump").classList.toggle("one", !!one);
+  if(one){ $("#areaJump").innerHTML = jump; const c = $("#areaJump [aria-pressed=true]"); if(c) c.parentElement.scrollLeft = c.offsetLeft - 60; }
+  else $("#areaJump").innerHTML = shown > 6 ? `<span>Skok na:</span>${jump}` : "";
 }
 
 function relBtn(x){
@@ -194,16 +202,36 @@ function relBtn(x){
 }
 
 /* ---------- actions ---------- */
-/* phones: a row shows its level as one button; it opens the five levels and the row's other controls */
-action("row-open", el => {
-  const id = el.dataset.id;
-  ui.openRow = ui.openRow === id ? null : id;
-  $$("#list .row").forEach(r => {
-    const on = r.id === "row-" + ui.openRow, b = $(".row-lv", r);
-    r.classList.toggle("open", on);
-    if(b) b.setAttribute("aria-expanded", on);
-  });
+/* phones: the block shown, and its tab with how its topics are doing */
+function phoneArea(areas){
+  const keys = Object.keys(areas).filter(k => areaItems(k).length);
+  const last = ui.lastTopic && BY_ID[ui.lastTopic];
+  if(!keys.includes(ui.area)) ui.area = last && keys.includes(last.area) ? last.area : keys[0];
+  return ui.area;
+}
+function areaTab(key, name, all, on){
+  const n = [0, 0, 0, 0, 0];
+  all.forEach(x => n[lv(x.id)]++);
+  return `<button data-act="area-pick" data-k="${key}" aria-pressed="${on}"><b>${esc(name.split(/[,—]/)[0].trim())}</b><i>${[4, 3, 2, 1, 0].map(v => n[v] ? `<u class="l${v}" style="flex-grow:${n[v]}"></u>` : "").join("")}</i><span>${all.length - n[4]} z ${all.length}</span></button>`;
+}
+action("area-pick", el => { ui.area = el.dataset.k; renderList(); scrollTo(0, 0); });
+/* a sideways swipe on the list (js/mobile.js): the next or previous block */
+function areaStep(dir){
+  const keys = Object.keys(areasOf(ui.tab)).filter(k => areaItems(k).length), i = keys.indexOf(ui.area) + dir;
+  if(!keys[i]) return;
+  ui.area = keys[i]; navKeep(); renderList(); scrollTo(0, 0);
+}
+action("filter-sheet", () => {
+  if(ui.filter !== "all"){ ui.filter = "all"; renderFilters(); renderList(); return; }
+  openSheet(() => `<div class="fl-list">${FILTERS.slice(1).map(F => {
+      const n = listItems().filter(F.test).length;
+      return `<button data-act="filter-pick" data-f="${F.f}"${n ? "" : " disabled"}>${F.label}<span>${n}</span></button>`;
+    }).join("")}</div>
+    ${ui.tab === "a" ? `<h3>Rozsah</h3>${scopeLine()}` : ""}
+    <h3>Čo znamenajú úrovne</h3><div class="levels-key">${LV.map(l => `<div style="border-top-color:${LV_COLOR[l.k]}"><b>${l.label}</b>${l.desc}</div>`).join("")}</div>`,
+  {title:"Filter a rozsah", cls:"fl", live:true});
 });
+action("filter-pick", el => { ui.filter = el.dataset.f; closeSheet(); renderFilters(); renderList(); });
 onInput("list-search", el => { ui.query = el.value.trim(); renderList(); });
 
 action("filter", el => { ui.filter = el.dataset.f; renderFilters(); renderList(); });

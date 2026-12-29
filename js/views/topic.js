@@ -174,7 +174,14 @@ function drawTHead(){
     ${topicPlanHtml(id)}
     ${ecLine}
     ${x.m ? `<p class="t-remark">${x.m}</p>` : ""}
+    ${isPhone() && hasTheory(id) ? topicGo(id) : ""}
     <button class="t-morebtn" data-act="head-more" aria-expanded="${!!ui.headOpen}">${ui.headOpen ? "menej ▴" : "viac ▾"}</button>`;
+}
+/* phones: the two ways into the topic, as on Dnes */
+function topicGo(id){
+  const a = learnAt(id), n = exDoneOf(id);
+  return `<div class="hero-a t-go"><a class="btn hero-go" href="#/uc/${id}/${a.k}"><b>${a.started ? "Pokračovať" : "Učiť sa"}</b><span>${a.i + 1}/${a.of} ${esc(a.n)}</span></a>
+    <a class="btn ghost hero-go" href="#/cvic/${id}"><b>Precvičiť</b><span>${n ? `${n} ${plural(n, "príklad", "príklady", "príkladov")} ✓` : "riešené príklady"}</span></a></div>`;
 }
 /* phones: the head shows level and plan, the rest (past tests, leaving the topic out) on demand */
 action("head-more", () => { ui.headOpen = !ui.headOpen; drawTHead(); });
@@ -212,8 +219,25 @@ function topicPlanHtml(id){
 }
 
 /* ---------- subtopics ---------- */
+/* phones: a subtopic is one row, a tap opens its cards; its level opens the sheet with all of them */
+function drawTSubsPhone(id){
+  const secs = THEORY[id] ? theorySections(id) : [], last = String(navMem.deck[id] || "").split(":")[0], counts = {};
+  topicNotes(id).forEach(n => { if(n.sub) counts[n.sub] = (counts[n.sub] || 0) + 1; });
+  $("#tSubs").innerHTML = `<ol class="ts">${subsOf(id).map((x, i) => {
+    const v = subLv(id, x.k), sec = secs.find(s => s.k === x.k), n = counts[x.k];
+    const ex = sec ? exStats(sec.blocks.filter(b => b && b.ex != null).map(b => exKey(id, b))) : null;
+    const small = [ex && ex.all ? `${ex.done}/${ex.all} ${plural(ex.all, "príklad", "príklady", "príkladov")}` : "", n ? `✎ ${n}` : "", subIn(id, x.k) ? "" : "mimo rozsahu", x.own ? "vlastná" : "", x.k === last ? "<b>tu si skončil</b>" : ""].filter(Boolean).join(" · ");
+    const main = `<i class="ts-n">${i + 1}</i><span><b>${esc(x.n)}</b><em>${small}${x.own ? "" : ` ${ecSubBadge(id, x.k)}`}</em></span>`;
+    return `<li class="s${v}${subIn(id, x.k) ? "" : " ec-out"}">${sec ? `<a href="#/uc/${id}/${x.k}">${main}</a>` : `<div>${main}</div>`}
+      <button class="lv-pill l${v}" data-act="lv-sheet" data-id="${id}" aria-haspopup="dialog" aria-label="${esc(x.n)}, úroveň: ${LV[v].label}. Zmeniť">${LV[v].label}</button>${x.own ? `<button class="sub-del" data-act="sub-del" data-k="${x.k}" aria-label="Odstrániť vlastnú podtému">×</button>` : ""}</li>`;
+  }).join("")}</ol>
+  ${hasTheory(id) ? `<a class="ts-all" href="#/tema/${id}/teoria">Čítať teóriu ako jednu stránku</a>` : ""}
+  <div class="sub-add"><input id="subNew" type="text" enterkeyhint="done" placeholder="+ Pridať vlastnú podtému" aria-label="Nová podtéma" maxlength="120"></div>`;
+}
+
 function drawTSubs(){
   const id = ui.route.id;
+  if(isPhone()){ drawTSubsPhone(id); return; }
   const subs = subsOf(id);
   const inTheory = new Set(THEORY[id] ? theorySections(id).map(s => s.k) : []);
   const counts = {};

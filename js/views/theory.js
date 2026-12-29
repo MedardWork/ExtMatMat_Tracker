@@ -10,6 +10,8 @@ function topicTabs(id, cur){
   const past = ecTasksOf(id).length, tests = testsOf(id).length, notes = topicNotes(id).length, exs = exDoneOf(id);
   const pr = [past ? `${past} ${skTasks(past)}` : "", tests ? `${tests} ${plural(tests, "test", "testy", "testov")}` : ""].filter(Boolean).join(", ");
   const a = (k, path, label, small) => `<a href="#/tema/${id}${path}"${cur === k ? ` aria-current="page"` : ""}>${label}${small ? ` <small>${small}</small>` : ""}</a>`;
+  /* phones: the theory opens from the subtopics as cards (js/phone/learn.js), so both are one tab */
+  if(isPhone()) return `<nav class="t-tabs" aria-label="Zobrazenie témy">${a(cur === "teoria" ? "teoria" : "subs", "/podtemy", "Učenie")}${a("precvic", "/precvic", "Úlohy a testy", pr)}${a("poznamky", "/poznamky", "Poznámky", notes ? `${notes}` : "")}</nav>`;
   return `<nav class="t-tabs" aria-label="Zobrazenie témy">${a("subs", "/podtemy", "Podtémy")}${a("teoria", "/teoria", "Teória", hasTheory(id) ? exs ? `${exs} ${plural(exs, "príklad", "príklady", "príkladov")} ✓` : "" : "pripravuje sa")}${a("precvic", "/precvic", "Precvičovanie", pr)}${a("poznamky", "/poznamky", "Poznámky", notes ? String(notes) : "")}</nav>`;
 }
 /* the tabs again after notes or tests changed (their counts) */
@@ -57,7 +59,7 @@ function drawTheory(ok){
   toc.innerHTML = `<span class="th-toc-h">Podtémy</span>` + secs.map(s =>
     `<a href="#/tema/${id}/teoria/${s.k}" data-act="th-jump" data-k="${s.k}"><i class="dot l${subLv(id, s.k)}"></i><span>${esc(s.n)}</span></a>`).join("");
   main.innerHTML = `
-    <p class="th-meta">${secs.length} ${plural(secs.length, "podtéma", "podtémy", "podtém")} · ${tools} ${plural(tools, "interaktívna ukážka", "interaktívne ukážky", "interaktívnych ukážok")}${th.mins ? ` · asi ${th.mins} minút` : ""}</p>
+    <p class="th-meta">${secs.length} ${plural(secs.length, "podtéma", "podtémy", "podtém")} · ${tools} ${plural(tools, "interaktívna ukážka", "interaktívne ukážky", "interaktívnych ukážok")}${th.mins ? ` · asi ${th.mins} minút` : ""}${isPhone() ? ` · <a href="#/uc/${id}">čítať po kartách</a>` : ""}</p>
     <p class="th-meta th-exmeta" id="thExMeta"></p>
     ${th.brief ? `<details class="th-brief"><summary>V skratke (na zopakovanie)</summary><div class="md">${md(th.brief.map(l => "- " + l).join("\n"))}</div></details>` : ""}
     ${DK_TERMS[id] ? `<details class="th-brief"><summary>Dánske pojmy (${DK_TERMS[id].length})</summary><dl class="th-terms">${DK_TERMS[id].map(x => `<div><dt lang="da">${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></details>` : ""}
