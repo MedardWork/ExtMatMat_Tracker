@@ -22,7 +22,8 @@ function exHash(s){
   return (h >>> 0).toString(36);
 }
 const exKey = (tid, b) => `${tid}/${exHash(String(b.ex) + "|" + String(b.res))}`;
-const exOf = k => { const x = state.ex && state.ex[k]; return x && x.r != null ? x : null; };
+/* exUi[k].redo: a practice round (js/phone/learn.js) asks an answered example again; its old mark waits in state.ex */
+const exOf = k => { if(exUi[k] && exUi[k].redo) return null; const x = state.ex && state.ex[k]; return x && x.r != null ? x : null; };
 
 /* ---------- reading the expected numbers from the result ---------- */
 const EX_NO = /\\infty|∞|\\langle|\\rangle|\\in(?![a-z])|\\notin|\\le(?![a-z])|\\leq|\\ge(?![a-z])|\\geq|\\lt|\\gt|[<>≤≥]|\\pm|±|\\mp|\\neq|≠|\\emptyset|∅|\\varnothing|\\mathbb|\\subset|\\cup|\\cap|\\Rightarrow|\\iff|\\vee|\\wedge|\\neg|\\blacksquare|\\square|\\int|\\lim|\\sum|\\vec|\\overline|\\overrightarrow|\\parallel|\\perp|\\ldots|\\dots/;
@@ -191,7 +192,9 @@ function exCheck(exp, ans){
 
 /* ---------- a choice: opts[0] is right; the order shown is fixed per example ---------- */
 const exHasOpts = b => Array.isArray(b.opts) && b.opts.length > 1;
+const exLetters = b => b.opts.every(o => /^[A-H]$/.test(o));   /* the options are named in the task: A), B), C) */
 function exOrder(k, b){
+  if(exLetters(b)) return b.opts.map((_, i) => i).sort((i, j) => b.opts[i].localeCompare(b.opts[j]));
   const idx = b.opts.map((_, i) => i);
   let h = parseInt(exHash(k + "|opts"), 36) || 1;
   for(let i = idx.length - 1; i > 0; i--){
@@ -253,7 +256,7 @@ function exFormHtml(k, b){
       <div class="ex-lab">Vyber správnu odpoveď</div>
       <div class="ex-opts">${exOrder(k, b).map((i, n) => {
         const bad = wrong.includes(i);
-        return `<button class="ex-opt${bad ? " bad" : ""}" data-act="ex-pick" data-k="${k}" data-i="${i}"${bad ? " disabled" : ""}><b>${"ABCDEFGH"[n]}</b><span>${inline(b.opts[i])}</span></button>`;
+        return `<button class="ex-opt${bad ? " bad" : ""}" data-act="ex-pick" data-k="${k}" data-i="${i}"${bad ? " disabled" : ""}>${exLetters(b) ? `<b>${b.opts[i]}</b><span>možnosť ${b.opts[i]}</span>` : `<b>${"ABCDEFGH"[n]}</b><span>${inline(b.opts[i])}</span>`}</button>`;
       }).join("")}</div>
       ${msg}
       <div class="ex-help">
@@ -332,6 +335,7 @@ function exRedraw(k, focus){
   exSync(el);
   exSecCounts();
   drawTTabs();
+  if(typeof lrnExChanged === "function") lrnExChanged(k);
   if(focus){ const i = $(".ex-in", el); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
 }
 

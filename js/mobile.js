@@ -1,5 +1,5 @@
 /* ============================================================
-   PHONES — what CSS alone can't do (the layout itself is css/mobile.css, up to 760 px)
+   PHONES — what CSS alone can't do (the layout is css/mobile.css, up to 760 px; the phone's own pages are js/phone/)
    isPhone()        the phone layout is on; for drawings that need other proportions
    top bar          slides away while reading down, comes back on the way up (body.bar-off); the sticky rows
                     under it (topic tabs, theory's subtopics, list filters) move up with it through --top
@@ -7,8 +7,8 @@
    ============================================================ */
 const phoneMq = matchMedia("(max-width:760px)");
 const isPhone = () => phoneMq.matches;
-/* turned to landscape or a window made narrower: charts drawn for the other width again */
-phoneMq.addEventListener("change", () => { if(ui.route.view === "pokrok") render(); });
+/* turned to landscape or a window made narrower: the other layout's pages (js/phone/) and charts */
+phoneMq.addEventListener("change", () => { closeSheet(); ui.route = parseRoute(); render(); });
 
 {
   let last = 0, run = 0, wait = false;

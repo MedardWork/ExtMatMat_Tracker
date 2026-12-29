@@ -90,7 +90,7 @@ function ecSpeedHtml(tid){
 /* ---------- the clock ---------- */
 let ecTimer = (() => { try{ const t = JSON.parse(localStorage.getItem(EC_TIMER_KEY)); return t && t.k && +t.at0 ? t : null; }catch(e){ return null; } })();
 let ecTick = null;
-function ecTimerSave(){ try{ ecTimer ? localStorage.setItem(EC_TIMER_KEY, JSON.stringify(ecTimer)) : localStorage.removeItem(EC_TIMER_KEY); }catch(e){} ecTicking(); }
+function ecTimerSave(){ try{ ecTimer ? localStorage.setItem(EC_TIMER_KEY, JSON.stringify(ecTimer)) : localStorage.removeItem(EC_TIMER_KEY); }catch(e){} ecTicking(); if(typeof timerBar === "function") timerBar(); }
 function ecTicking(){
   if(ecTimer && !ecTick) ecTick = setInterval(() => {
     const els = $$(".ect-clock");

@@ -16,7 +16,7 @@ action("theme", () => {
 
 /* ---------- keys that work everywhere ---------- */
 document.addEventListener("keydown", e => {
-  if(pal) return;
+  if(pal || sheet) return;
   const mod = e.ctrlKey || e.metaKey;
   if(mod && e.key.toLowerCase() === "k"){ e.preventDefault(); openPalette(); return; }
   if(mod || e.altKey) return;

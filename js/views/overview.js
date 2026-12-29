@@ -5,6 +5,7 @@
 VIEWS.prehlad = {
   title: () => "Prehľad",
   render(host){
+    if(isPhone()){ renderHome(host); return; }   /* phones: js/phone/home.js */
     host.innerHTML = `<div class="page overview">
       <header class="page-head">
         <h1>Maturita z matematiky — externá časť</h1>

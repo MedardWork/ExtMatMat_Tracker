@@ -16,6 +16,8 @@
             #/nastavenia  backup, import, shortcuts, sources (old #/info links land here)
             #/kalendar[/m|t|g[/<iso>[/p]]]  the study plan as a month or week calendar; p = the diary (g = its grid of days)
             #/kalendar/s  the state of the plan: scope, pace, milestones, the plan itself
+            #/uc/<id>[/<sub>]   the theory as full-screen cards (phones, js/phone/learn.js; elsewhere the Teória tab)
+            #/cvic/<id>|mix     worked examples one by one (phones; elsewhere the Teória tab / Prehľad)
             #/kalendar    the pane and view it was left on (navMem.cal), the day last shown (calDay)
    Where things were left (navMem, below) and where the open topic was entered from (ui.from: its "←" and Esc
    go back there, with the scroll position) are kept by the router; see "where each part of the app was left".
@@ -27,13 +29,14 @@
    list {tab, filter, showOut, sortPph}  the topic list
    pane {topicId: "teoria" | "precvic" | "poznamky"}  the tab a topic was left on (Podtémy: no entry)
    sub  {topicId: subtopic key}  the subtopic last read in the topic's theory; Teória opens there
+   deck {topicId: "subtopic key:card", last: topicId}  the card last read in the full-screen theory (phones)
    The day the calendar showed is kept only while the app runs, and for 3 hours (calDay). */
 const NAV_KEY = "maturita-nav";
 const navMem = (() => {
   let m = null;
   try{ m = JSON.parse(localStorage.getItem(NAV_KEY)); }catch(e){}
   if(!m || typeof m !== "object") m = {};
-  for(const k of ["cal", "list", "pane", "sub", "prog"]) if(!m[k] || typeof m[k] !== "object") m[k] = {};
+  for(const k of ["cal", "list", "pane", "sub", "prog", "deck"]) if(!m[k] || typeof m[k] !== "object") m[k] = {};
   return m;
 })();
 let navTimer = null;
@@ -88,9 +91,14 @@ function parseRoute(){
   switch(p[0]){
     case "temy":   return {view:"temy", tab:p[1] === "c" || p[1] === "x" ? p[1] : p[1] ? "a" : ui.tab};
     case "tema":   return BY_ID[p[1]] ? {view:"tema", id:p[1], note:p[2] === "n" ? p[3] || null : null, test:p[2] === "t" ? p[3] || null : null,
-                                         tab:PANES.includes(p[2]) ? p[2] : !p[2] && PANES.includes(navMem.pane[p[1]]) ? navMem.pane[p[1]] : null,
+                                         tab:PANES.includes(p[2]) ? p[2] : !p[2] && PANES.includes(navMem.pane[p[1]]) && !(isPhone() && navMem.pane[p[1]] === "teoria") ? navMem.pane[p[1]] : null,
                                          sub:p[2] === "teoria" ? p[3] || null : null}
                                       : {view:"temy", tab:ui.tab};
+    case "uc":     if(!BY_ID[p[1]]) return {view:"temy", tab:ui.tab};
+                   return isPhone() && hasTheory(p[1]) ? {view:"uc", id:p[1], sub:p[2] || null}
+                     : {view:"tema", id:p[1], note:null, test:null, tab:"teoria", sub:p[2] || null};
+    case "cvic":   if(isPhone() && (p[1] === "mix" || hasTheory(p[1]))) return {view:"cvic", id:p[1]};
+                   return BY_ID[p[1]] ? {view:"tema", id:p[1], note:null, test:null, tab:"teoria", sub:null} : {view:"prehlad"};
     case "nastroje": return {view:"nastroje", tool:TOOLS[p[1]] ? p[1] : null};
     case "dennik": { const e = p[1] && p[1] !== "t" && state.log.find(x => x.id === p[1]);
                      return {view:"kalendar", mode:"t", d:e ? e.d : null, notes:true, entry:e ? e.id : null}; }
@@ -136,6 +144,8 @@ function originOf(r, hash){
     case "nastroje":   return {hash, label:r.tool && TOOLS[r.tool] ? TOOLS[r.tool].name : "Nástroje"};
     case "nastavenia": return {hash, label:"Nastavenia"};
     case "pokrok":     return {hash, label:"Pokrok"};
+    case "uc":         return {hash, label:`Učenie · ${shortName(BY_ID[r.id])}`};
+    case "cvic":       return {hash, label:"Precvičovanie"};
     default:           return null;
   }
 }
@@ -222,6 +232,7 @@ function render(){
   v.render($("#view"));
   navKeep();
   renderMiniClock();
+  phoneChrome();
 }
 
 /* re-draw whatever is on screen after a data change; views may do it more surgically */
@@ -232,6 +243,8 @@ function refresh(what){
   const v = VIEWS[ui.route.view];
   if(v.refresh) v.refresh(what); else v.render($("#view"));
   renderMiniClock();
+  phoneChrome();
+  sheetRefresh();
 }
 
 window.addEventListener("hashchange", e => {
@@ -258,6 +271,7 @@ window.addEventListener("hashchange", e => {
   const restore = seen || navBack;
   navBack = false;
   closePalette();
+  closeSheet();
   navRestoring = restore;
   render();
   navRestoring = false;
