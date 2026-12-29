@@ -64,8 +64,9 @@ action("sheet-close", closeSheet);
 document.addEventListener("keydown", e => {
   if(e.key === "Escape" && sheet && !pal){ e.preventDefault(); e.stopPropagation(); closeSheet(); }
 }, true);
-{
+if($("#sheet")){   /* not there in dev/logic-check.js */
   const root = $("#sheet");
+  root.addEventListener("mousedown", e => { if(e.target.closest(".qn-keys button")) e.preventDefault(); });   /* a symbol key leaves the phone's keyboard up */
   root.addEventListener("click", e => { if(e.target === root) closeSheet(); });
   /* pull down to close: from the handle and title anywhere, from the body only when it is scrolled to its top */
   let g = null;
@@ -170,12 +171,12 @@ function learnSheet(){
     ${ids[0] ? phRow("check", "Precvičiť túto tému", `príklady: ${esc(shortName(BY_ID[ids[0]]))}`, `href="#/cvic/${ids[0]}"`) : ""}
     ${phRow("mix", "Miešaná desiatka", "príklady z tém, ktoré treba zopakovať", `href="#/cvic/mix"`)}
     ${p ? phRow("clock", "Úloha z maturity na čas", `${p.p.y} · úloha ${p.p.q} · ${esc(shortName(BY_ID[p.id]))} · otvorí test a spustí stopky`,
-      `href="${esc(ecTaskUrl(p.p.y, p.p.q))}" target="_blank" rel="noopener" data-act="past-go" data-k="${p.k}" data-id="${p.id}"`) : ""}
+      `href="${esc(ecTaskUrl(p.p.y, p.p.q))}" target="_blank" rel="noopener" data-act="past-timed" data-k="${p.k}" data-id="${p.id}"`) : ""}
     ${phRow("pen", "Napísať poznámku", w.id ? `k téme ${esc(shortName(BY_ID[w.id]))} alebo k inej` : "k ľubovoľnej téme", `data-act="note-quick"${w.id ? ` data-id="${w.id}"` : ""}`)}
     ${phRow("find", "Vybrať inú tému", "hľadanie v témach a poznámkach", `data-act="sheet-find"`)}
   </div>`;
 }
-action("past-go", el => {
+action("past-timed", el => {
   ecTimer = {k:el.dataset.k, t:el.dataset.id, at0:Date.now()};
   ecTimerSave();
   setTimeout(closeSheet);   /* after the click: a link taken out of the page would not open */
@@ -237,7 +238,6 @@ function quickNoteHtml(){
 onInput("qn-sub", el => { qn.sub = el.value; });
 onInput("qn-title", el => { qn.title = el.value; });
 onInput("qn-body", el => { qn.body = el.value; });
-$("#sheet").addEventListener("mousedown", e => { if(e.target.closest(".qn-keys button")) e.preventDefault(); });   /* the keyboard stays up */
 action("qn-key", el => {
   const ta = $("#qnBody"), c = el.dataset.c;
   if(!ta) return;

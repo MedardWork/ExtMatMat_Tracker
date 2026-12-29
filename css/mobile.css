@@ -1,6 +1,6 @@
 /* ============================================================
    PHONES — up to 760 px, loaded last. Same look, other proportions: denser lists, controls big enough for
-   a finger, one day of the calendar at a time. Nothing here may change a wider window.
+   a finger, one day of the calendar at a time. The phone's own pages and pieces (js/phone/) are in css/phone.css. Nothing here may change a wider window.
    --top = where sticky rows stop: under the top bar, or at the edge while the bar is away (js/mobile.js).
    ============================================================ */
 
@@ -8,8 +8,10 @@
 .row-lv, .ds, .t-foot, .t-morebtn, .ag-day.off{display:none}
 
 @media (max-width:760px){
+  :root{--bar-h:calc(50px + env(safe-area-inset-top, 0px))}
+  .appbar{padding-top:env(safe-area-inset-top)}
   body{--top:var(--bar-h);-webkit-tap-highlight-color:transparent}
-  body.bar-off{--top:0px}
+  body.bar-off{--top:env(safe-area-inset-top, 0px)}
   html{-webkit-text-size-adjust:100%}
   button, a, summary, label, select{touch-action:manipulation}
   /* below 16 px iOS zooms the page in when a field gets the focus */

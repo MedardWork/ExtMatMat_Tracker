@@ -353,6 +353,8 @@ css/theory.css                     Teória tab, tool widgets, Nástroje pages
 css/tests.css                      topic tests: the section on the topic page, scores in the list, calendar, overview
 css/scope.css                      the scope switch, the card Rozsah učenia (+ Zmestí sa?), EČ badges, faded out-of-scope rows
 css/progress.css                   the Pokrok page: period controls, tiles, charts, topic table
+css/mobile.css                     phones (up to 760 px): the shared pages in phone proportions
+css/phone.css                      phones: bottom bar, sheets, Dnes, full-screen theory and practice
 vendor/katex/                      KaTeX 0.16 (MIT) — formula rendering, bundled for offline use
 vendor/jsxgraph/                   JSXGraph 1.13 (MIT) — graphs and geometry; loaded when first needed
 js/data/levels.js                  test areas (with item counts), levels, tab labels
@@ -367,6 +369,7 @@ js/utils.js                        escaping, dates, Slovak plurals, plain-text s
 js/markdown.js                     Markdown + math → HTML (escapes everything first)
 js/state.js                        saved data (v4), migration, load/save, levels, notes + diary helpers, topic tests
 js/core.js                         UI state, routing (#/…), data-act click handling, toast
+js/mobile.js                       isPhone(), the top bar that slides away, swipes
 js/ec.js                           scopes, points and hours per subtopic, does the plan fit, the AI text section
 js/theory.js                       theory blocks → HTML, loading theory files
 js/exercise.js                     worked examples as tasks: answer first, check numbers, marks ✓ ½ ✗ (state.ex)
@@ -387,6 +390,9 @@ js/views/topictests.js             the Testy section of the topic page (#/tema/<
 js/views/theory.js                 #/tema/<id>/teoria
 js/views/tools.js                  #/nastroje, #/nastroje/<tool>
 js/views/calendar.js               #/kalendar (plan + diary; data in js/data/plan.js)
+js/phone/shell.js                  phones: bottom sheets, Učiť sa, ☰, levels, quick note, the running stopwatch
+js/phone/home.js                   phones: #/ as Dnes
+js/phone/learn.js                  phones: #/uc/<id>[/<sub>] theory as cards, #/cvic/<id>|mix a practice round, the keypad
 js/views/progress.js               #/pokrok: progress for a chosen period (tiles, charts, topic table, level map)
 js/planmodel.js                    the plan as data: compile, check, compare, copy for an AI (Kalendár → Stav plánu)
 js/data/plan.js                    the default plan (none in the public app: PLAN_DEFAULT = null)

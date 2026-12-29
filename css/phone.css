@@ -2,7 +2,7 @@
    PHONE APP — the pages and pieces of js/phone/ (up to 760 px): bottom bar with "Učiť sa", sheets, Dnes,
    full-screen theory and practice. The rest of the phone layout is css/mobile.css. The colours and type are the app's own.
    ============================================================ */
-.bar-title, .bar-btn, .nav-learn, .nv-p, .ect-bar, .filter-btn, .sheet-back[hidden]{display:none}
+.bar-title, .bar-btn, .mainnav .nav-learn, .nv-p, .ect-bar, .filter-btn, .sheet-back[hidden]{display:none}
 
 @media (max-width:760px){
   /* ---------- top bar: where you are; search and the rest behind one button ---------- */
@@ -42,6 +42,7 @@
   .ect-bar .tr-ok{background:#1D7A6B} .ect-bar .tr-part{background:#B57A0E} .ect-bar .tr-bad{background:#A8382A}
   .ect-bar .ect-no{background:none;color:inherit;min-width:32px;font-size:20px}
   body.has-timer .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+  body.has-timer .toast{bottom:calc(136px + env(safe-area-inset-bottom))}
   body.has-timer[data-view="uc"] .ect-bar, body.has-timer[data-view="cvic"] .ect-bar{display:none}
 
   /* ---------- sheets ---------- */
@@ -203,6 +204,7 @@
   .ts em b{color:var(--dk);font-weight:600}
   .ts .lv-pill{appearance:none;border:0;cursor:pointer;position:relative;padding:9px 11px;flex:0 0 auto}
   .ts .lv-pill::before{content:"";position:absolute;inset:-14px -10px}
+  .tp-head h2{font:600 20px/1.2 var(--serif)}
   .ts-all{display:block;text-align:center;padding:14px 0 6px;font-size:14px}
 
   /* ============================================================ POKROK: one part at a time */
@@ -282,6 +284,7 @@
   .lrn .th-ex{border:0;background:none;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:14px}
   .lrn .th-ex > *{padding:0;border:0}
   .lrn .th-ex-h .th-label, .lrn .ex-ph, .lrn .ex-row .ex-go, .lrn .ex-help, .lrn .ex-shut .th-ex-sol:not(:has(li:not([hidden]))){display:none}
+  .lrn .md{overflow-x:auto;overflow-y:hidden}
   .lrn .th-ex-h .md{font:600 20px/1.42 var(--serif)}
   .lrn .th-ex-ans{order:1} .lrn .th-ex-res{order:0} .lrn .th-ex > div:nth-child(2){order:2}
   .lrn .th-ex-res{background:var(--l4-bg);border-radius:10px;padding:11px 14px}

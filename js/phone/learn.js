@@ -5,7 +5,7 @@
    #/cvic/<id>|mix     a round of up to ten worked examples: of one topic, or mixed from the topics worth reviewing
    Both draw into #view as header + body + footer (the top and bottom bars are hidden, css/phone.css) and show one
    example the same way: the task above, below it a keypad, choices or "show the solution"; the marks are the theory's
-   own (state.ex, js/exercise.js), so nothing is counted twice. exExists: lrnExChanged(k) is called after every answer.
+   own (state.ex, js/exercise.js), so nothing is counted twice. lrnExChanged(k) is called after every answer.
    The card last read is kept in navMem.deck; the plain Teória tab (scrolling) shows the same blocks.
    ============================================================ */
 

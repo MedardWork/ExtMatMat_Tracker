@@ -39,6 +39,7 @@ Keep this file short: it is read at the start of every session. Details go to th
 |---|---|---|
 | anything in `js/` that computes: plan, pace, imports, scores, saved data | `node dev/logic-check.js` | 1 s |
 | any page of the app, CSS, navigation | + `node dev/app-check.js` | 40 s |
+| `js/phone/`, `css/phone.css`, `css/mobile.css` | + `node dev/phone-check.js` (`cards`: every theory card) | 25 s (1 min) |
 | theory or a tool | `node dev/check.js <topic or tool>` (+ `node dev/mathcheck.js <topic>`) | seconds each |
 | the tool engine, `js/theory.js`, `css/theory.css` | `node dev/check.js` in parts of about 32 topics | 5 min in all |
 | subtopics (`SUBS`) or `js/data/ec.js` | `node dev/eccheck.js` | 1 s |

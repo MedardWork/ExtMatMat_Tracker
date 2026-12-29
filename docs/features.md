@@ -221,17 +221,36 @@ icons in the nav, five level buttons, dense rows) and rejected an Apple-like res
 
 ### Phones (2026-12-29)
 
-All of it in `css/mobile.css` (loaded last, everything inside `max-width:760px`) and `js/mobile.js`; a wider window must look the
-same with and without them. The person's rule holds here too: keep level, note and dense rows visible, don't strip.
+The person first got denser versions of the wide pages and asked for "real structural change and new UI build for better mobile
+use". So up to 760 px (`isPhone()`) the app has its own frame and pages; a wider window looks as before. The rule about the look
+holds here too: icons, serif names, level colours, notes and levels visible at a glance.
 
-- Markup that only phones show is always written and hidden outside the query: `.row-lv` (a topic row's level as one button; a tap
-  opens the five levels, `ui.openRow`), `.ds` (`dayStrip`: the week as seven days), `.t-foot`, `.t-morebtn`, `.ag-day.off`.
+**Frame** (js/phone/shell.js): bottom bar Dnes · Témy · **Učiť sa** · Kalendár · Pokrok; top bar = ← →, where you are, search, ☰
+(Nástroje, Stav plánu, Poznámky, Stav pre sedenie, theme, Nastavenia). Everything that chooses or edits something small is a
+**sheet**: `openSheet(draw, {title, cls, live})`; `live` = drawn again by `refresh()`. Close it before `go()` only when the page
+stays the same, a hash change closes it. Levels: `lv-sheet` (whole topic + each subtopic); note: `note-quick`.
+`phoneNow()` decides the current topic (running block, next block today, unfinished block of today, next plan day, last topic).
+
+**Pages**
+- Dnes (js/phone/home.js, drawn by `VIEWS.prehlad` on a phone): the current topic, the day as a bar, Na zopakovanie, estimate, pace, tests.
+- `#/uc/<id>[/<sub>]` (js/phone/learn.js): `deckCards()` cuts a theory into cards: text with the picture that follows, one example
+  per card, a rating after each subtopic, a summary. Nothing in the theory files is written for it. Position: `navMem.deck`.
+- `#/cvic/<id>|mix`: up to ten worked examples; new ones first, then ✗, then ½. An answered example is asked again through
+  `exUi[k].redo` (`exOf` then says "not answered"); `pracStop` drops the flag, so an unfinished round keeps the old marks.
+- On a wide window both routes fall back to the Teória tab (`parseRoute`). × returns to the page before; going on from the end of
+  one to the other replaces the history entry (`lrnReplace`).
+- Témy: one block at a time (`ui.area`), a search or filter looks through all. Topic page: three tabs, "Učenie" = subtopics as rows
+  that open their cards; the scrolling Teória is one link away. Pokrok: four parts (`navMem.prog.pane`), filters in a sheet.
 - Calendar week: only the section with `.sel` (= `calAnchor`) is shown; `calShowDay(d)` (tap, swipe) replaces the history entry.
-- Sticky rows use `top:var(--top)`; `body.bar-off` (reading down) hides the top bar and sets `--top` to 0. Never move `.appbar` with
-  a transform: the bottom nav inside it is `position:fixed` and would go along.
-- `isPhone()` for drawings that need other proportions (the burn-up in Pokrok). Fields are 16 px, or iOS zooms in on focus.
-- The pages at 400 px are in `dev/app-check.js`. For a sideways-scroll check compare `scrollWidth` with the phone's width, not with
-  `innerWidth`: a phone browser widens `innerWidth` along with the overflowing page.
+
+**Bites**
+- Two files: css/mobile.css = the shared pages in phone proportions, css/phone.css = the frame and js/phone/. All inside
+  `max-width:760px`, except the lines that hide phone markup elsewhere (mind their specificity: `.mainnav button` beats one class).
+- Sticky rows use `top:var(--top)`; `body.bar-off` (reading down) hides the top bar. Never move `.appbar` with a transform: the
+  bottom nav inside it is `position:fixed` and would go along.
+- Fields are 16 px, or iOS zooms in on focus. The keypad's field has `inputmode="none"`, so the phone's keyboard stays away.
+- A swipe must not start inside a tool, a slider or something that scrolls sideways (`wide()` in learn.js).
+- For a sideways-scroll check compare `scrollWidth` with the phone's width, not with `innerWidth`, which grows along.
 
 ## Where things were left, and back (2026-12-05)
 
