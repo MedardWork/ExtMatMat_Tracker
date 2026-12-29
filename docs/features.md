@@ -219,6 +219,20 @@ icons in the nav, five level buttons, dense rows) and rejected an Apple-like res
   missing to the next mark); the pace card explains the red mark only on Stav plánu. Topic content (O čom to je) is not folded.
 - Not wanted (asked 2026-11-26): a map of all topics by points, a "road to the exam" of weeks, a points-per-hour chart.
 
+### Phones (2026-12-29)
+
+All of it in `css/mobile.css` (loaded last, everything inside `max-width:760px`) and `js/mobile.js`; a wider window must look the
+same with and without them. The person's rule holds here too: keep level, note and dense rows visible, don't strip.
+
+- Markup that only phones show is always written and hidden outside the query: `.row-lv` (a topic row's level as one button; a tap
+  opens the five levels, `ui.openRow`), `.ds` (`dayStrip`: the week as seven days), `.t-foot`, `.t-morebtn`, `.ag-day.off`.
+- Calendar week: only the section with `.sel` (= `calAnchor`) is shown; `calShowDay(d)` (tap, swipe) replaces the history entry.
+- Sticky rows use `top:var(--top)`; `body.bar-off` (reading down) hides the top bar and sets `--top` to 0. Never move `.appbar` with
+  a transform: the bottom nav inside it is `position:fixed` and would go along.
+- `isPhone()` for drawings that need other proportions (the burn-up in Pokrok). Fields are 16 px, or iOS zooms in on focus.
+- The pages at 400 px are in `dev/app-check.js`. For a sideways-scroll check compare `scrollWidth` with the phone's width, not with
+  `innerWidth`: a phone browser widens `innerWidth` along with the overflowing page.
+
 ## Where things were left, and back (2026-12-05)
 
 The person asked that the app remember where each view was left and that "←" go back where they came from
