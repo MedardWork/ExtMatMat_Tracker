@@ -372,7 +372,7 @@ js/exercise.js                     worked examples as tasks: answer first, check
 js/ecspeed.js                      EČ speed: timer on past tasks (state.ecRuns), median time vs 5 min, accuracy
 js/progress.js                     numbers of a period for Pokrok, level history (state.lvLog), estimate over time, text/CSV
 js/tools/core.js                   tool engine: expressions, sliders and locking, mounting, drawing helpers
-js/tools/<id>.js                   the tools themselves, one file each (the table in CLAUDE.md lists them)
+js/tools/<id>.js                   the tools themselves, one file each (the table in docs/theory.md lists them)
 js/components/editor.js            note editor: toolbar, symbols, live preview, list keys
 js/components/palette.js           quick search / topic picker
 js/components/{countdown,gauge,plancards}.js   pieces of the overview (gauge: the 30-box estimate; plancards: today / next / pace, and milestones / rules for Stav plánu)
@@ -389,7 +389,7 @@ js/views/calendar.js               #/kalendar (plan + diary; data in js/data/pla
 js/views/progress.js               #/pokrok: progress for a chosen period (tiles, charts, topic table, level map)
 js/planmodel.js                    the plan as data: compile, check, compare, copy for an AI (Kalendár → Stav plánu)
 js/data/plan.js                    the default plan (none in the public app: PLAN_DEFAULT = null)
-js/views/info.js                   #/info
+js/views/info.js                   #/nastavenia (and the plan card's actions on Stav plánu)
 js/main.js                         theme, global keys, startup
 
 dev/release-notes.js               the release page text: a version's section of CHANGELOG.md + download notes
@@ -397,9 +397,13 @@ dev/check.js                       opens theory and tool pages in a browser and 
 dev/eccheck.js                     checks js/data/ec.js against the subtopics and prints the scopes (`list`: every subtopic)
 dev/plan-check.js plan.json [b.json]  checks a plan file without the app: errors, fingerprint, topics per block per day;
                                    with a second plan or a patch, what changes and which days' blocks moved
+dev/logic-check.js [name]          the plan, pace, imports, test scores and saved data without a browser (dev/logic/, about 1 s)
 dev/app-check.js                   drives the app's own pages (overview, list, topic, calendar, Stav plánu, Nastavenia) incl. topic tests
 dev/desktop-check.js               starts the real desktop app and checks pages, saving, export, links, closing
-CLAUDE.md                          notes for continuing the theory work with Claude Code
+CLAUDE.md                          the short guide for working on this repository with Claude Code
+docs/features.md                   the rules behind each feature and why they are so
+docs/theory.md                     writing theory and tools: what good theory looks like, the table of tools, what bites
+docs/release.md                    releasing the desktop app
 
 server/store.js                    the SQLite database: current save, history, daily backups
 server/app.js                      serves the files above + the save API (web-standard Request → Response)
