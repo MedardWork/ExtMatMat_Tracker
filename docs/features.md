@@ -80,8 +80,7 @@ ask for a change and paste the answer back; so the format is made to be easy for
 - A stored def that fails `validatePlan` is not used: the calendar falls back to the default and the Plán card says why (`PLAN_ERR`).
 - No plan at all (`PLAN_DEFAULT = null` and nothing pasted, the public app): `PLAN_NONE`, empty tables; the calendar's Témy,
   the overview and Stav plánu offer "Vytvoriť plán s AI", whose text (`planCreateText`) asks the AI to ask the person first and
-  shows it `planStarter()`, a small valid example plan. Test the public variant by copying the tree, putting
-  `dev/public/plan.js` in, and opening it from `file://`.
+  shows it `planStarter()`, a small valid example plan. A fresh browser profile on `file://` shows this state.
 - Check after touching the model: `node dev/logic-check.js plan pace`; `node dev/plan-check.js` shows a real plan day by day.
 
 ## Worked examples as tasks (2026-11-28)

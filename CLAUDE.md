@@ -19,8 +19,8 @@ Keep this file short: it is read at the start of every session. Details go to th
   (`git push origin HEAD:main`; if `main` moved, rebase on it first). `main` is live on GitHub Pages at once.
 - **Nothing personal goes in**: code, docs, fixtures, commit messages. The person's own plan and progress live in their app
   (`state.plan.def`), never here; `js/data/plan.js` stays `PLAN_DEFAULT = null`.
-- The private repo (ExtMatMat_Tracker_Privat) has been frozen since 2026-11-20 and lacks everything newer. Don't work there, and
-  **don't run `dev/publish-public.sh`**: from there it would overwrite this repo with the old state.
+- The old private repo (ExtMatMat_Tracker_Privat) is retired (2026-12-29): everything but an old plan is here. Never work there or
+  push anything from it here.
 - The past exam tests belong to NIVAM: link to them, never copy a task's text, picture or answer.
 - **Release a desktop version only when the person asks for it**, never on your own after a change.
 
