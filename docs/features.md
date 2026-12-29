@@ -286,3 +286,18 @@ Switches are kept per device in `navMem.prog`.
   = the day it began (before it only each subtopic's last change is known, the page says so). `lvAtDays(days)`, `lvWith`,
   `estWith` give levels / the estimate on any day; use them for anything "over time". STATE_V stays 4.
 - Drawing a page now writes derived data (lvLog, doneAt): a test comparing the state before / after must read it after a render.
+
+## To the phone and back by QR code (2026-12-30)
+
+The person studies in the Mac app and on an Android phone (the web app). No GitHub sync (their spec), so a transfer on request:
+Nastavenia → Telefón → "Poslať do telefónu", scan, and on the phone (`#/prijat`) **Spojiť** or **Nahradiť**. The steps and the format are
+at the top of js/transfer.js, the relay and its setup in relay/README.md.
+
+- The key is made for one transfer and stands only in the QR code, after `#`. The relay is treated as a stranger: it gets ciphertext
+  only. `recvTake` takes id and key out of the address before the router stores it anywhere.
+- One scan does both directions: "Spojiť" sends the combined copy back under the same key, the computer polls for it (KV may take up
+  to a minute to show a new value elsewhere, hence "niekedy až o minútu"). An empty phone or "Nahradiť" sends nothing back.
+- `combineStates` ignores the epochs: every import starts a new one, so after the first transfer they always differ, and
+  `mergeStates` alone would let one side win outright.
+- Nothing is replaced without a button on either side; the phone's result page and the computer's toast can take it back.
+- The feature shows only with a `RELAY_URL`, not from `file://` (the relay answers known addresses only).

@@ -20,8 +20,11 @@ const TYPES = {
   ".json":"application/json", ".woff2":"font/woff2", ".woff":"font/woff", ".ttf":"font/ttf", ".svg":"image/svg+xml", ".png":"image/png"
 };
 
-/* everything comes from here; the inline bits are the theme script and KaTeX's styles */
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'";
+/* the relay the page may send a locked copy of the progress to ("Poslať do telefónu"); the same address as RELAY_URL in
+   js/data/relay.js (dev/logic/transfer.test.js compares them), "" = none */
+const RELAY = "";
+/* everything else comes from here; the inline bits are the theme script and KaTeX's styles */
+const csp = relay => `default-src 'self'; connect-src 'self'${relay ? " " + relay : ""}; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'`;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers:{"Content-Type":"application/json; charset=utf-8", "Cache-Control":"no-store"}
@@ -38,7 +41,7 @@ function hostAllowed(req, extra){
 
 /* web(): the folder with newer page files from an update ({dir, version}) or null (desktop/update.js);
    version: the version of the installed app. Both are optional (the Docker server has neither). */
-function createApp({store, where = store.dir, checkHost = true, allowedHosts = [], web = () => null, version = ""}){
+function createApp({store, where = store.dir, checkHost = true, allowedHosts = [], web = () => null, version = "", relay = RELAY}){
   const pageVersion = () => (web() || {}).version || version;
   async function api(req, url){
     const p = url.pathname;
@@ -80,7 +83,7 @@ function createApp({store, where = store.dir, checkHost = true, allowedHosts = [
                      : await fs.readFile(path.join(ROOT, rel));
       const ext = path.extname(rel).toLowerCase();
       const headers = {"Content-Type":TYPES[ext] || "application/octet-stream", "Cache-Control":"no-cache"};
-      if(ext === ".html") headers["Content-Security-Policy"] = CSP;
+      if(ext === ".html") headers["Content-Security-Policy"] = csp(relay);
       return new Response(data, {headers});
     }catch(e){
       return text("Not found", 404);
@@ -101,4 +104,4 @@ function createApp({store, where = store.dir, checkHost = true, allowedHosts = [
   };
 }
 
-module.exports = {createApp, APP_ID};
+module.exports = {createApp, APP_ID, RELAY};

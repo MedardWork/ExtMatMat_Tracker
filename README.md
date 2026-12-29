@@ -357,6 +357,7 @@ css/mobile.css                     phones (up to 760 px): the shared pages in ph
 css/phone.css                      phones: bottom bar, sheets, Dnes, full-screen theory and practice
 vendor/katex/                      KaTeX 0.16 (MIT) — formula rendering, bundled for offline use
 vendor/jsxgraph/                   JSXGraph 1.13 (MIT) — graphs and geometry; loaded when first needed
+vendor/qrcode/                     qrcode-generator 2.0 (MIT) — draws the QR code; loaded when first needed
 js/data/levels.js                  test areas (with item counts), levels, tab labels
 js/data/topics.js                  topic list T, plus BY_ID / EC_ITEMS lookups
 js/data/subtopics.js               SUBS: the subtopics of every topic
@@ -397,6 +398,8 @@ js/views/progress.js               #/pokrok: progress for a chosen period (tiles
 js/planmodel.js                    the plan as data: compile, check, compare, copy for an AI (Kalendár → Stav plánu)
 js/data/plan.js                    the default plan (none in the public app: PLAN_DEFAULT = null)
 js/views/info.js                   #/nastavenia (and the plan card's actions on Stav plánu)
+js/transfer.js                     progress to the phone and back by QR code: Nastavenia → Telefón, #/prijat
+js/data/relay.js                   the relay's address (relay/README.md); "" hides the feature
 js/main.js                         theme, global keys, startup
 
 dev/release-notes.js               the release page text: a version's section of CHANGELOG.md + download notes
@@ -406,6 +409,7 @@ dev/plan-check.js plan.json [b.json]  checks a plan file without the app: errors
                                    with a second plan or a patch, what changes and which days' blocks moved
 dev/logic-check.js [name]          the plan, pace, imports, test scores and saved data without a browser (dev/logic/, about 1 s)
 dev/app-check.js                   drives the app's own pages (overview, list, topic, calendar, Stav plánu, Nastavenia) incl. topic tests
+dev/transfer-check.js              progress by QR code, a computer and a phone in two browsers with the relay in memory
 dev/desktop-check.js               starts the real desktop app and checks pages, saving, export, links, closing
 CLAUDE.md                          the short guide for working on this repository with Claude Code
 docs/features.md                   the rules behind each feature and why they are so
@@ -416,6 +420,7 @@ server/store.js                    the SQLite database: current save, history, d
 server/app.js                      serves the files above + the save API (web-standard Request → Response)
 server/main.js                     runs it as a web server (npm start, Docker)
 desktop/main.js                    the desktop app: Electron window serving the same handler over app://
+relay/worker.mjs                   the Cloudflare Worker that carries the locked progress (setup: relay/README.md)
 build/icon.png                     app icon (a square root with rising bars; favicon.svg is the same picture)
 Dockerfile, docker-compose.yml     the Docker setup
 ```

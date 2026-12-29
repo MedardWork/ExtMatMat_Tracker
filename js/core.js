@@ -17,6 +17,7 @@
             #/kalendar[/m|t|g[/<iso>[/p]]]  the study plan as a month or week calendar; p = the diary (g = its grid of days)
             #/kalendar/s  the state of the plan: scope, pace, milestones, the plan itself
             #/uc/<id>[/<sub>]   the theory as full-screen cards (phones, js/phone/learn.js; elsewhere the Teória tab)
+            #/prijat[/<id>/<key>]  progress arriving from a computer (js/transfer.js); id and key leave the address at once
             #/cvic/<id>|mix     worked examples one by one (phones; elsewhere the Teória tab / Prehľad)
             #/kalendar    the pane and view it was left on (navMem.cal), the day last shown (calDay)
    Where things were left (navMem, below) and where the open topic was entered from (ui.from: its "←" and Esc
@@ -105,6 +106,7 @@ function parseRoute(){
                      return {view:"kalendar", mode:"t", d:e ? e.d : null, notes:true, entry:e ? e.id : null}; }
     case "info": case "nastavenia": return {view:"nastavenia"};
     case "pokrok": return {view:"pokrok"};
+    case "prijat": recvTake(p[1], p[2]); return {view:"prijat"};
     case "kalendar":
       if(!p[1]){ const c = navMem.cal;
         return c.pane === "s" ? {view:"kalendar", pane:"s", mode:"m", d:null, notes:false}
@@ -145,6 +147,7 @@ function originOf(r, hash){
     case "nastroje":   return {hash, label:r.tool && TOOLS[r.tool] ? TOOLS[r.tool].name : "Nástroje"};
     case "nastavenia": return {hash, label:"Nastavenia"};
     case "pokrok":     return {hash, label:"Pokrok"};
+    case "prijat":     return {hash, label:"Prenos"};
     case "uc":         return {hash, label:`Učenie · ${shortName(BY_ID[r.id])}`};
     case "cvic":       return {hash, label:"Precvičovanie"};
     default:           return null;

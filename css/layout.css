@@ -64,6 +64,13 @@
 .info .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #planCard p{font-size:14px;margin:0 0 10px;max-width:70ch}
 #planCard .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.send-qr{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.send-qr .qr{width:264px;height:264px;border:1px solid var(--rule);border-radius:6px;flex:none}
+.send-qr > div{flex:1 1 240px}
+.recv-tab{border-collapse:collapse;width:100%;max-width:560px;font-size:14px;margin:0 0 12px}
+.recv-tab th{text-align:left;font-weight:500;color:var(--ink-soft)}
+.recv-tab th, .recv-tab td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.recv-tab td:nth-child(2){font-weight:600}
 .info code{font:12px/1.4 var(--mono);word-break:break-all}
 .history ul{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto;border-top:1px solid var(--rule)}
 .history li{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}

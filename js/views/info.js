@@ -46,6 +46,8 @@ VIEWS.nastavenia = {
         </div>
       </section>
 
+      ${sendCardHtml()}
+
       ${store === "server" ? `<section class="card">
         <h2>História</h2>
         <p class="muted">Staršie verzie postupu, ktoré si databáza odkladá sama: počas práce každých 10 minút a vždy pred načítaním zálohy alebo vymazaním. Posledné dva dni zostávajú všetky, staršie po jednej za deň. Obnovením sa terajší stav nestratí — pribudne do histórie.</p>
