@@ -29,6 +29,7 @@ function renderTheory(host){
       <nav class="th-toc" id="thToc" aria-label="Podtémy v teórii"></nav>
       <div class="th-main" id="thMain"><p class="th-load">Načítavam teóriu…</p></div>
     </div>
+    <nav class="t-foot" id="tFoot" aria-label="Susedné témy"></nav>
   </article>`;
   drawTNav(); drawTHead();
   loadTheory(id).then(ok => {

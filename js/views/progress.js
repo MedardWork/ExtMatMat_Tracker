@@ -181,7 +181,7 @@ function progBurn(o, P){
   const m = planMeasured();
   const fcIt = m ? m.fc.items.filter(it => its.includes(it.x) && it.at) : [];
   const a = PLAN_START, b = [PLAN_END, ...fcIt.map(it => it.at)].sort().pop();
-  const W = 700, H = 230, L = 40, R = 690, Tp = 12, B = 200, span = Math.max(1, dayDiff(a, b));
+  const W = isPhone() ? 380 : 700, H = 230, L = isPhone() ? 36 : 40, R = W - 10, Tp = 12, B = 200, span = Math.max(1, dayDiff(a, b));
   const X = d => L + (R - L) * dayDiff(a, d) / span, Y = v => B - (B - Tp) * v / total;
   const step = list => { let cum = 0; const pts = [[X(a), Y(0)]]; for(const [d, s] of list.sort((p, q) => p[0].localeCompare(q[0]))){ pts.push([X(d), Y(cum)]); cum += s; pts.push([X(d), Y(cum)]); } return {pts, cum}; };
   const plan = step(its.map(x => [planEndOf(x), x.s]));
@@ -239,12 +239,12 @@ function progTable(o, P, E){
     const [pt, pc] = progPlanTxt(x, P.from, P.end);
     return `<tr>
       <th scope="row"><a href="#/tema/${x.t}">${x.t} ${esc(shortName(BY_ID[x.t]))}</a></th>
-      <td>${x.min ? progMinTxt(x.min) : "—"}</td>
-      <td>${x.exN ? `<span class="m-ok">${x.ex.ok}</span> / <span class="m-part">${x.ex.part}</span> / <span class="m-bad">${x.ex.bad}</span>` : "—"}</td>
-      <td>${x.test ? `<a class="tt-badge ${testCls(x.t, x.test.x)}" href="${testHref(x.t, x.test.x)}">${progPct(x.test.p)}</a>` : `<span class="muted">—</span>`}</td>
-      <td>${x.cMed != null ? `<span class="${x.cMed > EC_TASK_MIN ? "m-bad" : ""}">${minNum(x.cMed)} min</span>` : "—"}</td>
+      <td data-l="Čas"${x.min ? "" : ` class="nil"`}>${x.min ? progMinTxt(x.min) : "—"}</td>
+      <td data-l="Príklady"${x.exN ? "" : ` class="nil"`}>${x.exN ? `<span class="m-ok">${x.ex.ok}</span> / <span class="m-part">${x.ex.part}</span> / <span class="m-bad">${x.ex.bad}</span>` : "—"}</td>
+      <td data-l="Test"${x.test ? "" : ` class="nil"`}>${x.test ? `<a class="tt-badge ${testCls(x.t, x.test.x)}" href="${testHref(x.t, x.test.x)}">${progPct(x.test.p)}</a>` : `<span class="muted">—</span>`}</td>
+      <td data-l="Časť C"${x.cMed != null ? "" : ` class="nil"`}>${x.cMed != null ? `<span class="${x.cMed > EC_TASK_MIN ? "m-bad" : ""}">${minNum(x.cMed)} min</span>` : "—"}</td>
       <td>${dots(x.lv)} ${LV[x.lv].label}${x.lv > x.lv0 ? ` <span class="m-ok" title="z „${LV[x.lv0].label}“">↑</span>` : x.lv < x.lv0 ? ` <span class="m-bad" title="z „${LV[x.lv0].label}“">↓</span>` : ""}</td>
-      <td class="${pc}">${pt}</td></tr>`;
+      <td data-l="Plán" class="${pc}">${pt}</td></tr>`;
   }).join("");
   const sum = (f) => list.reduce((a, x) => a + f(x), 0);
   const tst = list.filter(x => x.test);

@@ -59,6 +59,7 @@ VIEWS.tema = {
         </div>
         <aside class="t-side" id="tSide"></aside>
       </div>
+      <nav class="t-foot" id="tFoot" aria-label="Susedné témy"></nav>
     </article>`;
     drawTNav(); drawTHead(); drawTSubs(); drawTPast(); drawTTests(); drawTNotes(); drawTSide();
     /* the "Teória" links beside subtopics need to know which of them the theory covers */
@@ -137,13 +138,15 @@ function drawTNav(){
     <a class="t-back" href="${back.hash}" data-act="nav-back" title="Späť, odkiaľ si tému otvoril (Esc)">← ${esc(back.label)}</a>
     <span class="t-pos">${pos + 1} / ${ui.seq.length}${ui.seqLabel ? ` · ${ui.seqLabel}` : ""}</span>
     <span class="t-steps">${arrow(prev, "prev", "‹ Predošlá", "←")}${arrow(next, "next", "Ďalšia ›", "→")}</span>`;
+  const foot = $("#tFoot");   /* phones: the neighbours by name at the end of the page, only ‹ › on top */
+  if(foot) foot.innerHTML = arrow(prev, "prev", "‹ Predošlá", "←") + arrow(next, "next", "Ďalšia ›", "→");
 }
 
 /* ---------- title + level ---------- */
 function drawTHead(){
   const id = ui.route.id, x = BY_ID[id], v = lv(id);
   const head = $("#tHead");
-  head.className = `t-head s${v}`;
+  head.className = `t-head s${v}${ui.headOpen ? " open" : ""}`;
   const upd = state.upd[id] ? `<span class="upd${changedToday(id) ? " today" : ""}">${changedToday(id) ? "zmenené dnes" : "zmenené " + fmtIso(isoOf(state.upd[id]))}</span>` : "";
   const lt = lastScored(id);
   const test = lt ? `<a class="tt-badge tg${testGrade(testPct(id, lt))}" href="#/tema/${id}/t/${lt.id}" title="Posledný test: ${esc(testName(id, lt))}, ${fmtIso(lt.d)}">test ${scoreTxt(id, lt)}</a>` : "";
@@ -162,7 +165,7 @@ function drawTHead(){
     <div class="t-level">
       <span class="lv-pill l${v}" title="Počíta sa z podtém">${LV[v].label}</span>
       ${subMeter(id)}
-      <span class="t-pct">porozumenie <b>${Math.round(understanding(id) * 100)} %</b> · ohodnotené ${ratedSubs(id)} z ${subsOf(id).length} podtém</span>
+      <span class="t-pct">porozumenie <b>${Math.round(understanding(id) * 100)} %</b><span class="t-rated"> · ohodnotené ${ratedSubs(id)} z ${subsOf(id).length} podtém</span></span>
       ${test}${upd}
     </div>
     <div class="t-rel">${isOff(id)
@@ -170,8 +173,11 @@ function drawTHead(){
       : `<button class="linkish rel-link" data-act="rel" data-id="${id}">⊘ Nebude na teste — vyradiť z odhadu</button>`}</div>
     ${topicPlanHtml(id)}
     ${ecLine}
-    ${x.m ? `<p class="t-remark">${x.m}</p>` : ""}`;
+    ${x.m ? `<p class="t-remark">${x.m}</p>` : ""}
+    <button class="t-morebtn" data-act="head-more" aria-expanded="${!!ui.headOpen}">${ui.headOpen ? "menej ▴" : "viac ▾"}</button>`;
 }
+/* phones: the head shows level and plan, the rest (past tests, leaving the topic out) on demand */
+action("head-more", () => { ui.headOpen = !ui.headOpen; drawTHead(); });
 
 /* ---------- when the plan has the topic: its own blocks and its reviews, by day (links to the calendar's week) ---------- */
 function topicPlanHtml(id){

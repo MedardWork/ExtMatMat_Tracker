@@ -1,0 +1,276 @@
+/* ============================================================
+   PHONES — up to 760 px, loaded last. Same look, other proportions: denser lists, controls big enough for
+   a finger, one day of the calendar at a time. Nothing here may change a wider window.
+   --top = where sticky rows stop: under the top bar, or at the edge while the bar is away (js/mobile.js).
+   ============================================================ */
+
+/* parts that exist only on phones */
+.row-lv, .ds, .t-foot, .t-morebtn, .ag-day.off{display:none}
+
+@media (max-width:760px){
+  body{--top:var(--bar-h);-webkit-tap-highlight-color:transparent}
+  body.bar-off{--top:0px}
+  html{-webkit-text-size-adjust:100%}
+  button, a, summary, label, select{touch-action:manipulation}
+  /* below 16 px iOS zooms the page in when a field gets the focus */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea{font-size:16px!important}
+  input[type=range]{min-height:32px}
+
+  /* ---------- top bar and section nav ---------- */
+  /* not a transform: the section nav inside is position:fixed and would move with it */
+  .appbar{transition:top .2s ease}
+  body.bar-off .appbar{top:calc(-1 * var(--bar-h))}
+  .appbar-in{gap:10px;padding:0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left))}
+  .steps{margin-right:0}
+  .steps button{width:40px;height:40px;border-color:transparent;background:none}
+  .steps button:disabled{border-color:transparent;opacity:.25}
+  .appbar-tools{gap:2px}
+  .mini-clock{margin-right:6px}
+  .theme-btn{padding:11px}
+  .mainnav a, .mainnav .nav-search{min-height:48px}
+  .page{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+  .page-head{margin-bottom:12px}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom));width:max-content}
+
+  /* ---------- shared controls ---------- */
+  .btn{min-height:44px}
+  .btn.small{min-height:40px}
+  .seg button{min-height:42px;font-size:12px}
+  button.chip, .chip > a{min-height:38px}
+  .filters button, .prog-chip{min-height:38px}
+  .fold > summary, .levels-help summary{padding:6px 0}
+  .ec-scope{display:flex;flex-wrap:nowrap;width:100%;border-radius:8px}
+  .ec-opt{flex:1;padding:0 4px;min-height:40px;text-align:center}
+
+  /* ---------- Prehľad: today first ---------- */
+  .overview .page-head{display:none}
+  .overview .ov-grid{gap:12px;grid-template-columns:minmax(0,1fr)}
+  .overview .ov-main{display:contents}
+  .overview .ov-grid > *, .overview .ov-main > *, .overview .ov-side > *{margin:0}
+  .overview .welcome{margin-bottom:12px}
+  .plan-today{order:1} .gauge{order:2} .overview .next{order:3} .overview .plan-pace{order:4} .overview .tests-card{order:5} .overview .clock{order:6}
+  .overview .card, .overview .next{padding:14px}
+  .gauge-h span{display:none}
+  .readout{margin-top:10px}
+
+  /* ---------- Témy: a row = name, state and level; a tap on the level opens the rest ---------- */
+  .tabs{flex-wrap:nowrap}
+  .tab{flex:1;text-align:center;white-space:nowrap;padding:12px 4px}
+  .topics .intro > .fold, .levels-help{display:none}
+  .topics .intro{margin-top:10px}
+  .topics .ec-line .muted{line-height:1.9}
+  .list-tools{top:calc(var(--top) - 54px);margin-top:4px;padding-bottom:6px;transition:top .2s ease}
+  .list-tools .search{height:42px}
+  .filters{margin-top:10px}
+  .filters .desc-all{display:none}
+  .area-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:14px;margin:0 -14px;padding:0 14px}
+  .area-jump > span{display:none}
+  .area-jump button{flex:0 0 auto;min-height:36px;font-size:13px}
+  .area{margin-top:14px;scroll-margin-top:calc(var(--bar-h) + 56px)}
+  .area-head h3{font-size:17px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;padding:10px 0 10px 10px;scroll-margin-top:calc(var(--bar-h) + 64px)}
+  .row-main{grid-column:1/-1;grid-row:1}
+  .row-name{display:block;font-size:16px;padding-right:96px;min-height:30px}
+  .row-name .go{display:none}
+  .row-meta{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
+  .row-meta > *{margin:0}
+  .note-prev{padding:8px 9px;margin-top:7px}
+  .row-lv{
+    display:inline-flex;align-items:center;gap:5px;grid-column:2;grid-row:1;position:relative;z-index:1;appearance:none;border:0;cursor:pointer;
+    font:600 12px/1 var(--sans);padding:8px 10px;
+  }
+  .row-lv::after{content:"▾";font-size:9px;opacity:.8}
+  .row.open .row-lv::after{content:"▴"}
+  .row-lv::before{content:"";position:absolute;inset:-9px -6px -9px -12px}   /* a finger's worth around the pill */
+  .row .desc-toggle, .row .row-side{display:none}
+  .row.open .desc-toggle{display:block;font-size:13px;padding:10px 0}
+  .row.open .row-side{display:flex;flex-wrap:wrap;grid-column:1/-1;grid-row:2;margin-top:8px;gap:8px}
+  .row.open .row-side .seg{flex:1 1 100%}
+  .row.open .row-side .seg button{min-height:46px;font-size:12px}
+  .row.open .note-btn{flex:1;font-size:13px;padding:13px 9px;text-align:center}
+  .row.open .rel-btn{border-color:var(--rule);background:var(--panel);min-width:46px;min-height:42px;color:var(--ink-soft)}
+
+  /* ---------- topic page ---------- */
+  .page.topic{padding-top:6px}
+  .t-nav{flex-wrap:nowrap;gap:10px;margin-bottom:6px;min-height:42px}
+  .t-back{padding:12px 0;overflow:hidden;text-overflow:ellipsis}
+  .t-steps{flex:0 0 auto;margin-left:auto}
+  .t-nav .t-step{flex:none;width:42px;height:40px;padding:0;align-items:center;justify-content:center}
+  .t-nav .t-step b, .t-nav .t-step > span{display:none}
+  .t-nav .t-step::before{content:"‹";font:400 22px/1 var(--sans);color:var(--ink);margin-top:-3px}
+  .t-nav .t-step.next::before{content:"›"}
+  .t-foot{display:flex;gap:8px;margin-top:26px}
+  .t-foot .t-step{flex:1;max-width:none;padding:11px 12px}
+  .t-head{padding:12px 14px 10px}
+  .t-title{font-size:21px;margin-top:5px}
+  .t-level{margin-top:10px;gap:8px 10px}
+  .t-rated{display:none}
+  .t-plan{margin-top:8px}
+  .t-pday{padding-top:6px;padding-bottom:6px}
+  .t-head:not(.open) .t-rel, .t-head:not(.open) .t-ec, .t-head:not(.open) .t-remark, .t-head:not(.open) .t-weight{display:none}
+  .t-head{position:relative}
+  .t-kicker{padding-right:56px}
+  .t-morebtn{display:block;position:absolute;top:0;right:0;appearance:none;border:0;background:none;cursor:pointer;font:600 12.5px/1 var(--sans);color:var(--dk);padding:14px 14px 16px}
+  .t-tabs{
+    display:flex;position:sticky;top:var(--top);z-index:6;margin:10px -14px 0;padding:5px 8px;gap:2px;transition:top .2s ease;
+    border:0;border-bottom:1px solid var(--rule);border-radius:0;background:var(--paper);
+  }
+  .t-tabs a{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:42px;padding:4px 6px;font-size:13px;line-height:1.2}
+  .t-tabs small{font-size:10.5px;margin:1px 0 0}
+  .theory .t-tabs a{min-height:36px}
+  .theory .t-tabs small{display:none}
+  .sub-name{font-size:15.5px}
+  .sub-th, .sub-new, .sub-notes{padding-top:8px;padding-bottom:8px}
+  .sub-row .seg button{min-height:42px;font-size:11.5px}
+  .note, .test, .t-subs, .t-past, .t-tests{scroll-margin-top:calc(var(--bar-h) + 62px)}
+
+  /* past tasks: the year, the key and the stopwatch are the things to hit */
+  .tp-id, .tp-key{padding:8px 0}
+  .ect-go{display:inline-flex;align-items:center;min-height:38px;padding:0 16px}
+  .tp-chip{min-height:36px}
+
+  .nlv button{min-height:34px;padding-left:10px;padding-right:10px}
+  .note-fold{min-width:36px;min-height:36px;margin-left:-10px}
+  .note-acts button{min-height:40px}
+
+  /* ---------- theory ---------- */
+  .th-cols{margin-top:0}
+  .th-toc{position:sticky;top:calc(var(--top) + 47px);z-index:5;margin:0 -14px 14px;padding:6px 14px;scrollbar-width:none;background:var(--paper);border-bottom:1px solid var(--rule);transition:top .2s ease}
+  .th-toc a{padding:8px 11px}
+  .th-meta{margin:4px 0}
+  .th-sec{scroll-margin-top:calc(var(--bar-h) + 100px)}
+  .tw-h, .tw-take, .tw-hint{padding-left:14px;padding-right:14px}
+  .tw{isolation:isolate}   /* a graph's labels stay under the sticky rows */
+  .tw-foot button{min-height:40px;padding:6px 12px}
+  .tw-full.tw-pin .tw-board{top:var(--top);transition:top .2s ease}
+
+  /* ---------- Kalendár: seven days to tap, one shown ---------- */
+  .cal .page-head{display:none}
+  .cal-bar{gap:10px 8px;margin-bottom:10px;flex-wrap:wrap}
+  .cal-segs{display:contents}
+  .cal-segs .cal-mode:first-child{order:-1;flex:1 1 100%}
+  .cal-segs .cal-mode:first-child button{flex:1;font-size:13px}
+  /* the view on screen needs no button, only the others do */
+  .cal-segs .cal-mode:nth-child(2){margin-left:auto}
+  .cal-segs .cal-mode:nth-child(2) button{color:var(--dk);font-size:13px;padding:0 11px;min-height:40px}
+  .cal-segs .cal-mode:nth-child(2) button[aria-pressed="true"]{display:none}
+  .cal-navb{gap:4px}
+  .cal-navb .btn{min-width:40px;padding:0 10px;font-size:15px}
+  .cal-navb .btn.here{display:none}
+  .cal-navb h2{order:0;margin:0 4px;font-size:16.5px;white-space:nowrap}
+  .cal-navb .btn[data-dir="1"]{order:1}
+  .cal-navb [data-act="cal-today"]{order:2;font-size:13px}
+  .cal-yr{display:none}
+  .cal.stav .cal-navb, .cal.notes .cal-navb:not(:has(.btn)){display:none}
+
+  .ds{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px;margin:0 -4px 10px}
+  .ds button{
+    appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:7px 0 6px;
+    border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);
+  }
+  .ds span{font:500 11px/1 var(--sans);color:var(--ink-soft)}
+  .ds b{font:600 18px/1 var(--serif)}
+  .ds em{display:flex;align-items:center;justify-content:center;height:8px}
+  .ds .dot{width:8px;height:8px;margin:0 -1px;box-shadow:0 0 0 1px var(--panel)}
+  .ds-t{width:7px;height:7px;border-radius:1.5px;background:var(--dk);margin-left:3px}
+  .ds .today{border-color:var(--dk);box-shadow:inset 0 0 0 1px var(--dk)}
+  .ds .today b, .ds .today span{color:var(--dk)}
+  .ds .off{opacity:.45}
+  .ds [aria-pressed="true"]{background:var(--dk);border-color:var(--dk)}
+  .ds [aria-pressed="true"] b, .ds [aria-pressed="true"] span{color:var(--on-ink)}
+  .ds [aria-pressed="true"] .ds-t{background:var(--on-ink)}
+  .ds [aria-pressed="true"] .dot{box-shadow:0 0 0 1.5px var(--on-ink)}
+  .ag-day, .cn-day{display:none}
+  .ag-day.sel, .cn-day.sel{display:block}
+  .ag-day.off.sel{padding:14px}
+
+  .cal-main{display:flex;flex-direction:column}
+  .cal-main > .cal-weekhead{order:3;margin-top:4px}
+  .ag-day .wk-dh{padding:10px 12px}
+  .ag-day .wk-dh > b{font:600 17px/1.2 var(--serif)}
+  .ag-day ul{padding:0 12px 6px}
+  .ag-day li{grid-template-columns:82px 10px minmax(0,1fr)}
+  .ag-day li:not(.has):not(.k-math):not(.k-test){padding:3px 0;border-top-color:transparent;font-size:12.5px}
+  .ag-day li:not(.has):not(.k-math):not(.k-test) .ag-t{font-weight:400}
+  .ag-day li:not(.has):not(.k-math):not(.k-test) + li.has{border-top-color:var(--rule)}
+  .ag-day li.has{padding:10px 0}
+  .ag .sl-it .sl-n{font-size:16px}
+  .ag .sl-it .sl-meta{font-size:12.5px}
+  .ag-day li.now{background:linear-gradient(90deg,var(--dk-bg),transparent 85%);box-shadow:-12px 0 0 var(--dk-bg), inset 2px 0 0 var(--dk);padding-left:0}
+  .ag-day li.now .ag-t{color:var(--dk);font-weight:700;padding-left:6px}
+
+  /* month: the whole cell opens its day; a test is a small square, its score waits in the day */
+  .cal-cell{min-height:70px}
+  .cal-cell a, .cal-cell .ci{pointer-events:none}
+  .cal-cell .cal-tt, .cal-cell .tt-badge, .cal-cell .ci-s{
+    display:inline-block;width:9px;height:9px;padding:0;margin:2px 2px 0 0;border:0;border-radius:2px;background:var(--gc);font-size:0;overflow:hidden;vertical-align:top;
+  }
+  .cal-legend{line-height:1.9}
+
+  .cal .hm-stats{gap:4px 16px;margin:0 0 10px}
+  .cal .hm-stats > div{display:flex;align-items:baseline;gap:5px}
+  .cal .hm-stats b{font-size:18px}
+  .cn-day{padding:14px}
+  .cn-tadd, .cn-add{min-height:40px}
+  .cn-tnote{padding:7px 0}
+  .stav .ec-cols{grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px}
+  .stav .ec-col{padding:8px;font-size:12px}
+  .plan-pace a, #planForecast a{line-height:1.75}
+
+  /* ---------- Pokrok ---------- */
+  .prog .page-head .sub{font-size:13px}
+  .prog-ctl{padding:12px 14px}
+  .prog-row:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -14px;padding:0 14px}
+  .prog-row:first-child > *{flex:0 0 auto}
+  .prog-row:first-child > .prog-lbl{display:none}
+  .prog-row:nth-child(2){display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
+  .prog-row:nth-child(2) label, .prog-scope{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+  .prog-row select{width:100%;min-height:42px;text-overflow:ellipsis}
+  .prog-scope{grid-column:1/-1}
+  .prog-tiles{grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
+  .prog-tile{padding:9px 10px}
+  .prog-tile .prog-spark{width:44px}
+  .prog-tv{gap:0 7px}
+  .prog-tv b{font-size:22px}
+  .prog .card{padding:14px;margin-bottom:12px}
+  .prog-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+  .prog-pills > *{flex:0 0 auto}
+  .pb{min-width:0}
+  .pb-fig{flex-basis:100%}
+  .pb-side{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px}
+  .pb-v{grid-column:1/-1;font-size:13px}
+  .pm-row{display:block}
+  .pm-a{width:auto;margin-bottom:3px}
+  .pm-sqs{gap:4px}
+  .pm-sq{width:24px;height:24px}
+
+  /* the topic table: one block per topic, empty columns left out */
+  .pt{display:block;min-width:0}
+  .pt thead, .pt tbody, .pt tfoot{display:block}
+  .pt thead tr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 6px}
+  .pt thead th{flex:0 0 auto;border:0;background:none}
+  .pt thead th:last-child{display:none}
+  .pt-sort{border:1px solid var(--rule);border-radius:999px;padding:10px 12px;white-space:nowrap}
+  .pt-sort.on{border-color:var(--ink)}
+  .pt tbody tr, .pt tfoot tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+  .pt tbody th, .pt tfoot th{flex:1 1 100%;padding:0;border:0;font:600 15px/1.35 var(--serif)}
+  .pt tbody th a{display:block;padding:3px 0}
+  .pt tbody td, .pt tfoot td{padding:0;border:0;font-size:13px}
+  .pt td.nil{display:none}
+  .pt td[data-l]::before{content:attr(data-l) " ";color:var(--ink-soft);font-weight:400}
+  .pt tfoot td:empty{display:none}
+
+  /* ---------- Nástroje: two in a row ---------- */
+  .tools .page-head .sub{display:none}
+  .tool-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
+  .tool-card{padding:8px 8px 12px;gap:4px}
+  .tool-card em{font-size:10.5px;margin-top:4px}
+  .tool-card b{font-size:15px}
+  .tool-card > span{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tool-presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+  .tool-presets > *{flex:0 0 auto}
+
+  /* ---------- Nastavenia: no keyboard here ---------- */
+  .keys-card{display:none}
+  .info .tools .btn{flex:1 1 45%;justify-content:center}
+}

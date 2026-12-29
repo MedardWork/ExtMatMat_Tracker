@@ -52,7 +52,7 @@ VIEWS.nastavenia = {
         <div id="history" class="history"><p class="muted">Načítavam…</p></div>
       </section>` : ""}
 
-      <section class="card">
+      <section class="card keys-card">
         <h2>Klávesové skratky</h2>
         <table class="keys"><tbody>${SHORTCUTS.map(([k, what]) =>
           `<tr><td>${k}</td><td>${what}</td></tr>`).join("")}</tbody></table>

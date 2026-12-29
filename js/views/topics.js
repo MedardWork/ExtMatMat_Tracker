@@ -141,13 +141,15 @@ function rowHtml(x){
     ? `<a class="note-btn has" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}" title="${notes.length} ${skNotes(notes.length)}">✎ ${notes.length}</a>`
     : `<a class="note-btn" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}" data-new="1" title="Otvorí tému s novou poznámkou">+ Poznámka</a>`;
 
-  return `<div class="row s${v}${x.t === "a" && !topicIn(x.id) ? " ec-out" : ""}" id="row-${x.id}">
+  const open = ui.openRow === x.id;   /* phones: level buttons, description and the rest of the row (css/mobile.css) */
+  return `<div class="row s${v}${x.t === "a" && !topicIn(x.id) ? " ec-out" : ""}${open ? " open" : ""}" id="row-${x.id}">
     <div class="row-main">
       <a class="row-name" href="#/tema/${x.id}" data-act="from-list" data-id="${x.id}">${gluedArrow(x.n)}</a>
       ${descHtml}
       <div class="row-meta">${meta}</div>
       ${preview}
     </div>
+    <button class="row-lv lv-pill l${v}" data-act="row-open" data-id="${x.id}" aria-expanded="${open}" aria-label="Úroveň: ${LV[v].label}. Zmeniť úroveň, popis, poznámka">${LV[v].label}</button>
     <div class="row-side">
       ${levelSeg(x.id)}
       ${noteBtn}
@@ -192,6 +194,16 @@ function relBtn(x){
 }
 
 /* ---------- actions ---------- */
+/* phones: a row shows its level as one button; it opens the five levels and the row's other controls */
+action("row-open", el => {
+  const id = el.dataset.id;
+  ui.openRow = ui.openRow === id ? null : id;
+  $$("#list .row").forEach(r => {
+    const on = r.id === "row-" + ui.openRow, b = $(".row-lv", r);
+    r.classList.toggle("open", on);
+    if(b) b.setAttribute("aria-expanded", on);
+  });
+});
 onInput("list-search", el => { ui.query = el.value.trim(); renderList(); });
 
 action("filter", el => { ui.filter = el.dataset.f; renderFilters(); renderList(); });

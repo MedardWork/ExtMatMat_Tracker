@@ -321,7 +321,8 @@ function flashEl(el){
 /* a topic's button sets all its subtopics at once — undoable when they differed */
 action("lv", el => {
   const id = el.dataset.id, v = Number(el.dataset.v);
-  if(allSubsAt(id, v)) return;
+  ui.openRow = null;   /* phones: the row's level buttons close once a level is chosen (js/views/topics.js) */
+  if(allSubsAt(id, v)){ $$(".row.open").forEach(r => r.classList.remove("open")); return; }
   const before = setLevel(id, v);
   save();
   refresh("level");

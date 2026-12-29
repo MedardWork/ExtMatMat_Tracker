@@ -367,6 +367,29 @@ function dayHeader(d){
   </div>`;
 }
 
+/* phones: the week as seven days to tap, the chosen one is shown below (css/mobile.css hides the others).
+   Dots = the day's topics in their level colours (map: the diary's topics), a square = a topic test */
+function dayStrip(anchor, map){
+  const m = mondayOf(anchor), t = todayIso();
+  return `<div class="ds" role="group" aria-label="Dni týždňa">${[0,1,2,3,4,5,6].map(k => {
+    const d = addDays(m, k);
+    const lvs = map ? (d <= t && map[d] ? dayTopics(d).map(r => lv(r.t)) : []) : (PLAN_BY_DAY[d] || []).map(p => itemLevel(p.it));
+    const marks = lvs.slice(0, 4).map(v => `<i class="dot l${v}"></i>`).join("") + (testsOnDay(d).length || planTestOn(d) ? `<i class="ds-t"></i>` : "");
+    return `<button data-act="cal-day" data-d="${d}" class="${d === t ? "today" : ""}${!map && !inPlan(d) ? " off" : ""}" aria-pressed="${d === anchor}"
+      aria-label="${WEEKDAYS[dateOf(d).getDay()]} ${fmtD(d)}"><span>${WD_SHORT[dateOf(d).getDay()]}</span><b>${dateOf(d).getDate()}</b><em>${marks}</em></button>`;
+  }).join("")}</div>`;
+}
+/* show another day in place: the history entry follows it, it does not grow by one per tap */
+function calShowDay(d){
+  const r = ui.route;
+  if(cal.edit) closeNote();
+  history.replaceState(history.state, "", calHash(r.mode, d, r.notes));
+  ui.route = parseRoute();
+  navStack[navCur] = navEntry(ui.route, location.hash);
+  navKeep(); drawSteps(); rerenderCal();
+}
+action("cal-day", el => calShowDay(el.dataset.d));
+
 function weekGrid(anchor){
   const m = mondayOf(anchor), t = todayIso();
   const days = [0,1,2,3,4,5,6].map(k => addDays(m, k));
@@ -376,6 +399,7 @@ function weekGrid(anchor){
   let heads = `<div class="wk-corner"></div>`, cols = `<div class="wk-hours" style="height:${H}px">${hours.join("")}</div>`, agenda = "";
   for(const d of days){
     if(!inPlan(d)){
+      agenda += `<section class="ag-day off${d === anchor ? " sel" : ""}"><p class="muted">${d < PLAN_START ? "Pred začiatkom plánu." : "Po skončení plánu."}</p></section>`;
       heads += `<div class="wk-dh off"><b>${fmtDW(d)}</b><span>${d < PLAN_START ? "pred plánom" : PLAN_END > PLAN_EXAM ? "po pláne" : "po maturite"}</span>${dayTestLines(d)}</div>`;
       cols += `<div class="wk-col off" style="height:${H}px"></div>`;
       continue;
@@ -393,10 +417,12 @@ function weekGrid(anchor){
       if(mins > H0 * 60 && mins < H1 * 60) sl += `<i class="wk-now" style="top:${(mins - H0 * 60) * PX / 60}px"></i>`;
     }
     cols += `<div class="wk-col${d === t ? " today" : ""}" style="height:${H}px">${sl}</div>`;
-    agenda += `<section class="ag-day${d === t ? " today" : ""}">${dayHeader(d)}<ul>${groupSlots(PLAN_SLOTS[d]).map(s =>
-      `<li class="ag k-${s.k}${s.it ? " has" : ""}"><span class="ag-t">${s.f}–${s.t}</span><i class="sw k-${s.k}"></i><div>${slotBody(s, d, false)}</div></li>`).join("")}</ul></section>`;
+    const nowT = d === t ? new Date().toTimeString().slice(0, 5) : "";
+    agenda += `<section class="ag-day${d === t ? " today" : ""}${d === anchor ? " sel" : ""}">${dayHeader(d)}<ul>${groupSlots(PLAN_SLOTS[d]).map(s =>
+      `<li class="ag k-${s.k}${s.it ? " has" : ""}${nowT && nowT >= s.f && nowT < s.t ? " now" : ""}"><span class="ag-t">${s.f}–${s.t}</span><i class="sw k-${s.k}"></i><div>${slotBody(s, d, false)}</div></li>`).join("")}</ul></section>`;
   }
-  return `${weekHead(m)}
+  return `${dayStrip(anchor)}
+    ${weekHead(m)}
     <div class="wk"><div class="wk-grid">${heads}${cols}</div></div>
     <div class="wk-agenda">${agenda}</div>`;
 }
@@ -561,14 +587,14 @@ function notesCell(map){
 
 function notesWeek(anchor, map){
   const m = mondayOf(anchor), t = todayIso();
-  let html = "";
+  let html = dayStrip(anchor, map);
   for(let k = 0; k < 7; k++){
     const d = addDays(m, k), dd = dateOf(d);
     const head = `<header class="cn-head"><b>${WEEKDAYS[dd.getDay()].replace(/^./, c => c.toUpperCase())} ${fmtD(d)}</b>
       ${d === t ? `<em>dnes</em>` : ""}${eventsOn(d).map(e => `<span class="cal-ev ${e.k || ""}">${esc(e.n)}</span>`).join("")}</header>`;
     if(d > t){
       const plan = (PLAN_BY_DAY[d] || []).filter(p => planTopicOf(p.it));
-      html += `<section class="card cn-day future">${head}${plan.length ? `<p class="muted cn-plan">Podľa plánu: ${plan.map(p => `<a href="#/tema/${planTopicOf(p.it)}">${esc(itemName(p.it))}</a>`).join(", ")}</p>` : `<p class="muted cn-plan">Ešte nenastal.</p>`}</section>`;
+      html += `<section class="card cn-day future${d === anchor ? " sel" : ""}">${head}${plan.length ? `<p class="muted cn-plan">Podľa plánu: ${plan.map(p => `<a href="#/tema/${planTopicOf(p.it)}">${esc(itemName(p.it))}</a>`).join(", ")}</p>` : `<p class="muted cn-plan">Ešte nenastal.</p>`}</section>`;
       continue;
     }
     const dn = dayNote(d), tops = dayTopics(d);
@@ -603,7 +629,7 @@ function notesWeek(anchor, map){
       ${noteField(`cn|e|${e.id}`, e.text, "+ text záznamu")}
       ${e.links.length ? `<div class="chips">${e.links.map(l => linkChip(l)).join("")}</div>` : ""}
       <button class="cn-del" data-act="cn-del" data-id="${e.id}" title="Zmazať záznam">×</button></div>`).join("");
-    html += `<section class="card cn-day${d === t ? " today" : ""}" ${dn ? `id="cn-${dn.id}"` : ""}>${head}
+    html += `<section class="card cn-day${d === t ? " today" : ""}${d === anchor ? " sel" : ""}" ${dn ? `id="cn-${dn.id}"` : ""}>${head}
       <div class="cn-dnote"><span class="cn-label">Deň</span>${noteField(`cn|day|${d}`, dn ? dn.text : "", "+ poznámka k celému dňu")}</div>
       ${ses ? `<div class="cn-olds"><span class="cn-label">${sessions.length > 1 ? "Sedenia" : "Sedenie"}</span>${ses}</div>` : ""}
       ${rows ? `<div class="cn-topics">${rows}</div>` : `<p class="muted cn-plan">V tento deň nie je nič v pláne ani ohodnotené.</p>`}
@@ -623,7 +649,7 @@ function calAnchor(r){
   return r.d || calDay() || (r.notes || PLAN_NONE || inPlan(t) ? t : t < PLAN_START ? PLAN_START : PLAN_END);
 }
 function calTitle(r, a){
-  if(r.mode === "t"){ const m = mondayOf(a), s = addDays(m, 6); return `${fmtD(m)} – ${fmtD(s)} ${dateOf(s).getFullYear()}`; }
+  if(r.mode === "t"){ const m = mondayOf(a), s = addDays(m, 6); return `${fmtD(m)} – ${fmtD(s)} <span class="cal-yr">${dateOf(s).getFullYear()}</span>`; }
   return monthOf(a).replace(/^./, c => c.toUpperCase());
 }
 
@@ -647,7 +673,7 @@ VIEWS.kalendar = {
       <div class="cal-bar">
         ${stav || grid ? `<div class="cal-navb"><h2>${stav ? "Stav plánu" : "Denník po dňoch"}</h2></div>` : `<div class="cal-navb">
           <button class="btn ghost small" data-act="cal-nav" data-dir="-1" aria-label="Predošlý">‹</button>
-          <button class="btn ghost small" data-act="cal-today">Dnes</button>
+          <button class="btn ghost small${r.mode === "t" ? a === todayIso() ? " here" : "" : monthOf(a) === monthOf(todayIso()) ? " here" : ""}" data-act="cal-today">Dnes</button>
           <button class="btn ghost small" data-act="cal-nav" data-dir="1" aria-label="Ďalší">›</button>
           <h2>${calTitle(r, a)}</h2>
         </div>`}
