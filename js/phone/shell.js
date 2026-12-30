@@ -104,6 +104,7 @@ const PH_ICON = {
   gear:`<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/>`,
   moon:`<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>`,
   plan:`<rect x="4" y="5" width="16" height="15" rx="1.500"/><path d="M4 9.500h16M9 3v4M15 3v4M8 14l2.500 2.500L16 12"/>`,
+  sync:`<path d="M4 9V4.500h4.500M15.500 4.500H20V9M20 15v4.500h-4.500M8.500 19.500H4V15"/><path d="M8 12h8"/>`,
   copy:`<rect x="8" y="8" width="12" height="12" rx="1.500"/><path d="M16 8V4.500H4.500V16H8"/>`,
   day:`<path d="M6 3.500h9l4 4V20.500H6z"/><path d="M9 11h7M9 14.500h7M9 7.500h3"/>`
 };
@@ -191,6 +192,7 @@ action("menu-open", () => openSheet(() => {
     ${phRow("plan", "Stav plánu", "rozsah, tempo, predpoveď, míľniky, zmena plánu", `href="#/kalendar/s"`)}
     ${phRow("day", "Poznámky po dňoch", "denník: čo si v ktorý deň robil", `href="${calHash("t", todayIso(), true)}"`)}
     ${phRow("copy", "Stav pre sedenie", "skopíruje krátky stav pre AI", `data-act="menu-ses"`)}
+    ${canSync() ? phRow("sync", "Zosúladiť s počítačom", "naskenovať kód z počítača", `data-act="scan-open"`) : ""}
     ${phRow("moon", dark ? "Svetlý vzhľad" : "Tmavý vzhľad", "", `data-act="theme"`)}
     ${phRow("gear", "Nastavenia", "záloha, vloženie postupu, zdroje", `href="#/nastavenia"`)}
   </div>`;

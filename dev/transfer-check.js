@@ -18,10 +18,11 @@ const ok = (c, what) => { if(!c) bad++; console.log(`${c ? "ok  " : "FAIL"} ${wh
   const store = openStore(fs.mkdtempSync(path.join(os.tmpdir(), "transfer-check-")));
   const app = createApp({ store, relay: RELAY });
   const browser = await chromium.launch(), errs = [];
-  let relayDown = false;
+  let relayDown = false, ip = 0;
+  const fromAnywhere = r => { r.headers.set("cf-connecting-ip", String(++ip)); return r; };   /* the polling is sped up here, past the relay's limit per address */
 
-  async function side(opts, name){
-    const ctx = await browser.newContext(opts);
+  async function side(opts, name, br = browser){
+    const ctx = await br.newContext(opts);
     const answer = async (route, res) => route.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: Buffer.from(await res.arrayBuffer()) });
     const asRequest = r => new Request(r.url(), { method: r.method(), headers: r.headers(), body: r.postDataBuffer() || undefined });
     const relayJs = fs.readFileSync(path.join(ROOT, "js/data/relay.js"), "utf8").replace(/RELAY_URL = "[^"]*"/, () => `RELAY_URL = "${RELAY}"`);
@@ -32,7 +33,7 @@ const ok = (c, what) => { if(!c) bad++; console.log(`${c ? "ok  " : "FAIL"} ${wh
       const f = path.join(ROOT, p);
       return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" });
     });
-    await ctx.route(RELAY + "/**", async r => relayDown ? r.abort() : answer(r, await worker.fetch(asRequest(r.request()), env)));
+    await ctx.route(RELAY + "/**", async r => relayDown ? r.abort() : answer(r, await worker.fetch(fromAnywhere(asRequest(r.request())), env)));
     const page = await ctx.newPage();
     page.setDefaultTimeout(8000);
     page.on("pageerror", e => errs.push(`${name}: ${e.message}`));
@@ -55,11 +56,22 @@ const ok = (c, what) => { if(!c) bad++; console.log(`${c ? "ok  " : "FAIL"} ${wh
   });
   /* the link is caught where the QR code is drawn */
   const send = async () => {
-    await mac.evaluate(() => { window.__svg ||= qrSvg; qrSvg = t => { window.__link = t; return window.__svg(t); }; });
+    await mac.evaluate(() => { syncPoll = 200; window.__svg ||= qrSvg; qrSvg = t => { window.__link = t; return window.__svg(t); }; });
+    if(!(await mac.$('[data-act="send-phone"]'))) await mac.click('[data-act="send-hide"]');
     await mac.click('[data-act="send-phone"]');
     await mac.waitForSelector("#sendBox .qr");
     return mac.evaluate(() => window.__link);
   };
+  const open = async (link, wait = ".recv-tab") => {
+    await phone.goto("about:blank");
+    await phone.goto(link);
+    await phone.waitForSelector(wait);
+    await phone.evaluate(() => { syncPoll = 200; });
+  };
+  const choose = async how => { await phone.click(`[data-how="${how}"]`); await phone.waitForSelector("text=Počítač je hotový"); await mac.waitForSelector("text=Hotovo, počítač a telefón majú rovnaký postup"); };
+  const notes = (page, id = "a22") => page.evaluate(id => notesOf(id).map(n => n.title).sort().join(), id);
+  const add = (page, title) => page.evaluate(async t => { addNote("a22").title = t; await save(); }, title);
+
   const link = await send();
   await shot(mac, "1-computer");
   ok(/^https:\/\/medardwork\.github\.io\/ExtMatMat_Tracker\/#\/prijat\/[\w-]{22}\/[\w-]{43}$/.test(link), "the QR code holds the app's address, an id and a key");
@@ -67,60 +79,83 @@ const ok = (c, what) => { if(!c) bad++; console.log(`${c ? "ok  " : "FAIL"} ${wh
   ok(seen.length === 1 && !seen[0].includes("TAJNE") && !seen[0].includes(key) && !seen[0].includes(Buffer.from(key, "base64url")), "the relay holds neither the text nor the key");
 
   /* ---------- an empty phone ---------- */
-  await phone.goto(link);
-  await phone.waitForSelector(".recv-tab");
-  await shot(phone, "2-phone");
+  await open(link);
   ok(await phone.evaluate(k => location.hash === "#/prijat" && !JSON.stringify([navStack, history.state, sessionStorage, localStorage]).includes(k), key), "id and key are gone from the address and the history");
-  ok(await phone.evaluate(() => isEmptyState() && !state.plan.def), "nothing changes before the button");
-  ok(kv.size === 0, "the relay forgot it after the first download");
-  await phone.click('[data-how="all"]');
+  ok(await phone.evaluate(() => isEmptyState() && !state.plan.def && document.querySelectorAll(".sync-opt").length === 1), "an empty phone: only the computer's version is offered, nothing changes before the button");
+  ok(!kv.has(link.split("/").at(-2)), "the relay forgot it after the first download");
+  await choose("mac");
   const same = async () => JSON.stringify(await mac.evaluate(() => [state.slv, state.notes, state.plan.def])) === JSON.stringify(await phone.evaluate(() => [state.slv, state.notes, state.plan.def]));
-  ok(await same(), "an empty phone: levels, notes and the plan are the same as on the computer");
-  await phone.goto("about:blank");
-  await phone.goto(link);
-  await phone.waitForSelector("#recvCard .warn");
+  ok(await same(), "levels, notes and the plan are the same on both, both say it is done");
+  ok(/verzia z počítača/.test(await mac.innerText("#sendBox")) && /nič nezmenilo/.test(await mac.innerText("#sendBox")) && /Poznámky: 1 nová/.test(await phone.innerText("#recvCard")), "each side says which version was used and what changed there");
+  ok(kv.size === 0, "nothing is left on the relay");
+  await open(link, "#recvCard .warn");
   ok(/už bol použitý/.test(await phone.innerText("#recvCard")) && await same(), "the same code again: says it was used, the saved progress stays");
 
-  /* ---------- both sides worked since: combine, and the way back ---------- */
-  await phone.evaluate(async () => { addNote("a22").title = "z telefónu"; await save(); });
-  await mac.evaluate(async () => { addNote("a22").title = "z počítača"; await save(); });
-  await phone.goto("about:blank");
-  await phone.goto(await send());
-  await phone.waitForSelector('[data-how="both"]');
-  await shot(phone, "3-phone-both");
+  /* ---------- both sides worked since ---------- */
+  await add(phone, "z telefónu"); await mac.waitForTimeout(20); await add(mac, "z počítača");
+  await open(await send());
+  await shot(phone, "2-phone-choice");
+  ok(await phone.evaluate(() => document.querySelectorAll(".sync-opt").length === 3 && /novšia/.test(document.querySelector(".recv-tab .when td").innerText)), "three choices; the computer's version is marked as the newer one");
   ok(await phone.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "the preview fits the phone");
-  await phone.click('[data-how="both"]');
-  await phone.waitForFunction(() => /na ceste do počítača/.test(document.querySelector("#recvCard").innerText));
-  await mac.waitForSelector('[data-act="back-use"]');
-  await shot(mac, "4-computer-back");
-  ok(await mac.evaluate(() => state.notes.a22.length === 1), "the computer changes nothing before the button");
-  await mac.evaluate(async () => { addNote("a22").title = "medzitým"; await save(); });
-  await mac.click('[data-act="back-use"]');
-  ok(await mac.evaluate(() => state.notes.a22.map(n => n.title).sort().join() === "medzitým,z počítača,z telefónu"), "the way back: the phone's note arrives, one written meanwhile stays");
-  ok(await phone.evaluate(() => state.notes.a22.map(n => n.title).sort().join() === "z počítača,z telefónu"), "the phone has both notes");
+  await add(mac, "medzitým");
+  await choose("both");
+  await shot(phone, "3-phone-done"); await shot(mac, "4-computer-done");
+  ok(await notes(mac) === "medzitým,z počítača,z telefónu" && await notes(phone) === "z počítača,z telefónu", "Spojiť: the notes of both on both, one written meanwhile on the computer stays");
+  await mac.click('[data-act="send-undo"]');
+  ok(await notes(mac) === "medzitým,z počítača", "the computer can take it back");
   await phone.click('[data-act="recv-undo"]');
-  ok(await phone.evaluate(() => state.notes.a22.map(n => n.title).join() === "z telefónu"), "the phone can take it back");
   await phone.reload(); await phone.waitForTimeout(400);
-  ok(await phone.evaluate(() => state.notes.a22.map(n => n.title).join() === "z telefónu"), "… also after a reload");
+  ok(await notes(phone) === "z telefónu", "the phone can take it back, also after a reload");
+  await open(await send());
+  await mac.evaluate(() => { location.hash = "#/temy/a"; });
+  await phone.click('[data-how="phone"]');
+  await mac.waitForFunction(() => /Hotovo/.test(document.querySelector("#toast").innerText));   /* not the toast of the undo above */
+  ok(await notes(mac) === "z telefónu" && await notes(phone) === "z telefónu" && /Hotovo/.test(await mac.innerText("#toast")), "Z telefónu: the computer has the phone's version and says so on any page");
+  await mac.evaluate(() => { location.hash = "#/nastavenia"; });
+  await mac.waitForSelector("text=verzia z telefónu");
+
+  /* ---------- the app's own scanner: the code as a picture in front of a made-up camera ---------- */
+  {
+    const l = await send(), q = require("../vendor/qrcode/qrcode.js")(0, "M");
+    q.addData(l); q.make();
+    const S = 480, n = q.getModuleCount(), cell = Math.floor(S / (n + 12)), off = Math.floor((S - n * cell) / 2), y = Buffer.alloc(S * S, 235);
+    for(let r = 0; r < n * cell; r++) for(let c = 0; c < n * cell; c++) if(q.isDark(Math.floor(r / cell), Math.floor(c / cell))) y[(r + off) * S + c + off] = 16;
+    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "transfer-cam-")), "qr.y4m"), frame = Buffer.concat([Buffer.from("FRAME\n"), y, Buffer.alloc(S * S / 2, 128)]);
+    fs.writeFileSync(f, Buffer.concat([Buffer.from(`YUV4MPEG2 W${S} H${S} F10:1 Ip A1:1 C420jpeg\n`), ...Array(10).fill(frame)]));
+    const cam = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--use-file-for-fake-video-capture=" + f] });
+    const p2 = await side({ ...devices["Pixel 7"] }, "scanner", cam);
+    await p2.goto(PAGES + "/ExtMatMat_Tracker/#/");
+    await p2.click('[data-act="menu-open"]');
+    await p2.click('#sheet [data-act="scan-open"]');
+    await p2.waitForSelector(".sync-opt", { timeout: 15000 });
+    ok(await p2.evaluate(() => !scan && !document.querySelector("video")), "☰ → Zosúladiť s počítačom: the camera reads the code, the choice appears, the camera is off");
+    await cam.close();
+    await phone.goto(PAGES + "/ExtMatMat_Tracker/#/nastavenia");
+    await phone.click('#sendCard [data-act="scan-open"]');
+    await phone.waitForSelector("#recvCard .warn");
+    ok(/[Ff]otoaparát/.test(await phone.innerText("#recvCard .warn")), "no camera: says so");
+  }
 
   /* ---------- what goes wrong ---------- */
   const l2 = await send();
-  await phone.goto("about:blank");
-  await phone.goto(l2.slice(0, -1) + (l2.endsWith("A") ? "E" : "A"));
-  await phone.waitForSelector("#recvCard .warn");
+  await open(l2.slice(0, -1) + (l2.endsWith("A") ? "E" : "A"), "#recvCard .warn");
   ok(/nedal odomknúť/.test(await phone.innerText("#recvCard")), "a wrong key opens nothing");
-  await phone.goto("about:blank");
-  await phone.goto(l2.slice(0, -9));
+  await open(l2.slice(0, -9), "#recvCard .warn");
   ok(/nie je celý/.test(await phone.innerText("#recvCard")), "half a link is refused before anything is downloaded");
   const l3 = await send();
   relayDown = true;
-  await phone.goto("about:blank");
-  await phone.goto(l3);
-  await phone.waitForSelector('[data-act="recv-again"]');
+  await open(l3, '[data-act="recv-again"]');
   relayDown = false;
   await phone.click('[data-act="recv-again"]');
   await phone.waitForSelector(".recv-tab");
-  ok(true, "no internet: says so, and a second try works");
+  relayDown = true;
+  await phone.click('[data-how="both"]');
+  await phone.waitForSelector('[data-act="back-again"]');
+  relayDown = false;
+  await phone.click('[data-act="back-again"]');
+  await phone.waitForSelector("text=Počítač je hotový");
+  ok(true, "no internet while loading or answering: says so, and a second try works");
+  await send();
   relayDown = true;
   await mac.click('[data-act="send-phone"]');
   await mac.waitForSelector("#sendBox .warn");

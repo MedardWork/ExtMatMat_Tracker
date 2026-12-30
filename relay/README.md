@@ -1,4 +1,4 @@
-# The relay for "Poslať do telefónu"
+# The relay between the computer and the phone
 
 `worker.mjs` is a small Cloudflare Worker that holds a locked copy of the progress for at most 10 minutes, between the computer that
 shows the QR code and the phone that scans it. It never sees the key. The free plan is enough (no card): 100,000 requests and

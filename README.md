@@ -358,6 +358,7 @@ css/phone.css                      phones: bottom bar, sheets, Dnes, full-screen
 vendor/katex/                      KaTeX 0.16 (MIT) — formula rendering, bundled for offline use
 vendor/jsxgraph/                   JSXGraph 1.13 (MIT) — graphs and geometry; loaded when first needed
 vendor/qrcode/                     qrcode-generator 2.0 (MIT) — draws the QR code; loaded when first needed
+vendor/jsqr/                       jsQR 1.4 (Apache 2.0) — reads the QR code where the browser can't; loaded when first needed
 js/data/levels.js                  test areas (with item counts), levels, tab labels
 js/data/topics.js                  topic list T, plus BY_ID / EC_ITEMS lookups
 js/data/subtopics.js               SUBS: the subtopics of every topic

@@ -70,7 +70,24 @@
 .recv-tab{border-collapse:collapse;width:100%;max-width:560px;font-size:14px;margin:0 0 12px}
 .recv-tab th{text-align:left;font-weight:500;color:var(--ink-soft)}
 .recv-tab th, .recv-tab td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.recv-tab td:nth-child(2){font-weight:600}
+.recv-tab .when td{font-weight:600}
+.recv-tab em{display:inline-block;font:600 11px/1.5 var(--sans, inherit);font-style:normal;color:var(--on-level);background:var(--l3);border-radius:4px;padding:0 6px;white-space:nowrap}
+#recvCard h2{font-size:17px;margin:18px 0 10px;color:var(--ink)}
+.sync-opts{display:grid;gap:8px;max-width:560px}
+.sync-opt{text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:11px 14px;cursor:pointer}
+.sync-opt:hover{background:var(--hover)}
+.sync-opt b{display:block;font-size:16px}
+.sync-opt span{font-size:14px;color:var(--ink-soft)}
+.sync-opt.main{border:2px solid var(--dk);background:var(--dk-bg)}
+.sync-line{display:flex;gap:12px;align-items:center;border-radius:8px;padding:11px 14px;margin:0 0 8px;max-width:560px;background:var(--l3-bg)}
+.sync-line i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;font-style:normal;color:var(--on-level);background:var(--l3)}
+.sync-line b{display:block}
+.sync-line span{font-size:14px;color:var(--ink-soft)}
+.sync-line.wait{background:var(--hover)} .sync-line.wait i{background:var(--l0)}
+.sync-line.bad{background:var(--l1-bg)} .sync-line.bad i{background:var(--l1)}
+p.sync-ch{margin:12px 0 2px} ul.sync-ch{margin:0 0 6px;padding-left:20px;font-size:14px}
+.scan{max-width:420px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;margin:0 0 8px}
+.scan video{width:100%;height:100%;object-fit:cover;display:block}
 .info code{font:12px/1.4 var(--mono);word-break:break-all}
 .history ul{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto;border-top:1px solid var(--rule)}
 .history li{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}

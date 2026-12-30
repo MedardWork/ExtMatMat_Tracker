@@ -147,7 +147,7 @@ function originOf(r, hash){
     case "nastroje":   return {hash, label:r.tool && TOOLS[r.tool] ? TOOLS[r.tool].name : "Nástroje"};
     case "nastavenia": return {hash, label:"Nastavenia"};
     case "pokrok":     return {hash, label:"Pokrok"};
-    case "prijat":     return {hash, label:"Prenos"};
+    case "prijat":     return {hash, label:"Počítač a telefón"};
     case "uc":         return {hash, label:`Učenie · ${shortName(BY_ID[r.id])}`};
     case "cvic":       return {hash, label:"Precvičovanie"};
     default:           return null;

@@ -64,3 +64,13 @@ test("Spojiť keeps the newer version of each piece whatever the epochs, and a d
   const want = [3, 4, ["len mac", "telefón"]];
   assert.deepEqual(out, [want, want]);
 });
+
+test("after a transfer it says what changed, in words; the same progress says nothing", () => {
+  const out = openApp().run(() => {
+    const a = migrate({v:4, slv:{["a5/" + subsOf("a5")[0].k]:2}, notes:{a5:[{id:"x", title:"stará", c:1, u:1}, {id:"y", title:"preč", c:1, u:1}]}});
+    const b = migrate({v:4, slv:{["a5/" + subsOf("a5")[0].k]:3, ["a5/" + subsOf("a5")[1].k]:1}, log:[{id:"d", d:"2027-01-01", text:"x", ts:1}],
+      notes:{a5:[{id:"x", title:"nová", c:1, u:2}, {id:"z", title:"", c:1, u:1}, {id:"w", title:"", c:1, u:1}]}});
+    return [stateChanges(a, b), stateChanges(b, migrate(JSON.parse(JSON.stringify(b)))), emptyCopy(emptyState()), emptyCopy(a)];
+  });
+  assert.deepEqual(out, [["Úrovne podtém: 1 nová, 1 zmenená", "Poznámky: 2 nové, 1 zmenená, 1 zmazaná", "Denník: 1 nový"], [], true, false]);
+});

@@ -290,14 +290,19 @@ Switches are kept per device in `navMem.prog`.
 ## To the phone and back by QR code (2026-12-30)
 
 The person studies in the Mac app and on an Android phone (the web app). No GitHub sync (their spec), so a transfer on request:
-Nastavenia → Telefón → "Poslať do telefónu", scan, and on the phone (`#/prijat`) **Spojiť** or **Nahradiť**. The steps and the format are
-at the top of js/transfer.js, the relay and its setup in relay/README.md.
+Nastavenia → Telefón → "Zosúladiť s telefónom", scan (the phone's camera, or ☰ → "Zosúladiť s počítačom" in the installed app).
+The steps and the format are at the top of js/transfer.js, the relay and its setup in relay/README.md.
 
+- **Say what happened** (the person, after the first try: "neviem či sa naozaj niečo zmenilo"): the phone shows both versions with their
+  last change and asks "Ktorú verziu chceš použiť?" (both combined / the computer's / the phone's); afterwards both sides show ✓, which
+  version was used and what changed there (`stateChanges`), and Nastavenia keeps "Naposledy zosúladené…". The phone says the computer is
+  done only after the computer's own answer (`ack`).
+- The choice is made once, on the phone; the computer applies it at once and offers "Vrátiť, čo tu bolo", like the phone.
 - The key is made for one transfer and stands only in the QR code, after `#`. The relay is treated as a stranger: it gets ciphertext
   only. `recvTake` takes id and key out of the address before the router stores it anywhere.
-- One scan does both directions: "Spojiť" sends the combined copy back under the same key, the computer polls for it (KV may take up
-  to a minute to show a new value elsewhere, hence "niekedy až o minútu"). An empty phone or "Nahradiť" sends nothing back.
+- KV may take up to a minute to show a new value elsewhere, hence "niekedy až o minútu". A place on the relay is emptied by whoever
+  reads it, so each direction has its own; the one for `ack` is worked out from the key, which needed no change of the worker.
 - `combineStates` ignores the epochs: every import starts a new one, so after the first transfer they always differ, and
   `mergeStates` alone would let one side win outright.
-- Nothing is replaced without a button on either side; the phone's result page and the computer's toast can take it back.
+- Any change of what is sent bumps `PACK_V`: the installed Mac app may be older than the web app, and then says to update.
 - The feature shows only with a `RELAY_URL`, not from `file://` (the relay answers known addresses only).

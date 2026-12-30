@@ -20,7 +20,7 @@ const TYPES = {
   ".json":"application/json", ".woff2":"font/woff2", ".woff":"font/woff", ".ttf":"font/ttf", ".svg":"image/svg+xml", ".png":"image/png"
 };
 
-/* the relay the page may send a locked copy of the progress to ("Poslať do telefónu"); the same address as RELAY_URL in
+/* the relay the page may send a locked copy of the progress to (js/transfer.js); the same address as RELAY_URL in
    js/data/relay.js (dev/logic/transfer.test.js compares them), "" = none */
 const RELAY = "https://maturita-prenos.mistykatsi.workers.dev";
 /* everything else comes from here; the inline bits are the theme script and KaTeX's styles */
