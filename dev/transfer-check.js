@@ -114,6 +114,26 @@ const ok = (c, what) => { if(!c) bad++; console.log(`${c ? "ok  " : "FAIL"} ${wh
   await mac.evaluate(() => { location.hash = "#/nastavenia"; });
   await mac.waitForSelector("text=verzia z telefónu");
 
+  /* ---------- the computer in an ordinary browser: the web app, also in a narrow window ---------- */
+  {
+    const web = await side({ viewport: { width: 1280, height: 900 } }, "browser");
+    await web.goto(PAGES + "/ExtMatMat_Tracker/#/nastavenia");
+    for(const w of [1280, 420]){
+      await web.setViewportSize({ width: w, height: 800 });
+      await web.reload();
+      await web.waitForSelector("#sendCard");
+      await web.evaluate(async w => { syncPoll = 200; addNote("a22").title = "prehliadač " + w; await save(); const f = qrSvg; qrSvg = t => { window.__link = t; return f(t); }; }, w);
+      await web.click('[data-act="send-phone"]');
+      await web.waitForSelector("#sendBox .qr");
+      await open(await web.evaluate(() => window.__link));
+      await phone.click('[data-how="both"]');
+      await phone.waitForSelector("text=Počítač je hotový");
+      await web.waitForSelector("text=Hotovo, počítač a telefón majú rovnaký postup");
+      const a = await notes(web), b = await notes(phone);
+      ok(a === b && a.includes("prehliadač " + w) && a.includes("z telefónu"), `the web app in a computer's browser, ${w} px wide: both have the notes of both, both say it is done`);
+    }
+  }
+
   /* ---------- the app's own scanner: the code as a picture in front of a made-up camera ---------- */
   {
     const l = await send(), q = require("../vendor/qrcode/qrcode.js")(0, "M");

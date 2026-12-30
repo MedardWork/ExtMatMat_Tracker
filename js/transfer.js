@@ -128,9 +128,10 @@ let sent = null;   /* {phase:"busy"} | {phase:"qr", svg, until} | {phase:"done",
 let sentTimer = null;
 let waiting = null;   /* {id, key}: the transfer whose answer from the phone is awaited */
 
+/* a narrow window on a computer looks like a phone, but it is the side that shows the code */
 function sendCardHtml(){
   if(!canSync()) return "";
-  if(isPhone()) return `<section class="card" id="sendCard">
+  if(isPhone() && matchMedia("(pointer:coarse)").matches) return `<section class="card" id="sendCard">
     <h2>Počítač</h2>
     <p class="muted">Zosúladí postup v telefóne a v počítači. V počítači otvor Nastavenia → Telefón a naskenuj odtiaľ kód.</p>${syncNote()}
     <div class="tools"><button class="btn" data-act="scan-open">Naskenovať kód</button></div>
