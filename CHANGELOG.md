@@ -2,6 +2,18 @@
 
 Zmeny v aplikácii Maturita z matematiky, najnovšie navrchu.
 
+## 2.6.0 (2026-12-30)
+
+Učíš sa na počítači aj v telefóne a postup máš všade rovnaký. 📱
+
+- **Počítač a telefón cez QR kód:** v Nastaveniach klikni na *Zosúladiť s telefónom* a naskenuj kód. Uvidíš obe verzie s dátumom poslednej zmeny, vyberieš jednu alebo ich spojíš a obe zariadenia potvrdia, že sa to podarilo.
+- **Bezpečný prenos:** cez internet ide len zamknutá kópia, kľúč je iba v QR kóde a kópia sa po načítaní zmaže.
+- **Nová webová verzia pre telefón:** úvod Dnes, tlačidlo Učiť sa, teória po kartách a precvičovanie s matematickou klávesnicou.
+- **Matematik A:** dve nové témy s úlohami ako na dánskej skúške, viac dôkazov a dánske pojmy pri každej téme.
+- **Opravené vkladanie postupu:** neúplný alebo pokazený text už nezmaže tvoj postup, appka ho odmietne.
+
+Túto verziu treba raz stiahnuť a nainštalovať ručne. Tvoje dáta zostanú.
+
 ## 2.5.0 (2026-12-22)
 
 Uvidíš, ako si sa posunul, a ľahšie sa vrátiš tam, kde si bol.
