@@ -125,6 +125,7 @@ THEORY.a9 = {
      [R`$\sqrt{x^2} = |x|$, nie $x$.`, R`|x| = 3`],
      ["Absolútnu hodnotu 3 majú dve čísla.", R`x = 3 \vee x = -3`]
    ],
+   opts:[R`Stratil sa koreň $x = -3$`, R`Odmocnina z 9 nie je 3`, R`Rovnica nemá riešenie`, R`Má vyjsť $x = 4{,}5$`],
    res:R`Strata koreňa $-3$.`},
   {warn:R`Ak nájdeš príklad, pre ktorý tvrdenie platí, nič si nedokázal. Ak nájdeš príklad, pre ktorý neplatí, tvrdenie „pre každé“ si vyvrátil. Asymetria je dôležitá.`}
 ]

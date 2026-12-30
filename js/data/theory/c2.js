@@ -94,6 +94,7 @@ THEORY.c2 = {
      ["Point of contact.", R`[3, f(3)] = [3, 9]`]
    ],
    ans:[6, 3, 9], ord:true,
+   want:"slope; x; y of the point",
    res:R`Slope 6 at $[3, 9]$. The equation of the tangent follows in [[c5]]: $y = 6x - 9$.`},
   {warn:R`A function can be continuous and still have no derivative: $|x|$ has a corner at 0, where secants from the left have slope $-1$ and from the right $+1$.`}
 ]

@@ -26,6 +26,7 @@ THEORY.c20 = {
      ["Length.", R`|\vec a_b| = \frac{7}{\sqrt{10}} \approx 2{,}21`]
    ],
    ans:[0.7, 2.1, 2.21359436], ord:true,
+   want:"projection x; y; length",
    res:R`$\vec a_b = (0{,}7;\ 2{,}1)$, length $\approx 2{,}21$.`},
   {tool:"analyticka", kind:"uloha", ask:R`Drag the end of $\vec u$ so that its projection on $\vec v = (1, 3)$ is exactly $\vec v$ itself.`,
    hint:"The factor u·v / |v|² must be 1, so u·v = 10, e.g. u = (4, 2) or (−2, 4).",
@@ -46,6 +47,7 @@ THEORY.c20 = {
      ["Projection on r.", R`\frac{\overrightarrow{AP} \cdot \vec r}{|\vec r|^2} = \frac{12 - 3}{10} = 0{,}9`],
      ["Foot.", R`F = (1, 1) + 0{,}9 \cdot (3, -1) = (3{,}7;\ 0{,}1)`]
    ],
+   want:"distance; foot x; y",
    res:R`$d \approx 4{,}11$, foot $F(3{,}7;\ 0{,}1)$. Check: $|PF| = \sqrt{1{,}3^2 + 3{,}9^2} \approx 4{,}11$.`},
   {tool:"analyticka", ask:R`The line through $A(1, 1)$ and $B(4, 0)$ (direction $(3, -1)$) and the point $C(5, 4)$. Compare the distance with the example, then drag $C$.`,
    take:R`the tool gets the same $\frac{13}{\sqrt{10}} \approx 4{,}11$. Points on the line have distance 0.`,

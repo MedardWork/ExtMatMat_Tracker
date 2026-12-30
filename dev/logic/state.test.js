@@ -108,3 +108,18 @@ test("answers to worked examples: comma, fractions, roots, units; a wrong number
   const chk = (res, a) => openApp().run(([res, a]) => exCheck(exExpect({ex:"", res}), exParse(a)), [res, a]);
   assert.deepEqual([["$x = 2{,}5$", "2,5"], ["$x = 2{,}5$", "5/2"], ["$2\\sqrt{3}$", "2√3"], ["$12$ cm", "12 cm"], ["$x = 4$", "5"]].map(([r, a]) => chk(r, a)), ["ok", "ok", "ok", "ok", "wrong"]);
 });
+
+test("answers to worked examples: rounding, percent, more exact than the result", () => {
+  const chk = (b, a) => openApp().run(([b, a]) => exCheck(exExpect(Object.assign({ex:""}, b)), exParse(a)), [b, a]);
+  const all = rows => rows.map(([b, a]) => chk(typeof b === "string" ? {res:b} : b, a));
+  /* a capital letter does not hide that the result is rounded: ln 2 / ln 1,035 = 20,149 */
+  assert.deepEqual(all([["About 20 years.", "20,15"], ["About 20 years.", "24"], ["Približne 410 m.", "409,8"]]), ["ok", "wrong", "ok"]);
+  assert.deepEqual(all([["$x \\doteq 1{,}771$ a $x = 3$.", "1,771; 3"], ["$x \\doteq 1{,}771$ a $x = 3$.", "1,771; 3,2"]]), ["ok", "wrong"]);
+  /* 78,5 % and 0,785 are the same number */
+  assert.deepEqual(all([["About $78{,}5\\,\\%$.", "0,785"], ["About $78{,}5\\,\\%$.", "78,5 %"], ["$\\frac{1}{4}$", "25 %"], ["$\\frac{1}{4}$", "25"],
+    [{res:"About 6,9 %", ans:[0.0687661763]}, "6,9 %"], ["$25\\,\\%$", "0,3 %"]]), ["ok", "ok", "ok", "wrong", "ok", "wrong"]);
+  /* rounded so much that the value is lost: not wrong, not right either */
+  assert.deepEqual(all([[{res:"", ans:[0.0687661763]}, "0,1"], [{res:"", ans:[0.0687661763]}, "0,07"], ["$\\frac{1}{3}$", "0,3"], ["$\\frac{1}{3}$", "0,33"]]), ["round", "ok", "round", "ok"]);
+  /* ans:[7.66] is 7,656… rounded */
+  assert.deepEqual(all([[{res:"", ans:[7.66]}, "7,656"], [{res:"", ans:[7.66]}, "7,7"], [{res:"", ans:[2.5]}, "2,54"]]), ["ok", "ok", "wrong"]);
+});

@@ -98,6 +98,7 @@ THEORY.b29 = {
      ["Bokorys: v radoch spredu najvyššie veže.", R`1,\ 2,\ 3`]
    ],
    ans:[10],
+   want:"počet kociek",
    res:"10 kociek, nárys má stĺpce 3, 1, 1, bokorys rady 1, 2, 3 (spredu dozadu). Povrch stavby je 36 štvorčekov."},
   {tool:"premietanie", kind:"uloha", ask:R`Obraz stavby je skrytý. Postav stavbu, ktorej nárys a bokorys sedia s čiarkovanými obrysmi.`,
    hint:"Stĺpec s najvyšším číslom nárysu a rad s najvyšším číslom bokorysu sa stretajú v jednom políčku: tam patrí najvyššia veža.",

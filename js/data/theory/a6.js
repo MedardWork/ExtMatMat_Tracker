@@ -69,6 +69,7 @@ THEORY.a6 = {
      [R`$x = 0{,}333\ldots$, $10x = 3{,}333\ldots$, odčítaj.`, R`9x = 3 \;\Rightarrow\; x = \tfrac{1}{3}`],
      [R`Perióda má dve číslice, násob 100.`, R`100x - x = 27 \;\Rightarrow\; x = \tfrac{27}{99} = \tfrac{3}{11}`]
    ],
+   opts:[R`$\frac{1}{3}$ a $\frac{3}{11}$`, R`$\frac{3}{10}$ a $\frac{27}{100}$`, R`$\frac{1}{3}$ a $\frac{27}{100}$`, R`$\frac{3}{10}$ a $\frac{3}{11}$`],
    res:R`$\dfrac{1}{3}$ a $\dfrac{3}{11}$.`},
   {warn:R`$\sqrt{4}$ nie je iracionálne, je to 2. Iracionálna je len odmocnina, ktorá nevyjde presne. A $0{,}\overline{3}$ je racionálne, hoci má nekonečný rozvoj, lebo sa opakuje.`}
 ],

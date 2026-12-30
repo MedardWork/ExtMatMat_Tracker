@@ -102,11 +102,13 @@ THEORY.b7 = {
      [R`Celočíselné body po riadkoch $y = 0, 1, 2, 3, 4$.`, R`5 + 4 + 3 + 2 + 1 = 15`]
    ],
    ans:[15],
+   want:"počet bodov",
    res:"Trojuholník s vrcholmi $[0; 0]$, $[4; 0]$, $[0; 4]$, obsahuje 15 bodov s celými súradnicami."},
   {ex:R`Na oblasti $x \geq 0$, $y \geq 0$, $x + y \leq 4$ nájdi najväčšiu hodnotu výrazu $x + 2y$.`,
    steps:[
      ["Najväčšia hodnota lineárneho výrazu je vo vrchole.", R`[0;\ 0]:\ 0,\quad [4;\ 0]:\ 4,\quad [0;\ 4]:\ 8`]
    ],
+   want:"najväčšia hodnota; bod x; y",
    res:R`Najväčšia hodnota je 8 v bode $[0;\ 4]$.`},
   {tool:"graf", kind:"uloha", ask:R`Oblasť $x \geq 0$, $y \geq 0$, $y \leq -x + \vb{q}$. Nastav $\vb{q}$ tak, aby mala obsah 8.`,
    hint:R`Je to pravouhlý trojuholník s odvesnami $q$ a $q$: obsah $\frac{q^2}{2}$.`,

@@ -62,6 +62,7 @@ THEORY.b37 = {
      ["Súčet riadku 5.", R`2^5 = 32`],
      ["Odpočítame prázdnu a jednoprvkové.", R`32 - \binom{5}{0} - \binom{5}{1} = 32 - 1 - 5 = 26`]
    ],
+   ans:[32, 26],
    res:"32 podmnožín, 26 z nich má aspoň 2 prvky."},
   {warn:R`$\binom{n}{k} + \binom{n}{k + 1}$ sa sčíta do riadku $n + 1$. Súčet $\binom{n}{k} + \binom{n}{k}$ ani $\binom{n}{k} + \binom{n + 1}{k}$ sa takto nezjednoduší.`}
 ],

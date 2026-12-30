@@ -27,6 +27,7 @@ THEORY.c14 = {
      ["Value at 2.", R`y(2) = 16 - 8 + 5 = 13`]
    ],
    ans:[13],
+   want:"y(2)",
    res:"y = 2x³ − 4x + 5, so y(2) = 13."},
   {ex:R`Water flows into a tank at the rate $V'(t) = 20 - 2t$ litres per minute for $0 \leq t \leq 10$. At $t = 0$ the tank holds 100 litres. Find $V(t)$ and the volume after 5 minutes.`,
    steps:[
@@ -35,6 +36,7 @@ THEORY.c14 = {
      ["After 5 minutes.", R`V(5) = 100 - 25 + 100 = 175\ \text{litres}`]
    ],
    ans:[175],
+   want:"V(5)",
    res:"V(t) = 100 + 20t − t², V(5) = 175 litres."},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = x$. Drag $A$ so that the solution through it passes through the point $[2, 1]$.`,
    hint:"The solutions are y = x²/2 + C. The point [2, 1] gives C, and any point of that curve works for A.",
@@ -57,6 +59,7 @@ THEORY.c14 = {
      ["Doubling time.", R`e^{0{,}2T} = 2 \Rightarrow T = \frac{\ln 2}{0{,}2} \approx 3{,}47\ \text{h}`]
    ],
    ans:[3694.52805, 3.4657359], ord:true,
+   want:"N(10); doubling time",
    res:"N(t) = 500·e^(0,2t), about 3 695 bacteria after 10 h, doubling every 3,47 h."},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = k \cdot y$ with $y(0) = 1$. Choose $k$ so that the solution halves when $x$ grows by about 1,4 (a decay with half-life $\approx 1{,}4$).`,
    hint:"Half-life ln 2 / |k| = 1,4 gives |k| ≈ 0,5, and decay means k < 0.",
@@ -79,6 +82,7 @@ THEORY.c14 = {
      ["30 °C.", R`60e^{-0{,}1t} = 10 \Rightarrow t = 10 \ln 6 \approx 17{,}9\ \text{min}`]
    ],
    ans:[42.0727665, 17.9175947], ord:true,
+   want:"T(10); time for 30 °C",
    res:"T(t) = 20 + 60·e^(−0,1t); 42,1 °C after 10 minutes, 30 °C after about 18 minutes."},
   {tool:"smerpole", kind:"uloha", ask:R`$y' = b - y$ ($a = 1$). Set $b$ so that the solutions settle at $y = 3$.`,
    hint:"The equilibrium is b / a.",
@@ -103,6 +107,7 @@ THEORY.c14 = {
      ["Rate then.", R`y' = 0{,}002 \cdot 250 \cdot 250 = 125\ \text{per year}`]
    ],
    ans:[225.42653, 2.19722458, 125], ord:true,
+   want:"y(2); time; fastest rate",
    res:"y(t) = 500 / (1 + 9e^(−t)); about 225 after 2 years; fastest growth (125 per year) after about 2,2 years."},
   {warn:R`In the booklet formula the exponent is $-aMx$, not $-ax$. Writing the equation as $y' = ay(M - y)$ first tells you both $a$ and $M$.`}
 ]

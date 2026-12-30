@@ -44,6 +44,7 @@ THEORY.c28 = {
      [R`$85$ to $115$ is $\mu \pm \sigma$.`, R`\approx 68\,\%`],
      [R`$130 = \mu + 2\sigma$; outside $\pm 2\sigma$ is 5 %, half of it above.`, R`P(X > 130) \approx 2{,}5\,\%`]
    ],
+   want:"by the 68–95–99,7 rule, in %",
    res:"About 68 % and 2,5 %."},
   {tool:"rozdelenie", kind:"uloha", ask:R`IQ: $N(100, 15)$. Set $a$ and $b$ so that the coloured area is about 95 %, symmetric about the mean.`,
    hint:"μ ± 2σ.",

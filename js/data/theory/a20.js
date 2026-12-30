@@ -120,6 +120,7 @@ THEORY.a20 = {
      [R`Predpis $f(g(x))$: do $f$ dosaď $x^2$ namiesto $x$.`, R`f(g(x)) = 2x^2 + 3`],
      [R`Predpis $g(f(x))$: do $g$ dosaď $2x + 3$ namiesto $x$.`, R`g(f(x)) = (2x + 3)^2 = 4x^2 + 12x + 9`]
    ],
+   want:"f(g(1)); g(f(1))",
    res:R`$f(g(1)) = 5$, $g(f(1)) = 25$.`},
   {warn:R`$f(g(x))$ nie je súčin $f(x) \cdot g(x)$. Funkcie sa nenásobia, jedna sa dosadí do druhej.`},
   "V úlohách sa často pýtajú opačne: zloženú funkciu treba rozložiť na vnútornú a vonkajšiu. Vnútorná je to, čo by si pri výpočte hodnoty počítal ako prvé.",

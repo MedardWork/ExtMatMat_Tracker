@@ -84,6 +84,7 @@ THEORY.b25 = {
      ["Uprav.", R`3x^2 + 3y^2 - 24x + 36 = 0 \;\Rightarrow\; x^2 + y^2 - 8x + 12 = 0`],
      ["Doplň na štvorec.", R`(x - 4)^2 + y^2 = 4`]
    ],
+   want:"stred x; y; polomer",
    res:R`Kružnica so stredom $[4;\ 0]$ a polomerom 2.`},
   {ex:R`Nájdi množinu bodov rovnako vzdialených od osi $x$ a od bodu $F\,[0;\ 2]$.`,
    steps:[

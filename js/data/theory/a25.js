@@ -122,6 +122,7 @@ THEORY.a25 = {
      ["Skúška.", R`a_8 = 4 \cdot 8 - 1 = 31`]
    ],
    ans:[4, 3], ord:true,
+   want:"d; a₁",
    res:R`$d = 4$, $a_1 = 3$, $a_n = 4n - 1$`},
   {tool:"postupnost", kind:"uloha", ask:R`Nastav $\vb{a_1}$ a $\va{d}$ tak, aby $a_2 = 1$ a $a_6 = 13$.`,
    hint:R`Od $a_2$ po $a_6$ sú 4 kroky a hodnota vzrástla o 12.`, goal:P => P.a1 === -2 && P.d === 3,

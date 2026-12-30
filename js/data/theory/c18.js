@@ -26,6 +26,7 @@ THEORY.c18 = {
      ["Equilibrium.", R`50 - 0{,}2y = 0 \Rightarrow y = 250`]
    ],
    ans:[250],
+   want:"long-run amount in mg",
    res:"y′ = 50 − 0,2y; in the long run about 250 mg in the blood."},
   {tool:"smerpole", kind:"uloha", ask:R`The drug model $y' = b - 0{,}2y$ ($b$ = mg per hour). Set the dose rate $b$ so that the amount settles at 250 mg.`,
    hint:"The level is b / 0,2.",

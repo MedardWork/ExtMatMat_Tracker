@@ -52,6 +52,7 @@ THEORY.c37 = {
      [R`"Integral(f, 0, 3)".`, R`2 - 17e^{-3} \approx 1{,}154`]
    ],
    ans:[0, 2, 1.15359], ord:true,
+   want:"stationary points; integral",
    res:"Stationary points at x = 0 and x = 2; the integral is about 1,154."},
   {warn:R`CAS gives the antiderivative without "+ C". When the task asks for all antiderivatives or for one through a given point, add the constant yourself.`}
 ],
@@ -70,6 +71,7 @@ THEORY.c37 = {
      ["Solve.", R`2{,}055 \cdot 1{,}454^x = 20 \Rightarrow x \approx 6{,}1`]
    ],
    ans:[6.07893321],
+   want:"x where it reaches 20",
    res:R`$y \approx 2{,}055 \cdot 1{,}454^x$; it reaches 20 at about $x = 6{,}1$.`},
   {tip:R`The regression tool of this app works the same way and shows $r^2$ and the residuals: see [[c35]] and [[c36]].`, label:"Practice"},
   {warn:R`Different programs present the same exponential fit as $b \cdot a^x$ or $b \cdot e^{kx}$; convert with $a = e^k$. Do not mix parameters from the two forms.`}

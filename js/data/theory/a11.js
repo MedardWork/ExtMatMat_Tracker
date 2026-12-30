@@ -111,6 +111,7 @@ THEORY.a11 = {
      [R`Rozšír $\sqrt{5} + 2$.`, R`\frac{\sqrt{5} + 2}{5 - 4} = \sqrt{5} + 2`],
      [R`Rozšír $\sqrt{7} - \sqrt{3}$.`, R`\frac{4\left(\sqrt{7} - \sqrt{3}\right)}{7 - 3} = \sqrt{7} - \sqrt{3}`]
    ],
+   opts:[R`$\sqrt{5} + 2$ a $\sqrt{7} - \sqrt{3}$`, R`$\sqrt{5} - 2$ a $\sqrt{7} + \sqrt{3}$`, R`$\sqrt{5} + 2$ a $4(\sqrt{7} - \sqrt{3})$`, R`$\frac{\sqrt{5} + 2}{9}$ a $\sqrt{7} - \sqrt{3}$`],
    res:R`$\sqrt{5} + 2$ a $\sqrt{7} - \sqrt{3}$.`},
   {warn:R`Rozšíriť treba čitateľa aj menovateľa. Ak vynásobíš len menovateľ, zmeníš hodnotu zlomku. A pri $\sqrt{5} - 2$ nerozširuj $\sqrt{5}$, nepomôže to, menovateľ by bol $5 - 2\sqrt{5}$.`}
 ]

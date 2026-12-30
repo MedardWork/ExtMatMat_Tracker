@@ -141,6 +141,7 @@ THEORY.b13 = {
      ["Druhý argument.", R`5 - x > 0 \;\Rightarrow\; x < 5`],
      ["Obe podmienky musia platiť naraz.", R`-3 < x < 5`]
    ],
+   opts:[R`$(-3;\ 5)$`, R`$\langle -3;\ 5 \rangle$`, R`$(-3;\ \infty)$`, R`$(-5;\ 3)$`],
    res:R`$D(f) = (-3;\ 5)$.`},
   {tool:"graf", ask:R`Funkcia $y = \log_2(x - p) + q$. Posúvaj $\vb{p}$ aj $\vd{q}$. Ktorý z posunov mení definičný obor?`,
    take:R`len vodorovný posun $p$. Zvislý posun $q$ nemení ani definičný obor, ani asymptotu, len zdvihne graf.`,

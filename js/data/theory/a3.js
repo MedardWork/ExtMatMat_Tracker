@@ -55,6 +55,7 @@ THEORY.a3 = {
      ["Zaokrúhli na čísla, ktoré sa ľahko násobia.", R`387 \cdot 52 \approx 400 \cdot 50 = 20\,000`],
      ["Pri delení zaokrúhli tak, aby to vyšlo bez zvyšku.", R`6\,183 : 29 \approx 6\,000 : 30 = 200`]
    ],
+   opts:[R`$20\,000$ a $200$`, R`$2\,000$ a $200$`, R`$200\,000$ a $20$`, R`$20\,000$ a $2\,000$`],
    res:R`Odhady $20\,000$ a $200$. Presne $20\,124$ a približne $213{,}2$.`},
   R`Rozdiel medzi presnou hodnotou $x$ a jej približnou hodnotou $a$ je **absolútna chyba**. Keď ju vydelíš veľkosťou čísla, dostaneš **relatívnu chybu**, zvyčajne v percentách.`,
   {def:"Chyby približného čísla", tex:R`\Delta = |x - a|,\qquad \delta = \frac{|x - a|}{|x|}`, legend:[
@@ -69,6 +70,7 @@ THEORY.a3 = {
      ["Absolútna chyba.", R`\Delta = 3{,}14159 - 3{,}14 \doteq 0{,}0016`],
      ["Relatívna chyba.", R`\delta = \frac{0{,}0016}{3{,}1416} \doteq 0{,}0005 = 0{,}05\,\%`]
    ],
+   want:"Δ; δ v %",
    res:R`$\Delta \doteq 0{,}0016$, $\delta \doteq 0{,}05\,\%$.`},
   {ex:R`Dĺžka 12 m je odmeraná s chybou 5 cm, hrúbka 2 mm s chybou $0{,}5$ mm. Ktoré meranie je presnejšie?`,
    steps:[
@@ -107,6 +109,7 @@ THEORY.a3 = {
      ["Čiarku posuň o 5 miest doľava.", R`384\,000 = 3{,}84 \cdot 10^5`],
      ["Čiarku posuň o 4 miesta doprava.", R`0{,}000\,52 = 5{,}2 \cdot 10^{-4}`]
    ],
+   opts:[R`$3{,}84 \cdot 10^5$ a $5{,}2 \cdot 10^{-4}$`, R`$3{,}84 \cdot 10^5$ a $5{,}2 \cdot 10^{-3}$`, R`$38{,}4 \cdot 10^4$ a $52 \cdot 10^{-5}$`, R`$3{,}84 \cdot 10^{-5}$ a $5{,}2 \cdot 10^4$`],
    res:R`$3{,}84 \cdot 10^5$ a $5{,}2 \cdot 10^{-4}$.`},
   {ex:R`Vypočítaj $(3 \cdot 10^4) \cdot (5 \cdot 10^{-7})$ a $(8{,}4 \cdot 10^6) : (2{,}1 \cdot 10^{-2})$.`,
    steps:[

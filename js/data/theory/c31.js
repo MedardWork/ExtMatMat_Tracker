@@ -60,6 +60,7 @@ THEORY.c31 = {
      ["After t years.", R`\left(\tfrac{1}{2}\right)^{t/5730}`],
      ["t = 2000.", R`0{,}5^{2000/5730} \approx 0{,}785`]
    ],
+   want:"in %",
    res:"About 78,5 %."},
   {tool:"graf", kind:"uloha", ask:R`$f(x) = 100 \cdot a^x$. Set $a$ so that the half-life is 1 (the graph through the marked points).`,
    hint:"Halving in one step: a = 1/2.",

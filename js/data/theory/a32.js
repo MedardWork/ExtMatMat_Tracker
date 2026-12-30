@@ -89,6 +89,7 @@ THEORY.a32 = {
      ["Dĺžky sú $50\\,000$-krát väčšie, obsahy $k^2$-krát.", R`4 \cdot 50\,000^2 = 4 \cdot 2{,}5 \cdot 10^9 = 10^{10} \text{ cm}^2`],
      [R`$1 \text{ km}^2 = 10^{10} \text{ cm}^2$.`, R`10^{10} \text{ cm}^2 = 1 \text{ km}^2`]
    ],
+   want:"v km²",
    res:R`$1$ km².`},
   {tool:"podobnost", kind:"uloha", ask:R`Nastav koeficient $\vd{k}$ tak, aby mala kópia štvornásobný obsah.`,
    hint:R`$k^2 = 4$.`,

@@ -65,6 +65,7 @@ THEORY.a2 = {
      ["Úročiteľ.", R`q = 1{,}025`],
      ["Dosaď.", R`K_4 = 5\,000 \cdot 1{,}025^4 \doteq 5\,519{,}06`]
    ],
+   ans:[5000 * 1.025 ** 4],
    res:R`Približne $5\,519{,}06$ €, úroky spolu $519{,}06$ €.`},
   {ex:R`Za koľko rokov sa vklad pri $4\,\%$ p. a. zdvojnásobí?`,
    steps:[
@@ -104,6 +105,7 @@ THEORY.a2 = {
      ["Úrok po zdanení je ročne:", R`2\,\% \cdot 0{,}81 = 1{,}62\,\% \;\Rightarrow\; q = 1{,}0162`],
      ["Dosaď.", R`K_3 = 4\,000 \cdot 1{,}0162^3 \doteq 4\,197{,}57`]
    ],
+   ans:[4000 * 1.0162 ** 3],
    res:R`Približne $4\,197{,}57$ €. Bez dane by to bolo $4\,244{,}83$ €.`},
   {tool:"urok", kind:"uloha", ask:R`Vklad 10 000 € na 1 rok, s daňou. Nastav úrokovú mieru $\va{p}$ tak, aby čistý úrok bol 243 €.`,
    hint:R`Pred zdanením musí byť úrok $243 : 0{,}81 = 300$ €.`,
@@ -138,6 +140,7 @@ THEORY.a2 = {
      ["Dosaď.", R`a = 80\,000 \cdot \frac{i \cdot q^{240}}{q^{240} - 1} \doteq 484{,}78`],
      ["Spolu zaplatíš.", R`240 \cdot 484{,}78 \doteq 116\,347`]
    ],
+   ans:[484.784263],
    res:R`Približne $484{,}78$ € mesačne, úroky spolu asi $36\,347$ €.`},
   {tool:"urok", kind:"uloha", ask:R`Pôžička 10 000 € pri $6\,\%$ p. a. Nastav najkratšiu dobu $\vd{n}$, pri ktorej je ročná splátka nižšia než 1 500 €.`,
    hint:R`Pri 8 rokoch je splátka asi 1 610 €. Skús o rok viac.`,

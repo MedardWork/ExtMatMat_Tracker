@@ -32,7 +32,7 @@ for(const id of ids){
     const own = exp.v.map(v => String(+v.toFixed(6))).join("; ");
     const ok = ctx.exCheck(exp, ctx.exParse(own)) === "ok" && ctx.exCheck(exp, ctx.exParse(own.replace(/\./g, ","))) === "ok";
     if(!ok){ fail++; console.log(`FAIL ${id}\t${own}\t${res}`); }
-    if(process.env.LIST === "1") console.log(`${id}\t[${exp.v.map(v => +v.toFixed(4)).join("; ")}]${exp.ord ? " ord" : ""}${exp.ap ? " ≈" : ""}\t${res}`);
+    if(process.env.LIST === "1") console.log(`${id}\t[${exp.v.map(v => +v.toFixed(4)).join("; ")}]${exp.ord ? " ord" : ""}${exp.ap.some(Boolean) ? " ≈" : ""}\t${res}`);
   }
 }
 console.log(`${auto + hand + pick} examples: ${auto} checked as numbers, ${pick} a choice, ${hand} marked by the reader${fail ? `, ${fail} FAIL` : ""}`);

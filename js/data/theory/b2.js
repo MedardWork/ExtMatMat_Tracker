@@ -73,6 +73,8 @@ THEORY.b2 = {
      ["Rovnica.", R`100 \cdot 2^t = 1\,000 \;\Rightarrow\; 2^t = 10`],
      ["Zlogaritmuj.", R`t = \frac{\log 10}{\log 2} \doteq \frac{1}{0{,}301} \doteq 3{,}32`]
    ],
+   want:"v hodinách, desatinné číslo",
+   ans:[Math.log2(10)],
    res:"Približne za 3 hodiny a 20 minút."},
   {tool:"graf", kind:"uloha", ask:R`Nastav pravú stranu $\vb{c}$ tak, aby mala rovnica $3^x = c$ riešenie $x = 2$.`,
    hint:R`Dosaď $x = 2$.`,

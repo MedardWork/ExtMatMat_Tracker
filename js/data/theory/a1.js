@@ -109,12 +109,14 @@ THEORY.a1 = {
      [R`1 cm na mape je $50\,000$ cm v skutočnosti.`, R`3{,}4 \cdot 50\,000 = 170\,000 \text{ cm}`],
      ["Preveď na kilometre.", R`170\,000 \text{ cm} = 1\,700 \text{ m} = 1{,}7 \text{ km}`]
    ],
+   want:"v kilometroch",
    res:R`$1{,}7$ km.`},
   {ex:R`Uprav pomer $3 : 4{,}5$ na najjednoduchší tvar v celých číslach.`,
    steps:[
      ["Zbav sa desatinného čísla, vynásob 2.", R`3 : 4{,}5 = 6 : 9`],
      ["Vydeľ najväčším spoločným deliteľom 3.", R`6 : 9 = 2 : 3`]
    ],
+   opts:[R`$2 : 3$`, R`$6 : 9$`, R`$3 : 4$`, R`$1 : 1{,}5$`],
    res:R`$2 : 3$`},
   {tool:"percenta", kind:"uloha", ask:R`Celok 60 je rozdelený na časti 24 a 36. Nastav pomer $\va{a} : \vb{b}$, ktorý to dá.`,
    hint:R`$24 : 36$ sa dá vykrátiť.`,

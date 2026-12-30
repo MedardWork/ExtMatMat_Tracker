@@ -95,7 +95,7 @@ THEORY.c46 = {
    goal:P => Math.abs(P.m - 10) < 1e-6,
    cfg:{view:[-2, 900, 26, -80], tick:[5, 100], free:true, aspect:"1.6", fns:[{f:"x^2 + 2000/x", dom:[2, 26], lhs:"y"}],
      params:{m:{v:4, min:3, max:20, step:.5, color:"b", note:"x"}}, show:[{drop:["m", "m^2 + 2000/m"], color:"b"}, {pt:["m", "m^2 + 2000/m"], color:"b"}]}},
-  {ex:R`En funktion er givet ved $f(x) = x^2 - 8\ln x$, $x > 0$. **Bestem monotoniforholdene for** $f$ **og det mindste funktionsværdi.** (Answer with the $x$ of the minimum and the least value.)`,
+  {ex:R`En funktion er givet ved $f(x) = x^2 - 8\ln x$, $x > 0$. **Bestem monotoniforholdene for** $f$ **og den mindste funktionsværdi.** (Answer with the $x$ of the minimum and the least value.)`,
    steps:[
      ["Derivative.", R`f'(x) = 2x - \frac{8}{x} = 0 \iff x^2 = 4 \iff x = 2`],
      [R`Only $x > 0$ counts. Signs.`, R`f'(1) = -6 < 0 \qquad f'(4) = 6 > 0`],

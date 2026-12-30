@@ -102,6 +102,7 @@ THEORY.a4 = {
      [R`$1101 = 13 = D$, $0110 = 6$.`, R`(11010110)_2 = (D6)_{16}`],
      ["Do desiatkovej.", R`13 \cdot 16 + 6 = 214`]
    ],
+   opts:[R`$(D6)_{16} = 214$`, R`$(6D)_{16} = 109$`, R`$(E6)_{16} = 230$`, R`$(D6)_{16} = 198$`],
    res:R`$(D6)_{16} = 214$.`},
   {tool:"sustavy", kind:"uloha", ask:R`Nastav číslo, ktorého šestnástkový zápis je $1A0$.`,
    hint:R`$1 \cdot 256 + 10 \cdot 16 + 0$.`,

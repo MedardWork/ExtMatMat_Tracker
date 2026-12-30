@@ -83,6 +83,8 @@ THEORY.a19 = {
      ["Hodnoty na krajoch.", R`f(0) = 5,\qquad f(5) = 25 - 20 + 5 = 10`],
      ["Porovnaj tri čísla: 1, 5, 10.", R`\min = 1,\qquad \max = 10`]
    ],
+   want:"najväčšia a najmenšia hodnota",
+   ans:[1, 10],
    res:R`Minimum $1$ pre $x = 2$, maximum $10$ pre $x = 5$.`},
   {warn:R`Na otvorenom intervale extrém nemusí existovať. Funkcia $y = x$ na $(0;\ 1)$ sa k hodnotám 0 a 1 ľubovoľne blíži, ale žiadnu z nich nenadobudne.`}
 ],

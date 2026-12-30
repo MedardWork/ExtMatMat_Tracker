@@ -75,6 +75,7 @@ THEORY.b4 = {
      [R`Činiteľ $2 - x = -(x - 2)$, vynásob $-1$ a otoč znak.`, R`(x + 3)(x - 2) < 0`],
      ["Nulové body $-3$ a $2$, súčin záporný medzi nimi.", R`x \in (-3;\ 2)`]
    ],
+   opts:[R`$(-3;\ 2)$`, R`$\langle -3;\ 2 \rangle$`, R`$(-\infty;\ -3) \cup (2;\ \infty)$`, R`$(-2;\ 3)$`],
    res:R`$(-3;\ 2)$`},
   {ex:R`Vyrieš $x^3 - 4x \leq 0$.`,
    steps:[

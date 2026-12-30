@@ -31,11 +31,11 @@ THEORY.c36 = {
   {def:"Deviations", tex:R`\text{absolute: } |y_i - f(x_i)| \qquad \text{relative: } \frac{y_i - f(x_i)}{f(x_i)} \cdot 100\,\%`},
   {ex:R`The model $f(x) = 2{,}055 \cdot 1{,}454^x$ and the measurement $y = 13{,}4$ at $x = 5$. Find the residual and the relative deviation.`,
    steps:[
-     ["Model value.", R`f(5) = 2{,}055 \cdot 1{,}454^5 \approx 13{,}35`],
-     ["Residual.", R`13{,}4 - 13{,}35 = 0{,}05`],
-     ["Relative.", R`\frac{0{,}05}{13{,}35} \approx 0{,}4\,\%`]
+     ["Model value.", R`f(5) = 2{,}055 \cdot 1{,}454^5 \approx 13{,}355`],
+     ["Residual.", R`13{,}4 - 13{,}355 = 0{,}045`],
+     ["Relative.", R`\frac{0{,}045}{13{,}355} \approx 0{,}3\,\%`]
    ],
-   res:"Residual 0,05, relative deviation about 0,4 %."},
+   res:"Residual 0,05, relative deviation about 0,3 %."},
   {ex:R`A model predicts 250 kg; the measurement is 238 kg. Find the absolute and relative deviation.`,
    steps:[
      ["Absolute.", R`|238 - 250| = 12\ \text{kg}`],

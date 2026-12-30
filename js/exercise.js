@@ -10,6 +10,7 @@
    A block may set  ans:[numbers]  (checked; in this order with ord:true; exact:true = no rounding allowed, for
    rounding tasks)  or  ans:false  (never checked)  or  opts:["right answer", "wrong", …]  (a choice: the first one is
    right, they are shown shuffled by the example's key; markdown with $maths$).
+   want:"v km²"  is shown next to "Tvoja odpoveď": the unit, or which numbers are asked for (not part of the key).
    Stored in state.ex = { "<topic>/<hash of task + result>": {r, a, h, n, u} }  (state.js):
      r = mark ("" = solution open, not marked yet), a = the answer typed, h = steps shown before answering,
      n = tries, u = when. Editing the task or its result in a theory file gives it a new key (a fresh start).
@@ -28,7 +29,7 @@ const exOf = k => { if(exUi[k] && exUi[k].redo) return null; const x = state.ex 
 /* ---------- reading the expected numbers from the result ---------- */
 const EX_NO = /\\infty|∞|\\langle|\\rangle|\\in(?![a-z])|\\notin|\\le(?![a-z])|\\leq|\\ge(?![a-z])|\\geq|\\lt|\\gt|[<>≤≥]|\\pm|±|\\mp|\\neq|≠|\\emptyset|∅|\\varnothing|\\mathbb|\\subset|\\cup|\\cap|\\Rightarrow|\\iff|\\vee|\\wedge|\\neg|\\blacksquare|\\square|\\int|\\lim|\\sum|\\vec|\\overline|\\overrightarrow|\\parallel|\\perp|\\ldots|\\dots/;
 const EX_NO_WORDS = new Set(["nie", "ani", "nikdy", "áno", "not", "no", "neither", "nor", "yes", "never", "nej", "ja", "alebo", "or", "každé", "every", "any", "žiadne", "none"]);
-const EX_APPROX = /\\doteq|\\approx|≐|≈|približne|asi|about|approximately|cca/;
+const EX_APPROX = /\\doteq|\\approx|≐|≈|približne|asi|about|approximately|cca/i;
 
 /* one value written in TeX → {v, d}: d = decimals it was written with, null when exact (a fraction, a root) */
 function exTexVal(src){
@@ -74,15 +75,21 @@ function exSplit(s, re){
   return out.map(x => x.trim()).filter(Boolean);
 }
 
-/* {v:[numbers], d:[decimals|null], z:[trailing zeros], ap, ord} or null when the result is not a plain number */
+/* {v:[numbers], d:[decimals|null], z:[trailing zeros], ap:[approximate?], ord, pc} or null when the result is not a plain number;
+   pc = which other way of writing a percentage counts: "in" the result is in %, "out" it is not, "any" (from ans, not known) */
 const exExpCache = new Map();
 function exExpect(b){
   if(b.ans === false || (Array.isArray(b.opts) && b.opts.length > 1)) return null;
-  if(Array.isArray(b.ans)) return {v:b.ans.map(Number), d:b.ans.map(() => null), z:b.ans.map(() => 0), ap:false, ord:!!b.ord, ex:!!b.exact};
+  if(Array.isArray(b.ans)){
+    /* 7.66 stands for a rounded number, so 7,656 fits it too; 2.5 is exact */
+    const dec = x => { const n = (String(x).split(".")[1] || "").length; return n > 1 ? n : null; };
+    return {v:b.ans.map(Number), d:b.ans.map(dec), z:b.ans.map(() => 0), ap:b.ans.map(() => false), ord:!!b.ord, ex:!!b.exact, pc:/%/.test(b.res) ? "any" : "out"};
+  }
   const res = String(b.res || "");
   if(exExpCache.has(res)) return exExpCache.get(res);
   let r = null;
   try{ r = exRead(res); }catch(e){ r = null; }
+  if(r) r.pc = /%/.test(res) ? "in" : "out";
   exExpCache.set(res, r);
   return r;
 }
@@ -92,9 +99,11 @@ function exRead(res){
   const parts = main.split(/\$([^$]*)\$/);
   /* numbers in bold, when there are some, are the answer; the other numbers of the text repeat the task */
   const bold = /\*\*[^*]*\d[^*]*\*\*/.test(main);
-  const v = [], d = [], z = [];
+  const v = [], d = [], z = [], ap = [];
   let words = 0, ord = false;
-  const push = x => { v.push(x.v); d.push(x.d); z.push(x.z || 0); };
+  /* a word ("about") makes every number approximate, a sign (≐) only the one it stands by: x ≐ 1,771 and x = 3 */
+  const allAp = EX_APPROX.test(main.replace(/\$[^$]*\$/g, " "));
+  const push = (x, near) => { v.push(x.v); d.push(x.d); z.push(x.z || 0); ap.push(allAp || !!near); };
   for(let i = 0; i < parts.length; i++){
     if(i % 2 === 0){
       const t = parts[i].replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, "$1");
@@ -124,17 +133,17 @@ function exRead(res){
       const br = val.match(/^(?:\\left)?\s*(\\\{|\[|\()([\s\S]*?)(?:\\right)?\s*(\\\}|\]|\))$/);
       if(br && /;/.test(br[2])){
         if(br[1] !== "\\{") ord = true;
-        for(const it of exSplit(br[2], /^;/)){ const x = exTexVal(it); if(!x) return null; push(x); }
+        for(const it of exSplit(br[2], /^;/)){ const x = exTexVal(it); if(!x) return null; push(x, EX_APPROX.test(piece)); }
         continue;
       }
       if(sides.length === 1 && /[a-zA-Z]/.test(val.replace(/\\[a-zA-Z]+/g, ""))) return null;
       const x = exTexVal(val);
       if(!x) return null;
-      push(x);
+      push(x, EX_APPROX.test(piece));
     }
   }
   if(!v.length || v.length > 4 || words > 6) return null;
-  return {v, d, z, ap:EX_APPROX.test(main), ord};
+  return {v, d, z, ap, ord};
 }
 
 /* ---------- reading the reader's answer ---------- */
@@ -143,7 +152,7 @@ function exParse(txt){
   let s = String(txt || "").replace(/[−–]/g, "-").replace(/[·×⋅]/g, "*").replace(/[≐≈]/g, "=").replace(/[\u00a0\u202f]/g, " ");
   s = s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1");
   s = s.replace(/√\s*(\d+(?:[.,]\d+)?|π|\([^()]*\))/g, (m, a) => `sqrt(${a.replace(/^\(|\)$/g, "")})`).replace(/√/g, "sqrt");
-  const v = [], d = [], bad = [];
+  const v = [], d = [], pc = [], bad = [];
   for(const raw of s.split(/;|\n|,\s+|\s+(?:a|and|og|i)\s+/i)){
     let p = raw.replace(/^.*=/, "").replace(/[\[\]{}]/g, " ");
     p = p.replace(/\p{L}+\s*(?:[²³]|\^\s*\d)/gu, " ").replace(/[%°€‰]/g, " ")
@@ -158,36 +167,45 @@ function exParse(txt){
       const x = e.ok ? e.f({}) : NaN;
       if(!isFinite(x)){ bad.push(raw.trim()); continue; }
       v.push(x);
+      pc.push(/%/.test(raw));
       const m = q.replace(/\s+/g, "").match(/^-?\d+(?:[.,](\d+))?$/);
       d.push(m ? (m[1] || "").length : null);
     }
   }
-  return {v, d, bad};
+  return {v, d, pc, bad};
 }
 
 /* is the answer a close enough copy of the expected value? */
-function exClose(e, de, ze, ap, a, da, exact){
+/* loose: also an answer rounded so much that it no longer shows the value (0,1 for 0,069) */
+function exClose(e, de, ze, ap, a, da, exact, loose){
   const diff = Math.abs(a - e);
   if(diff <= 1e-9 * Math.max(1, Math.abs(e))) return true;
   if(exact) return false;
   if(de != null && de > 0 && diff <= 0.5 * 10 ** -de + 1e-12) return true;                  /* the result is rounded */
-  if(ap && de === 0 && diff <= 0.5 * 10 ** (ze || 0) + 1e-9) return true;                  /* ≐ 32 600 */
-  if(da != null && diff <= 0.5 * 10 ** -da * (1 + 1e-9) && (da >= 1 || diff <= 0.01 * Math.abs(e))) return true;  /* answer rounded */
+  if(ap && de === 0 && diff <= Math.max(0.5, Math.min(0.5 * 10 ** (ze || 0), 0.02 * Math.abs(e))) + 1e-9) return true;   /* ≐ 32 600 */
+  if(da != null && diff <= 0.5 * 10 ** -da * (1 + 1e-9) && diff <= (da < 1 ? 0.01 : loose ? Infinity : 0.05) * Math.abs(e) + 1e-12) return true;  /* answer rounded */
   return false;
 }
-/* "ok" | "count" | "wrong" */
+/* "ok" | "count" | "round" (right, but rounded too much) | "wrong" */
 function exCheck(exp, ans){
   if(ans.v.length !== exp.v.length) return "count";
+  return exFits(exp, ans, false) ? "ok" : !exp.ex && exFits(exp, ans, true) ? "round" : "wrong";
+}
+function exFits(exp, ans, loose){
   const n = exp.v.length;
-  const fits = (i, j) => exClose(exp.v[i], exp.d[i], exp.z[i], exp.ap, ans.v[j], ans.d[j], exp.ex);
-  if(exp.ord) return exp.v.every((_, i) => fits(i, i)) ? "ok" : "wrong";
+  const near = (i, a, da) => exClose(exp.v[i], exp.d[i], exp.z[i], exp.ap[i], a, da, exp.ex, loose);
+  /* 78,5 % = 0,785: both ways of writing it are right */
+  const fits = (i, j) => { const a = ans.v[j], da = ans.d[j], p = ans.pc && ans.pc[j]; return near(i, a, da)
+    || (!p && exp.pc && exp.pc !== "out" && near(i, a * 100, da == null ? null : Math.max(0, da - 2)))
+    || (p && exp.pc && exp.pc !== "in" && near(i, a / 100, da == null ? null : da + 2)); };
+  if(exp.ord) return exp.v.every((_, i) => fits(i, i));
   const used = new Array(n).fill(false);
   const go = i => {
     if(i === n) return true;
     for(let j = 0; j < n; j++) if(!used[j] && fits(i, j)){ used[j] = true; if(go(i + 1)) return true; used[j] = false; }
     return false;
   };
-  return go(0) ? "ok" : "wrong";
+  return go(0);
 }
 
 /* ---------- a choice: opts[0] is right; the order shown is fixed per example ---------- */
@@ -268,7 +286,7 @@ function exFormHtml(k, b){
   const count = exp && exp.v.length > 1 ? `${exp.v.length} ${plural(exp.v.length, "hodnota", "hodnoty", "hodnôt")}, oddeľ ich bodkočiarkou` : "";
   const msg = u.msg ? `<div class="ex-msg ${u.msgCls || ""}" role="status">${esc(u.msg)}</div>` : "";
   return `<div class="ex-try">
-    <label class="ex-lab" for="exa-${k.replace(/\W/g, "_")}">${exp ? "Tvoja odpoveď" : "Tvoja odpoveď <small>(nepovinné, porovnáš ju s riešením)</small>"}</label>
+    <label class="ex-lab" for="exa-${k.replace(/\W/g, "_")}">${exp ? `Tvoja odpoveď${b.want ? ` <small>(${esc(b.want)})</small>` : ""}` : "Tvoja odpoveď <small>(nepovinné, porovnáš ju s riešením)</small>"}</label>
     <div class="ex-row">
       <input id="exa-${k.replace(/\W/g, "_")}" class="ex-in" type="text" autocomplete="off" spellcheck="false" data-ex-in="${k}"
         value="${esc(u.draft || "")}" placeholder="${exp ? "napr. 2,5 · 26/3 · 2√3" : "výsledok vlastnými slovami"}">
@@ -353,6 +371,12 @@ action("ex-check", el => {
   if(how === "count"){
     u.msg = ans.bad.length && !ans.v.length ? `Nerozumiem „${ans.bad[0]}“. Napíš číslo, zlomok (26/3) alebo odmocninu (2√3).`
       : `Výsledok má ${exp.v.length} ${plural(exp.v.length, "hodnotu", "hodnoty", "hodnôt")}, v odpovedi vidím ${ans.v.length}. Oddeľ ich bodkočiarkou.`;
+    u.msgCls = "";
+    exRedraw(k, true);
+    return;
+  }
+  if(how === "round"){
+    u.msg = "Blízko, ale zaokrúhlené príliš. Napíš viac číslic alebo presnú hodnotu (zlomok, odmocninu). Pokus sa nepočíta.";
     u.msgCls = "";
     exRedraw(k, true);
     return;

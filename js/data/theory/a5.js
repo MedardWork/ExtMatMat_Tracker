@@ -114,6 +114,7 @@ THEORY.a5 = {
      ["Najväčší spoločný deliteľ.", R`D(84, 120) = 12`],
      ["Vydeľ čitateľa aj menovateľa.", R`\frac{84 : 12}{120 : 12} = \frac{7}{10}`]
    ],
+   opts:[R`$\frac{7}{10}$`, R`$\frac{42}{60}$`, R`$\frac{3}{5}$`, R`$\frac{7}{12}$`],
    res:R`$\dfrac{7}{10}$`},
   R`Pri veľkých číslach je rýchlejší **Euklidov algoritmus**: väčšie číslo vydeľ menším, potom deliteľa zvyškom a tak ďalej. Posledný nenulový zvyšok je $D$.`,
   {tool:"rozklad", ask:R`Pozri si Euklidov algoritmus pre 1071 a 462. Koľko krokov treba?`,
@@ -164,6 +165,7 @@ THEORY.a5 = {
      ["Ruže v jednej kytici.", R`48 : 12 = 4,\quad 36 : 12 = 3`]
    ],
    ans:[12, 4, 3], ord:true,
+   want:"počet kytíc; červené; biele",
    res:"12 kytíc, v každej 4 červené a 3 biele ruže."},
   {tool:"rozklad", ask:R`Pre úlohu s ružami: prečo $D$, a nie $n$?`,
    take:R`počet kytíc delí počet ruží, je menší než 48 aj 36. Spoločný násobok by bol väčší než počet ruží, ktoré máme.`,
@@ -186,6 +188,7 @@ THEORY.a5 = {
      ["Počet dlaždíc.", R`\frac{360}{120} \cdot \frac{240}{120} = 3 \cdot 2 = 6`]
    ],
    ans:[120, 6], ord:true,
+   want:"strana v cm; počet",
    res:"Dlaždice $120 \\times 120$ cm, treba ich 6."},
   {tool:"rozklad", kind:"uloha", ask:R`Linka A chodí každých 12 minút. Nastav interval linky B (v minútach, iný než 60), aby sa obe linky prvýkrát znova stretli po 60 minútach.`,
    hint:R`Potrebuješ $n(12, b) = 60$. V $b$ musí byť päťka.`,

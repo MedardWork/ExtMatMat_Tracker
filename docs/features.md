@@ -101,6 +101,12 @@ answer), changeable afterwards; "Skúsiť znova" hides it again (undo in the toa
   `node dev/excheck.js` (`LIST=1` checked ones with their numbers, `LIST=2` the hand-marked rest, `LIST=3` choices) lists them;
   run it after writing examples and look at new lines: numbers that repeat the task (`f(x) = 7 pre x = 3`) need an `ans`.
   In `res`, bold numbers win over the plain text.
+- `want:"v km²"` is shown next to "Tvoja odpoveď": the unit, or which numbers are asked for. It is not part of the key, so adding
+  `want`, `ans` or `opts` keeps the reader's marks. Use `opts` when copying the task would pass as the answer ("vykráť 84/120").
+- Leniency: a rounded result accepts the more exact value (20 for 20,15), `78,5 %` = `0,785`, an answer rounded within 5 % passes,
+  one rounded further (0,1 for 0,069) gets "Blízko, ale zaokrúhlené príliš" and does not count as a try.
+- 2026-12-30: all 808 examples were solved again by hand and the numeric ones by script. One result was wrong (c36, 0,4 % → 0,3 %);
+  the other fixes were in what the app expected (numbers nobody asked for, right answers refused).
 - **A choice** (the person, same day: "where a choice makes sense, a choice; where a number, a number"): `opts:["right", "wrong", …]`,
   the **first is right**, shown shuffled per example key (`exOrder`). A wrong click is struck through, the right one at the
   first try = ✓, later = ½. Options are Markdown with `$…$`. Every example whose answer is not a plain number has one

@@ -22,6 +22,7 @@ THEORY.a27 = {
      ["Vrcholový.", R`47^\circ`],
      ["Dva susedné.", R`180^\circ - 47^\circ = 133^\circ`]
    ],
+   ans:[47, 133, 133],
    res:R`$47^\circ$, $133^\circ$, $47^\circ$, $133^\circ$.`},
   {ex:R`Susedné uhly sú v pomere $2 : 3$. Aké sú veľké?`,
    steps:[

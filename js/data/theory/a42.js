@@ -29,6 +29,7 @@ THEORY.a42 = {
      ["Priemer: každú známku krát jej početnosť ([[b40]]).", R`\bar{x} = \frac{1 \cdot 3 + 2 \cdot 7 + 3 \cdot 9 + 4 \cdot 4 + 5 \cdot 2}{25} = \frac{70}{25} = 2{,}8`]
    ],
    ans:[12, 28, 36, 16, 8, 2.8], ord:true,
+   want:"päťkrát v %, potom priemer",
    res:"12 %, 28 %, 36 %, 16 %, 8 %; priemer 2,8."},
   {tool:"histogram", kind:"uloha", ask:R`Ťahaním stĺpcov nastav tabuľku: jednotku má 4 žiakov, dvojku 6, trojku 8, štvorku 2, päťku nikto.`,
    hint:"Ťahaj vrch každého stĺpca, kým nie je na správnej výške.",

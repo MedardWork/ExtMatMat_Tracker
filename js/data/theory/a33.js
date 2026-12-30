@@ -99,6 +99,7 @@ THEORY.a33 = {
      ["Kruh vpísaný do štvorca má polomer polovicu strany.", R`r = 2`],
      ["Odčítaj.", R`S = 16 - 4\pi \doteq 3{,}43`]
    ],
+   ans:[16 - 4 * Math.PI],
    res:R`$16 - 4\pi \doteq 3{,}43$ cm², asi $21\,\%$ štvorca.`},
   {warn:R`Do obvodu zloženého útvaru nepatria vnútorné hranice medzi časťami. Strana obdĺžnika, na ktorej sedí polkruh, nie je na okraji útvaru.`}
 ]

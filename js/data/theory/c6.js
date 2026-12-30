@@ -117,6 +117,7 @@ THEORY.c6 = {
      ["Volume.", R`V(2) = 2 \cdot 8^2 = 128`]
    ],
    ans:[2, 128], ord:true,
+   want:"side in cm; volume",
    res:R`Cut squares of side 2 cm; the box holds $128\ \text{cm}^3$.`},
   {ex:R`A rectangular field along a wall is fenced on three sides with 40 m of fence. Find the largest area.`,
    steps:[
