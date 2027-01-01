@@ -125,6 +125,13 @@
   .tw-h, .tw-take, .tw-hint{padding-left:14px;padding-right:14px}
   .tw{isolation:isolate}   /* a graph's labels stay under the sticky rows */
   .tw-foot button{min-height:40px;padding:6px 12px}
+  /* a tool's own page: picture, the result right under it, then what changes it (a long result stays last) */
+  .tw-full .tw-side:not(.long) .tw-out{order:-1;border-bottom:1px solid var(--rule);padding-bottom:10px}
+  .tw-tab th, .tw-tab td{padding:6px 7px} .tw-cell{min-width:26px}
+  .tw-by{width:40px;height:38px;font-size:20px} .tw-step .tw-num{width:58px;height:38px}
+  .tw-play{width:34px;height:34px} .tw-play svg{width:17px;height:17px}
+  .tw-pm.check{min-height:38px;border-radius:19px}
+  .tw-pm.check .tw-pn{font-size:14px}
   .tw-full.tw-pin .tw-board{top:var(--top);transition:top .2s ease}
 
   /* ---------- Kalendár: seven days to tap, one shown ---------- */

@@ -134,6 +134,18 @@
 .tw-body{display:grid;grid-template-columns:minmax(0,1fr)}
 .tw-board{padding:10px;min-width:0}
 .tw-board > div{width:100%;max-width:100%;margin:0 auto}
+/* something to take hold of (GRIPS in core.js): a ring around it, pulsing until the tool is first touched */
+.sv .grip{cursor:grab;touch-action:none}
+.sv .grip .ring{fill:var(--c);opacity:.2;transform-box:fill-box;transform-origin:center;transform:scale(1.55)}
+.sv .grip:hover .ring{opacity:.34}
+.gripping, .gripping *{cursor:grabbing!important}
+.can-grip, .can-grip *{cursor:grab!important}
+.jxgbox .tw-grip{paint-order:stroke;filter:drop-shadow(0 0 3px var(--ink-soft))}
+.tw-fresh .sv .grip .ring{animation:twpulse 1.5s ease-out 3}
+.tw-fresh .jxgbox .tw-grip{animation:twglow 1.5s ease-out 3}
+@keyframes twpulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(2.9);opacity:0}100%{transform:scale(1.55);opacity:.2}}
+@keyframes twglow{0%, 100%{filter:drop-shadow(0 0 3px var(--ink-soft))}45%{filter:drop-shadow(0 0 9px var(--dk))}}
+@media (prefers-reduced-motion:reduce){.tw-fresh .sv .grip .ring, .tw-fresh .jxgbox .tw-grip{animation:none}}
 .jxgbox{position:relative;overflow:hidden;aspect-ratio:1;border:0;border-radius:6px;background:var(--panel)}
 .tw-board > .jxgbox{max-width:min(100%,calc((100vh - 170px) * var(--ar,1)))}
 .tw-board > .tw-svg{max-width:min(100%,calc((100vh - 170px) * var(--ar,100)))}
@@ -142,6 +154,8 @@
 .tw:not(.tw-full) .JXG_navigation{display:none}
 .JXG_navigation{background:var(--panel)!important;color:var(--ink-soft)!important;border:1px solid var(--rule);border-radius:6px;padding:2px 4px!important;right:6px!important;bottom:6px!important;font-family:var(--sans)}
 .JXG_navigation_button{color:var(--ink-soft)!important;padding:2px 5px!important}
+.JXG_navigation_button[id$="_left"], .JXG_navigation_button[id$="_right"], .JXG_navigation_button[id$="_up"], .JXG_navigation_button[id$="_down"]{display:none!important}   /* the graph is moved by pulling it */
+.JXG_navigation_button{font-size:17px;padding:5px 10px!important}
 .JXG_navigation_button:hover{color:var(--ink)!important}
 .tw-fail{display:grid;place-items:center;min-height:160px;font-size:13.5px;color:var(--ink-soft);text-align:center;padding:16px}
 .tw-side{display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-top:1px solid var(--rule);min-width:0}
@@ -149,7 +163,11 @@
   .tw-body{grid-template-columns:minmax(0,1fr) 280px}
   .tw-side{border-top:0;border-left:1px solid var(--rule)}
 }
-.tw-ctl{display:flex;flex-direction:column;gap:8px}
+/* sliders and choices take a whole line, switches and points sit side by side */
+.tw-ctl{display:flex;flex-wrap:wrap;gap:7px}
+.tw-ctl > *{flex:1 1 100%;min-width:0}
+.tw-ctl > .tw-pm.check{flex:0 1 auto}
+.tw-ctl > .tw-pm.xy{flex:1 1 136px}
 .tw-ctl:empty, .tw-inputs:empty, .tw-out:empty{display:none}
 .tw-pm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-radius:8px;padding:9px 11px;border:1px solid var(--rule)}
 .tw-pn{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:18px;line-height:1;grid-row:1;grid-column:1}
@@ -162,10 +180,22 @@
   background:color-mix(in srgb, var(--panel) 70%, transparent);border:1px solid color-mix(in srgb, var(--ink) 22%, transparent);border-radius:5px;padding:5px 7px}
 .tw-num:hover{border-color:var(--ink-soft)}
 .tw-num:focus{outline:none;border-color:var(--dk);background:var(--input)}
-.tw-pm > .tw-num{grid-row:1;grid-column:3;justify-self:end}
-.tw-pm.xy{grid-template-columns:auto 1fr 1fr;gap:8px;padding:7px 11px;background:var(--track);border-color:transparent}
+.tw-step{grid-row:1;grid-column:3;justify-self:end;display:flex}
+.tw-step .tw-num{width:54px;border-radius:0;border-left:0;border-right:0;text-align:center}
+.tw-by{appearance:none;cursor:pointer;width:28px;padding:0;font:600 17px/1 var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--rule);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tw-by:first-child{border-radius:6px 0 0 6px} .tw-by:last-child{border-radius:0 6px 6px 0}
+.tw-by:hover{background:var(--track)} .tw-by:active{background:var(--ink);color:var(--on-ink)}
+.tw-pm.tw-sl{grid-template-columns:auto minmax(0,1fr) auto}
+.tw-pm.tw-sl .tw-pl{grid-column:1 / 3}
+.tw-play{appearance:none;cursor:pointer;grid-row:2;grid-column:1;width:26px;height:26px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center}
+.tw-play:hover{border-color:var(--ink-soft)}
+.tw-play svg{width:14px;height:14px;fill:currentColor} .tw-play .s, .tw-play.on .p{display:none} .tw-play.on .s{display:block}
+.tw-play.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.tw-pm .tw-play + input[type=range]{grid-column:2 / -1}
+.tw-pm.xy{grid-template-columns:auto auto 1fr auto 1fr auto;gap:4px;padding:5px 9px;background:var(--track);border-color:transparent}
 .tw-pm.xy label{display:flex;align-items:center;gap:6px;font:italic 15px KaTeX_Math,"Times New Roman",serif;color:var(--ink-soft);min-width:0}
-.tw-pm.xy .tw-num{width:100%;min-width:0;font-style:normal}
+.tw-pm.xy i{font:400 17px/1 var(--sans);color:var(--ink-soft)}
+.tw-pm.xy .tw-num{width:100%;min-width:0;font-style:normal;text-align:center;padding-left:2px;padding-right:2px}
 .tw-pm.xy b{font:700 15px/1 var(--sans)}
 .tw-pm input[type=range]{grid-row:2;grid-column:1 / -1;width:100%;margin:4px 0 0;accent-color:var(--ink)}
 .tw-pm.c-a input{accent-color:var(--va)} .tw-pm.c-b input{accent-color:var(--vb)} .tw-pm.c-c input{accent-color:var(--dk)} .tw-pm.c-d input{accent-color:var(--vd)}
@@ -177,7 +207,12 @@
 .tw-pm.lock .tw-pn{font-size:16px}
 .tw-pm.lock output{color:var(--ink-soft);font-weight:500}
 .tw-pm.lock svg{width:13px;height:13px;grid-row:1;grid-column:2;justify-self:end;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
-.tw-pm.check{grid-template-columns:auto minmax(0,1fr);padding:7px 11px;cursor:pointer;border-color:transparent;background:var(--track)}
+.tw-pm.check{grid-template-columns:auto minmax(0,1fr);gap:4px 7px;padding:6px 11px 6px 9px;cursor:pointer;border-radius:17px;border-color:var(--rule);background:var(--panel)}
+.tw-pm.check:hover{border-color:var(--ink-soft)}
+.tw-pm.check:has(input:checked){background:var(--track);border-color:var(--ink-soft)}
+.tw-pm.check.c-a:has(input:checked){background:var(--va-bg);border-color:var(--va)} .tw-pm.check.c-b:has(input:checked){background:var(--vb-bg);border-color:var(--vb)}
+.tw-pm.check.c-c:has(input:checked){background:var(--dk-bg);border-color:var(--dk)} .tw-pm.check.c-d:has(input:checked){background:var(--vd-bg);border-color:var(--vd)}
+.tw-pm.check .tw-pn{font-size:13.5px}
 .tw-pm.check input{width:16px;height:16px;margin:0;accent-color:var(--ink);grid-row:1;grid-column:1}
 .tw-pm.check .tw-pn{grid-column:2}
 .tw-pm.check.c-a .tw-pn{color:var(--va)} .tw-pm.check.c-b .tw-pn{color:var(--vb)} .tw-pm.check.c-c .tw-pn{color:var(--dk)} .tw-pm.check.c-d .tw-pn{color:var(--vd)}
@@ -199,12 +234,14 @@
 .tw-keys{display:flex;flex-wrap:wrap;gap:4px}
 .tw-keys button{appearance:none;cursor:pointer;min-width:32px;font:15px/1 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:6px 7px}
 .tw-keys button:hover{border-color:var(--ink-soft)}
-.tw-drag{display:flex;gap:10px;align-items:center;border:1px solid var(--rule);background:var(--track);border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.35}
-.tw-drag svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tw-keys.soft{display:none} .tw-in:focus-within + .tw-keys.soft{display:flex}   /* the keys of a formula: only while it is being typed */
+.tw-keys.soft button{flex:1 0 auto;padding:8px 7px}
+.tw-drag{display:flex;gap:8px;align-items:center;padding:0 2px 2px;font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+.tw-drag svg{flex:0 0 auto;width:17px;height:17px;fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tw-acts{display:flex;flex-wrap:wrap;gap:6px}
 .tw-inputs{display:flex;flex-direction:column;gap:6px}
 .tw-in{display:flex;align-items:center;gap:8px;font-size:15px}
-.tw-in span{flex:0 0 auto;min-width:54px}
+.tw-in > span{flex:0 0 auto;min-width:54px}
 .tw-in.wide{flex-direction:column;align-items:stretch;gap:4px;font-size:13px;color:var(--ink-soft)}
 .tw-in.wide input{font-family:var(--sans)}
 .tw-in input{flex:1;min-width:0;font:15px/1.3 var(--mono);color:var(--ink);background:var(--input);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}
@@ -252,7 +289,7 @@
   .tw-full.tw-pin .tw-board > .jxgbox{max-width:min(100%,calc(40vh * var(--ar,1)))}
   .tw-full.tw-pin .tw-board > .tw-svg{max-width:min(100%,calc(40vh * var(--ar,100)))}
 }
-.tw-full .tw-pm:not(.check):not(.lock):not(.pick):not(.vec):not(.xy){padding:7px 10px 6px}
+.tw-full .tw-pm.tw-sl{padding:6px 9px 5px}
 .tw-full .tw-h{background:var(--track)}
 .tw-full .tw-h p{font-weight:500;font-size:14.5px}
 /* as a miniature on a card */
@@ -347,6 +384,9 @@
 .tw-tab .ca{color:var(--va)} .tw-tab .cb{color:var(--vb)} .tw-tab .cc{color:var(--dk)} .tw-tab .cd{color:var(--vd)} .tw-tab .cok{color:var(--l4)} .tw-tab .cno{color:var(--l1)}
 .tw-tab td.hl{background:var(--dk-bg)} .tw-tab td.yes{background:var(--l4-bg);color:var(--l4);font-weight:650} .tw-tab td.no{background:var(--l1-bg);color:var(--l1)}
 .tw-tab table{margin-bottom:12px}
+.tw-cell{appearance:none;cursor:pointer;min-width:30px;font:inherit;color:var(--vd);background:var(--panel);border:1px solid var(--vd);border-radius:6px;padding:5px 7px;touch-action:manipulation}
+.tw-cell:hover{background:var(--vd);color:var(--panel)}
+.tw-tab tr.go{cursor:pointer} .tw-tab tr.go:not(.sel):hover td{background:var(--track)}
 .tw-bar{position:relative;height:14px;background:var(--track);border-radius:3px;overflow:hidden}
 .tw-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--vd);border-radius:3px}
 .tw-bar i.cb{background:var(--vb)} .tw-bar i.alt{background:none;border-right:3px solid var(--dk);border-radius:0}
@@ -370,7 +410,14 @@
 .tool-card:hover{border-color:var(--ink-soft)}
 .tool-card b{font:600 17px/1.3 var(--serif)}
 .tool-card > span{font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
-.tools-more{margin-top:22px}
+/* the tools by area, what is asked for first */
+.tool-find{width:100%;max-width:520px;margin:0 0 12px}
+.tool-near{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 6px;font-size:14px}
+.tool-near > span:first-child{color:var(--ink-soft);margin-right:2px}
+.tool-area{margin-top:24px} .tool-area > h2{font:600 20px/1.3 var(--serif);margin:0 0 10px} .tool-area > h2 small{font:500 13px/1 var(--sans);color:var(--ink-soft);margin-left:6px}
+.tool-hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;margin:0 0 6px}
+.tool-hit{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.tool-hit:hover{border-color:var(--ink-soft)} .tool-hit b{font:600 15.5px/1.3 var(--serif)} .tool-hit span{font-size:13px;color:var(--ink-soft)}
 .tool-one .t-nav{margin-bottom:6px}
 .tool-presets{margin-bottom:14px}
 .tool-under{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}

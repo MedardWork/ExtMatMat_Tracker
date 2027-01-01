@@ -84,6 +84,10 @@ defTool("utvary", {
           h += SV.circle(c[0], c[1], k.r * u, "s cgrid w1") + SG.seg(c, q[0], "s cb w1") + SG.seg(c, q[1], "s cb w1") + SG.seg(c, m, "s cok dash") + SG.seg(q[0], q[1], "s ca w3") + SG.dot(c, "f", 3)
             + T([m[0], m[1] + 15], `a = ${fmtN(P.a)}`, "ca") + SG.angle(q[1], q[0], q[2 % k.n], 16, "s cd w1");
         }
+        const grip = (ids, i, c) => SV.grip(st, ids, q[i][0], q[i][1], c), two = (a, b) => toolGripOn(st, a + "," + b) ? a + "," + b : toolGripOn(st, a) ? a : b;
+        h += typ === "obdlznik" ? grip(two("a", "b"), 2, "ca") : typ === "rovnobeznik" ? grip("a", 1, "ca") + grip(two("b", "uhol"), 3, "cd")
+          : typ === "trojuholnik" ? grip("a", 1, "ca") + grip(two("posun", "v"), 2, "cb") : typ === "lichobeznik" ? grip("a", 1, "ca") + grip("c", 2, "cd") + grip(two("posun", "v"), 3, "cb")
+          : typ === "kosostvorec" ? grip("e", 2, "ca") + grip("f", 3, "cb") : typ === "deltoid" ? grip("e", 2, "ca") + grip(two("p", "f"), 3, "cb") : grip("a", 1, "ca");
         return SV.wrap(W, H, h);
       },
       out(P, h, st){

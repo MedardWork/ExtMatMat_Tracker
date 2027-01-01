@@ -70,14 +70,16 @@ defTool("kruh", {
           h += SV.circle(cx, cy, R, "s w1") + SV.path(SV.arc(cx, cy, R, 0, a), "s cd w5") + SG.seg(S, A, "s cb") + SG.seg(S, B, "s cb");
           if(P.tetiva && !P.odsek && a > 0 && a < 360) h += SG.seg(A, B, "s ca");
           h += SV.path(SV.arc(cx, cy, 20, 0, a), "s cd w1") + SG.dot(S, "f");
-          h += T(pol(34, a / 2), "α", "it cd") + T(pol(R / 2, -12), "r", "it cb") + (a >= 20 ? T(pol(R + 16, a / 2), `l = ${fmtN(k.obluk)}`, "cd") : "");
+          h += T(pol(34, a / 2), "α", "it cd") + T(pol(R / 2, -12), "r", "it cb") + (a >= 20 ? T([pol(R + 46, a / 2)[0], pol(R + 16, a / 2)[1]], `l = ${fmtN(k.obluk)}`, "cd") : "");
           if((P.tetiva || P.odsek) && a >= 30 && a < 360) h += T(pol(R * Math.cos(rad(a / 2)) - 12, a / 2), "t", "it ca");
+          h += SV.grip(st, "r", A[0], A[1], "cb") + SV.grip(st, "alfa", B[0], B[1], "cd");
         } else if(typ === "tetiva"){
           const R = k.r * u, d = k.d * u, half = k.tetiva / 2 * u, A = [cx - half, cy - d], B = [cx + half, cy - d], M = [cx, cy - d];
           h += SV.circle(cx, cy, R, "s") + SV.poly([S, M, B], "bg cink") + SG.seg(A, B, "s cd w3") + SG.seg(S, M, "s ca w3") + SG.seg(S, B, "s cb") + SG.seg(S, A, "s cb w1 dash");
           if(d > 12 && half > 12) h += SG.right(M, S, B);
           h += SG.dot(S, "f") + SG.dot(A, "f cd") + SG.dot(B, "f cd");
           h += T([cx - 12, cy - d / 2], "d", "it ca") + T([cx + half / 2 + 10, cy - d / 2 + 10], "r", "it cb") + T([cx, cy - d - 14], `t = ${fmtN(k.tetiva)}`, "cd") + T([cx - 12, cy + 10], "S", "");
+          h += SV.grip(st, "r", B[0], B[1], "cb") + SV.grip(st, "d", M[0], M[1], "ca");
         } else if(typ === "dotycnica"){
           const R = k.r * u, X = [cx + k.d * u, cy];
           h += SV.circle(cx, cy, R, "s") + SG.seg(S, X, "s ca");
@@ -90,6 +92,7 @@ defTool("kruh", {
               + T([(X[0] + T1[0]) / 2 + 8, (X[1] + T1[1]) / 2 - 12], `${fmtN(k.dot)}`, "cd");
           }
           h += SG.dot(S, "f") + SG.dot(X, "h ca", 5.5) + T([cx - 12, cy + 12], "S", "") + T([X[0] + 12, X[1] - 12], "X", "ca") + T([(cx + X[0]) / 2 + 20, cy + 14], `d = ${fmtN(k.d)}`, "ca");
+          h += SV.grip(st, "r", cx, cy + R, "cb") + SV.grip(st, "d", X[0], X[1], "ca");
         } else {
           const om = k.omega, A = pol(RU, 270 - om / 2), B = pol(RU, 270 + om / 2), V = pol(RU, P.fi);
           h += SV.circle(cx, cy, RU, "s w1") + SV.path(SV.arc(cx, cy, RU, 270 - om / 2, 270 + om / 2), "s cd w5");
@@ -101,6 +104,7 @@ defTool("kruh", {
           h += SG.dot(S, "f") + SG.dot(A, "f cd") + SG.dot(B, "f cd") + T(pol(40, 270), `${fmtN(om)}°`, "ca");
           if(!thumb) h += SG.label(A, "A", "cd", S, 16) + SG.label(B, "B", "cd", S, 16) + T([cx + 12, cy - 10], "S", "");
           if(movable(st) && !thumb) h += `<circle class="hit" cx="${cx}" cy="${cy}" r="${RU}" fill="none" stroke-width="34" pointer-events="stroke" data-drag="V"/>`;
+          h += SV.grip(st, "omega", B[0], B[1], "ca");
         }
         return SV.wrap(W, H, h);
       },

@@ -87,6 +87,8 @@ defTool("rozdelenie", {
             h += SV.path(SV.d(Array.from({length:121}, (_, i) => { const k = -.5 + (n + 1) * i / 120; return [X0 + (k + .5) * bw, Y(Math.exp(-((k - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI)))]; })), "s cc");
           }
           h += SV.line(X0, Y1, X1, Y1, "s");
+          if(typ === "binom") h += SV.grip(st, "a", X0 + (Math.min(P.a, n) + .5) * bw, Y1, "ca") + SV.grip(st, "b", X0 + (Math.min(P.b, n) + .5) * bw, Y1, "ca");
+          else h += SV.grip(st, "x", X0 + (Math.min(P.x, n) + .5) * bw, Y1 + 28, "ca");
         } else if(typ === "normal"){
           const mu = P.mu, sd = P.sigma, top = 1 / (s0 / 3 * Math.sqrt(2 * Math.PI)) * .62, X = v => X0 + (X1 - X0) * (v - axis[0]) / (axis[1] - axis[0]), Y = v => Y1 - (Y1 - Y0) * Math.min(v, top) / top;
           const pdf = v => Math.exp(-((v - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI)), lo = Math.min(P.a, P.b), hi = Math.max(P.a, P.b);
@@ -99,6 +101,8 @@ defTool("rozdelenie", {
           h += SV.path(SV.d(run(axis[0], axis[1], 160)), "s") + SV.line(X0, Y1, X1, Y1, "s") + SV.line(X(mu), Y1, X(mu), Y(pdf(mu)), "s cd w1 dash");
           const tk = (axis[1] - axis[0]) / 8;
           if(!thumb) for(let i = 0; i <= 8; i++) h += SV.line(X(axis[0] + i * tk), Y1, X(axis[0] + i * tk), Y1 + 4, "s w1 csoft") + SV.text(X(axis[0] + i * tk), Y1 + 16, fmtN(axis[0] + i * tk, 1), "mid sm csoft");
+          if(!P.pravidlo) h += SV.grip(st, "a", X(P.a), Y1, "ca") + SV.grip(st, "b", X(P.b), Y1, "ca");
+          h += SV.grip(st, "mu", X(mu), Y(pdf(mu)), "cd") + SV.grip(st, "sigma", X(mu + sd), Y(pdf(mu + sd)), "cb");
         } else {
           const mu = xs.reduce((a, x, i) => a + x * ps[i], 0), sd = Math.sqrt(xs.reduce((a, x, i) => a + (x - mu) ** 2 * ps[i], 0));
           const lo = Math.min(...xs), hi = Math.max(...xs), pad = (hi - lo || 1) * .12, X = v => X0 + (X1 - X0) * (v - lo + pad) / (hi - lo + 2 * pad), top = Math.max(...ps) * 1.18, Y = v => Y1 - (Y1 - Y0) * v / top;

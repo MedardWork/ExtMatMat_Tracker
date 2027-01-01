@@ -84,7 +84,7 @@ defTool("statistika", {
 
     return {
       params, aspect:`${W}/${H}`,
-      hint:computed ? null : cfg.drag === false ? null : Array.isArray(cfg.drag) ? "Zvýraznená bodka sa dá ťahať." : "Bodky sa dajú ťahať po osi.",
+      hint:computed ? null : cfg.drag === false ? null : Array.isArray(cfg.drag) ? "Zvýraznená bodka sa dá ťahať." : cfg.edit || env.full ? "Bodky **ťahaj** po osi. **Klikni** nad os a pridáš hodnotu, bodku vytiahni hore z obrázka a zmizne." : "Bodky sa dajú ťahať po osi.",
       init(st){ st.data = computed ? null : (cfg.data || [2, 3, 3, 4, 5, 6, 8]).slice(); },
       actions:computed ? null : [
         {label:"+ Pridať hodnotu", run(st){ if(st.data.length < 40) st.data.push(Math.round((lo + hi) / 2 / step) * step); }},
@@ -147,13 +147,15 @@ defTool("statistika", {
       },
 
       bind(el, st){
-        let active = null;
+        let active = null, moved = false;
         const valueAt = e => {
           const box = $("svg", el).getBoundingClientRect();
           const x = (e.clientX - box.left) / box.width * W;
           const v = lo + (x - L) / (W - L - Rt) * (hi - lo);
           return Math.max(lo, Math.min(hi, Math.round(v / step) * step));
         };
+        const edit = () => !!st.data && !!(cfg.edit || st.env.full);
+        let out = false;
         const set = (i, v) => {
           v = round2(v);
           if(st.data[i] === v) return;
@@ -163,15 +165,33 @@ defTool("statistika", {
         el.addEventListener("pointerdown", e => {
           const d = e.target.closest(".st-dot.drag");
           if(!d) return;
-          active = Number(d.dataset.i);
+          active = Number(d.dataset.i); moved = true;
           /* leave the data field, so it can follow the dot being dragged */
           if(document.activeElement && document.activeElement.matches("input")) document.activeElement.blur();
           el.setPointerCapture(e.pointerId);
           el.classList.add("dragging");
           e.preventDefault();
         });
-        el.addEventListener("pointermove", e => { if(active != null) set(active, valueAt(e)); });
-        const end = () => { active = null; el.classList.remove("dragging"); };
+        el.addEventListener("pointermove", e => {
+          if(active == null) return;
+          set(active, valueAt(e));
+          out = edit() && st.data.length > 1 && e.clientY < $("svg", el).getBoundingClientRect().top + 6;
+          const dot = $(`.st-dot[data-i="${active}"]`, el);
+          if(dot) dot.classList.toggle("gone", out);
+        });
+        const end = e => {
+          if(active != null && out && e.type === "pointerup"){ st.data.splice(active, 1); toolUpdate(st); }
+          active = null; out = false; el.classList.remove("dragging");
+        };
+        /* a click beside the dots, above the axis: one more value there */
+        el.addEventListener("click", e => {
+          if(moved){ moved = false; return; }
+          if(!edit() || st.data.length >= 40 || e.target.closest(".st-dot")) return;
+          const p = svgPoint(el, e);
+          if(!p || p[1] < 20 || p[1] > AX + 24) return;
+          st.data.push(round2(valueAt(e)));
+          toolUpdate(st);
+        });
         el.addEventListener("pointerup", end);
         el.addEventListener("pointercancel", end);
         /* a finger on a dot drags it instead of scrolling the page */

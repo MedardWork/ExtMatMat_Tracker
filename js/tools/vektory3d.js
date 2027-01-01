@@ -158,7 +158,8 @@ defTool("vektory3d", {
       },
       bind(el, st){
         let last = null;
-        el.addEventListener("pointerdown", e => { if(e.pointerType === "mouse"){ last = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); e.preventDefault(); } });
+        el.style.touchAction = "pan-y";   /* a finger sideways turns the view, up and down scrolls the page */
+        el.addEventListener("pointerdown", e => { if(!e.button){ last = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); if(e.pointerType === "mouse") e.preventDefault(); } });
         el.addEventListener("pointermove", e => {
           if(!last) return;
           const snap = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

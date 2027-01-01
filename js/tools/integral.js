@@ -59,8 +59,8 @@ defTool("integral", {
     return {
       params,
       board:{bbox:view, tick:cfg.tick || 1, free:!!cfg.apart, aspect:cfg.aspect || (typ === "rotacia" ? "1/1" : "7/6")},
-      inputs:[{label:"f(x) =", value:src, apply(text){ const e = mathExpr(text, []); return e.ok && e.vars.every(v => ["x", "pi", "e"].includes(v)) ? Object.assign({}, cfg, {f:text, F:null}) : {error:e.err || T("Funkcia smie obsahovať len premennú x.", "Only the variable x may be used.")}; }},
-        ...(typ === "medzi" ? [{label:"g(x) =", value:src2, apply(text){ const e = mathExpr(text, []); return e.ok ? Object.assign({}, cfg, {g:text}) : {error:e.err}; }}] : [])],
+      inputs:[{label:"f(x) =", math:true, value:src, apply(text){ const e = mathExpr(text, []); return e.ok && e.vars.every(v => ["x", "pi", "e"].includes(v)) ? Object.assign({}, cfg, {f:text, F:null}) : {error:e.err || T("Funkcia smie obsahovať len premennú x.", "Only the variable x may be used.")}; }},
+        ...(typ === "medzi" ? [{label:"g(x) =", math:true, value:src2, apply(text){ const e = mathExpr(text, []); return e.ok ? Object.assign({}, cfg, {g:text}) : {error:e.err}; }}] : [])],
       draw(g, P){
         /* a filled shape whose outline is computed again on every change */
         const shape = (color, data, o) => { const c = g.b.create("curve", [[0], [0]], Object.assign({strokeWidth:0, fillColor:g.col(color), fillOpacity:.24, highlight:false, fixed:true}, o)); c.updateDataArray = function(){ const d = data(); this.dataX = d.map(p => p[0]); this.dataY = d.map(p => p[1]); }; return c; };
@@ -94,6 +94,7 @@ defTool("integral", {
           g.seg([p => L(p), 0], [p => L(p), p => f(L(p))], i ? "b" : "a", {dash:2, strokeWidth:1.6});
           g.txt(p => L(p), 0, i ? "b" : "a", i ? "b" : "a", {at:f(L(P)) >= 0 ? "b" : "t"});
         });
+        if(!auto) ["a", "b"].forEach(id => { if(toolGripOn(g.st, id)) g.pt(p => p[id], 0, id, {grip:id}); });
         if(typ === "medzi") xs.forEach(x => g.pt(x, f(x), "d"));
       },
       out(P, h, st){

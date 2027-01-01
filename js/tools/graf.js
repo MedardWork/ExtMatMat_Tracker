@@ -17,8 +17,44 @@
                {target:[2, 5], fn:0, label:"A [2; 5]"}     turns green when the graph passes through
                {roots:0}  {yint:0}  {turns:0}  {meet:[0, 1]}      found numerically, redrawn as you move
      auto    {roots, yint, turns, meet}   the same as switches (this is what the full page uses)
+     grips   ["k"…]: [x, y] expressions of a grip that is pulled to change the value, e.g. {"m,n":["m", "n"]}; left out → found from the
+             shape of the formula (GRAF_GRIPS); false = none
      draw(g, P, st), out(P, h, st)        escape hatches for theory; h.eq(i) is function i as TeX
    ============================================================ */
+/* where a letter of a formula can be taken hold of on its graph: [shape of the formula, f(letters) → {letter: [x, y]}]
+   the formula is compared without spaces; "L" stands for a letter, F for the function's value */
+const GRAF_GRIPS = (() => {
+  const L = "([a-wyz]\\d?|[a-wyz][a-z])", re = s => new RegExp("^" + s.replace(/L/g, L) + "$");
+  return [
+    [re("L\\*\\(x-L\\)\\^2\\+L"), (a, m, n) => ({[`${m},${n}`]:[m, n], [a]:[`${m}+1`, `${a}+${n}`]})],
+    [re("L\\*x\\^2"), a => ({[a]:[1, a]})],
+    [re("L\\*x\\^2\\+L\\*x\\+L"), (a, b, c) => ({[c]:[0, c]})],
+    [re("L/x"), a => ({[a]:[1, a]})],
+    [re("L/\\(x-L\\)\\+L"), (k, m, n) => ({[`${m},${n}`]:[m, n]})],
+    [re("L\\^x"), a => ({[a]:[1, a]})],
+    [re("L\\*L\\^x"), (b, a) => ({[b]:[0, b], [a]:[1, `${b}*${a}`]})],
+    [re("ln\\(x\\)/ln\\(L\\)"), a => ({[a]:[a, 1]})],
+    [re("abs\\(x-L\\)"), a => ({[a]:[a, 0]})],
+    [re("log\\(x-L\\)"), a => ({[a]:[`${a}+1`, 0]})],
+    [re("sqrt\\(x\\+L\\)"), a => ({[a]:[`-(${a})`, 0]})],
+    [re("L\\*sin\\(L\\*x\\)"), (a, b) => ({[`${b},${a}`]:[`pi/(2*${b})`, a]})],
+    [re("L\\*cos\\(L\\*x\\)"), (a, b) => ({[a]:[0, a], [b]:[`pi/${b}`, `-(${a})`]})],
+    [re("L\\*tg\\(L\\*x\\)"), (a, b) => ({[`${b},${a}`]:[`pi/(4*${b})`, a]})],
+    [re("sin\\(L\\*x\\*pi/180\\)"), b => ({[b]:[`90/${b}`, 1]})],
+    [re("cos\\(L\\*x\\*pi/180\\)"), b => ({[b]:[`180/${b}`, -1]})]
+  ];
+})();
+function grafGrips(src, params, view){
+  const f = String(src).replace(/\s/g, ""), out = {};
+  for(const [r, mk] of GRAF_GRIPS){ const m = f.match(r); if(m) return mk(...m.slice(1)); }
+  if(params[f]) return {[f]:[view[0] + (view[2] - view[0]) * .8, f]};   /* a level line y = c */
+  const add = f.match(/^(.*[^(^*/])\+([a-wyz]\d?|[a-wyz][a-z])$/);   /* … + q: moved up and down at x = 0 */
+  if(add && params[add[2]] && view[0] <= 0) out[add[2]] = [0, () => null];
+  const lin = f.match(/^([a-wyz]\d?|[a-wyz][a-z])\*x([+-].+)?$/);
+  if(lin && params[lin[1]] && !(lin[2] || "").includes("x") && view[2] > 0) out[lin[1]] = [view[2] < 3 ? view[2] / 2 : Math.round(view[2] * .35), () => null];
+  return out;
+}
+
 defTool("graf", {
   name:"Graf funkcie",
   area:"Funkcie",
@@ -214,6 +250,7 @@ defTool("graf", {
       board:{bbox:cfg.view || [-6, 6, 6, -6], tick:cfg.tick || 1, free:cfg.free, axes:cfg.axes, aspect:cfg.aspect},
       inputs:[0, 1, 2].filter(i => i <= fns.length && (i < fns.length ? typeof fns[i].f === "string" && !fns[i].ghost : true)).map(i => ({
         label:`$${"fgh"[i]}(x) =$`,
+        math:true, ph:i ? "pridaj ďalšiu funkciu" : "napr. 2x + 1",
         value:fns[i] ? fns[i].f : "",
         apply(text){
           const list = fns.filter(fn => !fn.ghost).map(fn => fn.f).filter(f => typeof f === "string");
@@ -242,6 +279,20 @@ defTool("graf", {
           feature(g, {turns:i, if:() => P._turns, color:"a"}, P, st);
         });
         if(auto && fns.length > 1) for(let i = 0; i < fns.length; i++) for(let j = i + 1; j < fns.length; j++) feature(g, {meet:[i, j], if:() => P._meet}, P, st);
+        /* the letters of a formula as grips on its graph */
+        const bb = cfg.view || [-6, 6, 6, -6], taken = {};
+        const put = (ids, x, y, i) => {
+          const list = ids.split(",").filter(id => toolGripOn(st, id) && !taken[id]), key = list.join(",");
+          if(!list.length || (fns[i].dom && typeof x === "number" && !fns[i].dom.every((d, k) => k ? x <= toolVal(d, st)() : x >= toolVal(d, st)()))) return;
+          list.forEach(id => { taken[id] = 1; });
+          g.pt(x, typeof y === "function" ? () => { const s = Object.create(st.P); s.x = x; return E[i].f(s); } : y, params[list[0]].color || "ink", {grip:key});
+        };
+        if(cfg.grips) for(const ids in cfg.grips) put(ids, cfg.grips[ids][0], cfg.grips[ids][1], 0);
+        else if(cfg.grips !== false) fns.forEach((fn, i) => {
+          if(fn.ghost || typeof fn.f !== "string" || !E[i].ok) return;
+          const gr = grafGrips(fn.f, params, bb);
+          for(const ids in gr) put(ids, gr[ids][0], gr[ids][1], i);
+        });
         if(cfg.draw) cfg.draw(g, P, st);
       },
       out(P, h, st){

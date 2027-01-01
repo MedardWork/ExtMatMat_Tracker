@@ -51,20 +51,23 @@ defTool("plochy", {
         };
         if(typ === "sucet" || typ === "sucin"){
           const [a, b, c, d] = typ === "sucet" ? [P.a, P.b, P.a, P.b] : [P.a, P.b, P.c, P.d];
-          const u = Math.min(250 / (c + d), 440 / (a + b)), x0 = (W - (a + b) * u) / 2 + 10, y0 = 46;
+          const u = toolHold(st, "u", Math.min(250 / (c + d), 440 / (a + b))), x0 = (W - (a + b) * u) / 2 + 10, y0 = 46;
           const sq = typ === "sucet";
           h += box(x0, y0, a * u, c * u, sq ? "ca" : "cc", sq ? "a²" : "a·c", a * c) + box(x0 + a * u, y0, b * u, c * u, "cd", sq ? "a·b" : "b·c", b * c)
             + box(x0, y0 + c * u, a * u, d * u, "cd", sq ? "a·b" : "a·d", a * d) + box(x0 + a * u, y0 + c * u, b * u, d * u, sq ? "cb" : "cok", sq ? "b²" : "b·d", b * d);
           h += side(x0, y0, x0 + a * u, y0, "a", "ca") + side(x0 + a * u, y0, x0 + (a + b) * u, y0, "b", "cb")
             + side(x0, y0, x0, y0 + c * u, sq ? "a" : "c", sq ? "ca" : "cc") + side(x0, y0 + c * u, x0, y0 + (c + d) * u, sq ? "b" : "d", sq ? "cb" : "cd");
+          h += SV.grip(st, "b", x0 + (a + b) * u, y0, "cb") + SV.grip(st, "a", x0 + a * u, y0, "ca")
+            + (sq ? "" : SV.grip(st, "d", x0, y0 + (c + d) * u, "cd") + SV.grip(st, "c", x0, y0 + c * u, "cc"));
         } else if(typ === "rozdiel"){
-          const a = P.a, b = Math.min(P.b, a), u = 250 / a, x0 = (W - a * u) / 2 + 10, y0 = 46, k = (a - b) * u;
+          const a = P.a, b = Math.min(P.b, a), u = toolHold(st, "u", 250 / a), x0 = (W - a * u) / 2 + 10, y0 = 46, k = (a - b) * u;
           h += box(x0, y0, k, k, "cok", "(a − b)²", (a - b) * (a - b)) + box(x0 + k, y0, b * u, k, "cd", "(a−b)·b", (a - b) * b)
             + box(x0, y0 + k, k, b * u, "cd", "(a−b)·b", (a - b) * b) + box(x0 + k, y0 + k, b * u, b * u, "cb", "b²", b * b);
           h += SV.rect(x0, y0, a * u, a * u, "s ca");
-          h += side(x0, y0, x0 + k, y0, "a − b", "cok") + side(x0 + k, y0, x0 + a * u, y0, "b", "cb") + side(x0, y0, x0, y0 + a * u, "a", "ca");
+          h += side(x0, y0, x0 + k, y0, "a − b", "cok") + side(x0 + k, y0, x0 + a * u, y0, "b", "cb") + side(x0, y0, x0, y0 + a * u, "a", "ca")
+            + SV.grip(st, "a", x0 + a * u, y0 + a * u, "ca") + SV.grip(st, "b", x0 + k, y0 + k, "cb");
         } else if(typ === "stvorce"){
-          const a = P.a, b = Math.min(P.b, a), u = Math.min(230 / a, 250 / (a + b)), y0 = 56, xl = 30, k = (a - b) * u;
+          const a = P.a, b = Math.min(P.b, a), u = toolHold(st, "u", Math.min(230 / a, 250 / (a + b))), y0 = 56, xl = 30, k = (a - b) * u;
           /* left: the square a² with the corner b² taken out; right: the same two pieces as one rectangle */
           h += box(xl, y0, a * u, k, "ca", "a·(a − b)", a * (a - b)) + box(xl, y0 + k, k, b * u, "cd", "(a−b)·b", (a - b) * b)
             + SV.rect(xl + k, y0 + k, b * u, b * u, "s cb w1 dash") + (thumb || b * u < 30 ? "" : SV.text(xl + k + b * u / 2, y0 + k + b * u / 2 + 5, "b²", "mid cb"));
@@ -73,12 +76,14 @@ defTool("plochy", {
           h += box(xr, y0, a * u, k, "ca", "a·(a − b)", a * (a - b)) + box(xr + a * u, y0, b * u, k, "cd", "b·(a−b)", (a - b) * b);
           h += side(xr, y0, xr + (a + b) * u, y0, "a + b", "cc") + SV.line(xr + (a + b) * u + 12, y0, xr + (a + b) * u + 12, y0 + k, "s cok w1")
             + (thumb ? "" : SV.text(xr + (a + b) * u + 18, y0 + k / 2 + 5, "a − b", "it cok"));
+          h += SV.grip(st, "a", xl + a * u, y0, "ca") + SV.grip(st, "b", xl + k, y0 + k, "cb");
           if(!thumb) h += SV.text(xl + a * u + 23, y0 + k / 2 + 5, "=", "xl mid csoft");
         } else {
-          const x = P.x, q = P.p / 2, u = 250 / (x + q), x0 = (W - (x + q) * u) / 2 + 10, y0 = 46;
+          const x = P.x, q = P.p / 2, u = toolHold(st, "u", 250 / (x + q)), x0 = (W - (x + q) * u) / 2 + 10, y0 = 46;
           h += box(x0, y0, x * u, x * u, "ca", "x²", x * x) + box(x0 + x * u, y0, q * u, x * u, "cb", "p/2 · x", q * x) + box(x0, y0 + x * u, x * u, q * u, "cb", "p/2 · x", q * x)
             + SV.rect(x0 + x * u, y0 + x * u, q * u, q * u, "s cd dash") + (thumb || q * u < 34 ? "" : SV.text(x0 + (x + q / 2) * u, y0 + (x + q / 2) * u + 5, "(p/2)²", "mid sm cd"));
-          h += side(x0, y0, x0 + x * u, y0, "x", "ca") + side(x0 + x * u, y0, x0 + (x + q) * u, y0, "p/2", "cb") + side(x0, y0, x0, y0 + x * u, "x", "ca") + side(x0, y0 + x * u, x0, y0 + (x + q) * u, "p/2", "cb");
+          h += side(x0, y0, x0 + x * u, y0, "x", "ca") + side(x0 + x * u, y0, x0 + (x + q) * u, y0, "p/2", "cb") + side(x0, y0, x0, y0 + x * u, "x", "ca") + side(x0, y0 + x * u, x0, y0 + (x + q) * u, "p/2", "cb")
+            + SV.grip(st, "p", x0 + (x + q) * u, y0, "cb") + SV.grip(st, "x", x0 + x * u, y0, "ca");
         }
         return SV.wrap(W, H, h);
       },

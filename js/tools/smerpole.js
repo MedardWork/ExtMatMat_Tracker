@@ -59,7 +59,7 @@ defTool("smerpole", {
       points:{A:[p0[0], p0[1], {color:"a", fixed:!!cfg.fixed}]},
       snap:cfg.snap || .5,
       board:{bbox:view, tick, free:!!cfg.apart, aspect:cfg.aspect || "1/1"},
-      inputs:[{label:"y′ =", value:src, apply(text){ const e = mathExpr(text, []); return e.ok ? Object.assign({}, cfg, {f:text, params:null}) : {error:e.err}; }}],
+      inputs:[{label:"y′ =", math:true, value:src, apply(text){ const e = mathExpr(text, []); return e.ok ? Object.assign({}, cfg, {f:text, params:null}) : {error:e.err}; }}],
       draw(g, P){
         const b = g.b, curve = (color, data, o) => { const c = b.create("curve", [[0], [0]], Object.assign({strokeColor:g.col(color), strokeWidth:2.6, highlight:false, fixed:true}, o)); c.updateDataArray = function(){ const d = data(); this.dataX = d.map(p => p[0]); this.dataY = d.map(p => p[1]); }; return c; };
         curve("soft", () => {

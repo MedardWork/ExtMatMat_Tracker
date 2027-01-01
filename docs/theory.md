@@ -147,6 +147,28 @@ Each file starts with its options and its `presets`; `topics` in each says where
   1400px screens, paragraphs stay at 68ch. A board is capped to `(100vh - 170px) * --ar` so it fits on screen;
   `--ar` comes from the tool's `aspect` (core.js `toolStart`).
 
+### Pulling the picture itself (2027-01-01)
+
+The person found the tools "unintuitive and manual": everything was a row of sliders beside the picture. Now a value is changed
+where it is seen, and the controls are the second way. Every new tool should offer this; the engine does the work:
+
+- **Grip**: a coloured dot on the picture that is pulled to change one value or two (`"k"`, `"m,n"`). In `svg()` write
+  `SV.grip(st, ids, x, y, colour)`; on a board `g.pt([x, y], {grip:"k"})`. There is no inverse to write: `gripSolve` tries the values
+  (multiples of the step) and takes the one whose grip lies nearest to the finger. A locked value gets no grip by itself.
+  Draw grips last, or a later line covers them.
+- A picture that rescales with the value runs away from the finger: take the scale through `toolHold(st, key, v)`, which keeps the
+  value of the moment the pull began. Pushing at the edge refits it, so the range still grows.
+- `graf` finds the grips of common shapes (k·x + q, a(x − m)² + n, aˣ, a·sin(bx), …) itself: `GRAF_GRIPS`. `cfg.grips` gives others
+  (`{"m,n":["m", "n"]}`) or `false`. In a task whose point is to work the value out, think whether a grip gives it away.
+- **▶** on every slider runs it there and back; `play:"once"` stops at the end (steps of a construction), `play:false` leaves it out.
+  A task with a `goal` never has one, it would solve itself.
+- **− +** on both sides of the number take one step, held down they repeat.
+- `math:true` on an input: keys for √ ² | | …, "y =" in front is ignored, the formula is shown as 2x² (`exprPretty`, `exprTyped`).
+- Direct clicks: a digit in `sustavy`, a row in `vyroky`, adding and pulling out a dot in `statistika` and `regresia`.
+- On a phone the result stays right under the picture and the controls come after it.
+
+`node dev/tool-check.js [tool …]` pulls every grip of every preset and tries the steppers, ▶, formulas, clicks and the phone's touch.
+
 ### What the engine offers on a tool's own page
 
 Every tool also lives under Nástroje, where everything is unlocked and values can be typed. Use these when a tool gets a new option:

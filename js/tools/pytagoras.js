@@ -54,7 +54,7 @@ defTool("pytagoras", {
         if(typ === "veta" && !isFinite(r.b)){
           h += thumb ? "" : SV.text(W / 2, H / 2, "Prepona musí byť dlhšia než odvesna.", "mid csoft");
         } else if(typ === "veta"){
-          const {a, b} = r, f = svFit(W, H, P.stvorce ? [-b, -a, a + b, a + b] : [-.6, -.8, a + .6, b + .6], 16);
+          const {a, b} = r, f = toolHold(st, "f", svFit(W, H, P.stvorce ? [-b, -a, a + b, a + b] : [-.6, -.8, a + .6, b + .6], 16));
           const C = f.p([0, 0]), B = f.p([a, 0]), A = f.p([0, b]);
           if(P.stvorce){
             const sq = (pts, cls, name, val) => { const q = pts.map(f.p), m = SG.mid(q[0], q[2]); return SV.poly(q, `bg ${cls}`) + SV.poly(q, `s ${cls} w1`) + (f.u * Math.sqrt(val) > 34 ? T(m, `${name}² = ${fmtN(val)}`, cls) : ""); };
@@ -62,8 +62,9 @@ defTool("pytagoras", {
           }
           h += SV.poly([A, B, C], "s w3") + SG.right(C, A, B);
           if(!P.stvorce){ h += T([(C[0] + B[0]) / 2, C[1] + 14], `a = ${fmtN(a)}`, "ca") + T([C[0] - 30, (C[1] + A[1]) / 2], `b = ${fmtN(b)}`, "cb") + T([(A[0] + B[0]) / 2 + 30, (A[1] + B[1]) / 2 - 8], `c = ${fmtN(r.c)}`, "cd"); }
+          h += SV.grip(st, "a", B[0], B[1], "ca") + SV.grip(st, "b", A[0], A[1], "cb");
         } else if(typ === "euklid"){
-          const {c, cb, v} = r, f = svFit(W, H, P.obsahy ? [0, -c, c, Math.max(v, 1)] : [-.4, -1, c + .4, P.kruznica ? c / 2 + .3 : v + .6], 20);
+          const {c, cb, v} = r, f = toolHold(st, "f", svFit(W, H, P.obsahy ? [0, -c, c, Math.max(v, 1)] : [-.4, -1, c + .4, P.kruznica ? c / 2 + .3 : v + .6], 20));
           const A = f.p([0, 0]), B = f.p([c, 0]), F = f.p([cb, 0]), C = f.p([cb, v]);
           if(P.obsahy){
             const A2 = f.p([0, -c]), B2 = f.p([c, -c]), F2 = f.p([cb, -c]);
@@ -79,6 +80,7 @@ defTool("pytagoras", {
             h += T([(A[0] + C[0]) / 2 - 14, (A[1] + C[1]) / 2 - 8], "b", "it cb") + T([(B[0] + C[0]) / 2 + 14, (B[1] + C[1]) / 2 - 8], "a", "it ca") + T([C[0] + 12, (C[1] + F[1]) / 2], "v", "it cok");
             if(!P.obsahy) h += T([(A[0] + F[0]) / 2, A[1] + 15], `c_b = ${fmtN(cb)}`, "cb") + T([(F[0] + B[0]) / 2, A[1] + 15], `c_a = ${fmtN(r.ca)}`, "ca");
           }
+          h += SV.grip(st, "c", B[0], B[1], "cd") + SV.grip(st, "ca", C[0], C[1], "ca");
         } else {
           if(!r.ok){
             h += SV.text(W / 2, H / 2 - 6, "Z týchto strán sa trojuholník nedá zostrojiť.", "mid cno") + SV.text(W / 2, H / 2 + 16, `${fmtN(r.small[0])} + ${fmtN(r.small[1])} ≤ ${fmtN(r.big)}`, "mid lg cno");

@@ -84,7 +84,7 @@ defTool("percenta", {
         let h = "";
         if(typ === "cast" && isFinite(r.z) && isFinite(r.p)){
           const pz = {z:r.z, p:Math.round(r.p * 100) / 100};
-          const top = Math.max(full, pz.p), X = v => L + v / top * (R - L), y = 52, bh = 44;
+          const top = toolHold(st, "top", Math.max(full, pz.p)), X = v => L + v / top * (R - L), y = 52, bh = 44;
           h += SV.rect(L, y, X(full) - L, bh, "bg cb") + SV.rect(L, y, X(pz.p) - L, bh, "bg ca") + SV.rect(L, y, X(pz.p) - L, bh, "s ca")
             + SV.rect(L, y, X(full) - L, bh, "s cb w1");
           for(let i = 0; i <= 10; i++){
@@ -93,12 +93,13 @@ defTool("percenta", {
             if(big) h += T(x, y + bh + 24, `${fmtN(v)} ${sign}`, "mid sm csoft") + T(x, y + bh + 40, money(pz.z * i / 10), "mid sm cb");
           }
           if(pz.p > 0) h += SV.line(X(pz.p), y - 10, X(pz.p), y + bh, "s ca") + T(X(pz.p), y - 16, `${fmtN(pz.p)} ${sign} = ${money(r.cast)}`, `ca ${X(pz.p) > 380 ? "end" : X(pz.p) < 120 ? "" : "mid"}`);
+          h += SV.grip(st, P.co === 2 ? "cz" : "p", X(pz.p), y + bh / 2, P.co === 2 ? "cd" : "ca");
         } else if(typ === "cast"){
           h += T(W / 2, 80, "Z týchto hodnôt sa výsledok určiť nedá.", "mid csoft");
         } else if(typ === "zmena" && !(isFinite(r.z) && isFinite(r.p))){
           h += T(W / 2, 100, "Z týchto hodnôt sa výsledok určiť nedá.", "mid csoft");
         } else if(typ === "zmena"){
-          const vals = [r.z, r.novy].concat(r.dr ? [r.po] : []), top = Math.max(...vals, 1), X = v => L + v / top * (R - L - 70), bh = 34;
+          const vals = [r.z, r.novy].concat(r.dr ? [r.po] : []), top = toolHold(st, "top", Math.max(...vals, 1)), X = v => L + v / top * (R - L - 70), bh = 34;
           const row = (y, base, now, cls, label, pct) => {
             let s = SV.rect(L, y, X(Math.min(base, now)) - L, bh, "bg cb") + SV.rect(L, y, X(Math.min(base, now)) - L, bh, "s cb w1");
             if(now > base) s += SV.rect(X(base), y, X(now) - X(base), bh, `bg ${cls}`) + SV.rect(X(base), y, X(now) - X(base), bh, `s ${cls}`);
@@ -111,8 +112,9 @@ defTool("percenta", {
           h += row(24, r.z, r.z, "cb", "pôvodná hodnota") + row(84, r.z, r.novy, "ca", "po zmene", Math.round(r.p * 100) / 100);
           if(r.dr) h += row(144, r.novy, r.po, "cd", "po druhej zmene", P.q);
           h += SV.line(X(r.z), 16, X(r.z), r.dr ? 182 : 122, "s cb w1 dots");
+          h += (P.co !== 1 ? SV.grip(st, "z", X(r.z), 41, "cb") : "") + SV.grip(st, P.co ? "nv" : "p", X(r.novy), 101, P.co ? "cd" : "ca") + (r.dr ? SV.grip(st, "q", X(r.po), 161, "cd") : "");
         } else if(typ === "pomer"){
-          const n = r.sum, w = (R - L) / n, y = 40, bh = 46, col = ["ca", "cb", "cd"];
+          const n = r.sum, w = toolHold(st, "w", (R - L) / n), y = 40, bh = 46, col = ["ca", "cb", "cd"];
           let i = 0;
           r.parts.forEach((cnt, g) => {
             const x0 = L + i * w;
@@ -121,9 +123,10 @@ defTool("percenta", {
             h += SV.path(`M${SV.n(x0 + 3)} ${y + bh + 8}v6H${SV.n(L + i * w - 3)}v-6`, `s ${col[g]} w1`) + T(mx, y + bh + 30, money(r.casti[g]), `mid ${col[g]}`);
             h += T(mx, y - 9, `${cnt} ${cnt === 1 ? "diel" : cnt < 5 ? "diely" : "dielov"}`, `mid sm ${col[g]}`);
           });
+          r.parts.reduce((sum, cnt, g) => { h += SV.grip(st, "abk"[g], L + (sum + cnt) * w, y + bh / 2, col[g]); return sum + cnt; }, 0);
           if(w > 26) for(let j = 0; j < n; j++) h += T(L + (j + .5) * w, y + bh / 2 + 4, fmtN(r.diel), "mid sm thin");
         } else {
-          const xm = Math.max(P.x1, P.x2), ym = Math.max(P.y1, r.y2), bw = 190, bh = 30;
+          const xm = toolHold(st, "xm", Math.max(P.x1, P.x2)), ym = toolHold(st, "ym", Math.max(P.y1, r.y2)), bw = 190, bh = 30;
           const col = (x0, vals, top, cls, name) => vals.map((v, i) => {
             const y = 44 + i * 74, w = v / top * bw;
             return SV.rect(x0, y, w, bh, `bg ${cls}`) + SV.rect(x0, y, w, bh, `s ${cls} w1`) + T(x0 + w + 8, y + bh / 2 + 5, fmtN(v), cls)
@@ -133,6 +136,7 @@ defTool("percenta", {
           const arrow = (x, up, label, cls) => SV.line(x, 82, x, 110, `s ${cls} w1`) + SV.head(x, up ? 80 : 112, 0, up ? -1 : 1, `f ${cls}`, 7) + T(x + 8, 101, label, `sm ${cls}`);
           const kk = fmtN(r.k, 3);
           h += arrow(L + 46, false, `· ${kk}`, "cb") + arrow(346, !!P.nepriama, P.nepriama ? `: ${kk}` : `· ${kk}`, "ca");
+          h += SV.grip(st, "x1", L + P.x1 / xm * bw, 59, "cb") + SV.grip(st, "x2", L + P.x2 / xm * bw, 133, "cb") + SV.grip(st, "y1", 300 + P.y1 / ym * bw, 59, "ca");
         }
         return SV.wrap(W, H, h);
       },

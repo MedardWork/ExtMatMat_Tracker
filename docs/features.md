@@ -225,6 +225,13 @@ icons in the nav, five level buttons, dense rows) and rejected an Apple-like res
   missing to the next mark); the pace card explains the red mark only on Stav plánu. Topic content (O čom to je) is not folded.
 - Not wanted (asked 2026-11-26): a map of all topics by points, a "road to the exam" of weeks, a points-per-hour chart.
 
+### Nástroje (2027-01-01)
+
+`VIEWS.nastroje` in js/views/tools.js. The list is grouped by the syllabus (`TOOL_AREAS`), with the tools of the current topic
+(`phoneNow()`) and the last used ones (`navMem.tools`) as chips above. The search goes through names, topics and the prepared examples
+(`presets`), without accents; an example opens straight away at `#/nastroje/<tool>/<index of the preset>`. How the tools themselves
+are operated: docs/theory.md, *Pulling the picture itself*.
+
 ### Phones (2026-12-29)
 
 The person first got denser versions of the wide pages and asked for "real structural change and new UI build for better mobile

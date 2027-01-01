@@ -176,7 +176,7 @@ defTool("konstrukcia", {
       }}
     };
     const typ = KON[cfg.typ] ? cfg.typ : "os", kon = KON[typ], N = 4;
-    const params = toolParams(Object.assign({}, kon.defs, {krok:{v:N, min:1, max:N, step:1, plain:true, note:"koľko krokov je nakreslených"}}), cfg, env);
+    const params = toolParams(Object.assign({}, kon.defs, {krok:{v:N, min:1, max:N, step:1, plain:true, play:"once", note:"koľko krokov je nakreslených"}}), cfg, env);
     const W = 560, H = 340;
 
     return {

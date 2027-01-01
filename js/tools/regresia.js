@@ -162,6 +162,24 @@ defTool("regresia", {
           if(nx === st.data.d[i][0] && ny === st.data.d[i][1]) return false;
           st.data.d[i] = [nx, ny];
         });
+        /* a click on an empty place adds a point; a point pulled out of the picture goes away */
+        if(!st.env.full) return;
+        let at = null, drag = null;
+        el.addEventListener("pointerdown", e => { const d = e.target.closest("[data-drag]"); drag = d ? Number(d.dataset.drag) : null; at = d ? null : [e.clientX, e.clientY]; });
+        el.addEventListener("pointerup", e => {
+          const p = svgPoint(el, e), {Y1} = frame(st.P);
+          if(!p) return;
+          const inside = p[0] >= X0 && p[0] <= X1 && p[1] >= Y0 && p[1] <= Y1;
+          if(drag != null){
+            if((p[1] < Y0 - 14 || p[0] < X0 - 24 || p[0] > X1 + 10) && st.data.d.length > 2){ st.data.d.splice(drag, 1); toolUpdate(st); }
+            drag = null;
+            return;
+          }
+          if(!at || Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 6 || !inside || st.data.d.length >= 30) return;
+          const s = cfg.snap || .1, vx = xr[0] + (p[0] - X0) / (X1 - X0) * (xr[1] - xr[0]), vy = yr[0] + (Y1 - p[1]) / (Y1 - Y0) * (yr[1] - yr[0]);
+          st.data.d.push([logX ? Number((10 ** vx).toPrecision(2)) : round2(Math.round(vx / s) * s), logY ? Number((10 ** vy).toPrecision(2)) : round2(Math.round(vy / s) * s)]);
+          toolUpdate(st);
+        });
       },
       out(P, h, st){
         const tn = h.tn, r = fit(st), n3 = v => tn(Number(v.toPrecision(4)), 4);

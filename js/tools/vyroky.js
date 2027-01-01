@@ -107,11 +107,21 @@ defTool("vyroky", {
         const thumb = st.env.thumb;
         const cur = vars.map((v, i) => !!P["abcd"[i]]);
         let h = `<div class="tw-tab"><table><thead><tr>${vars.map((v, i) => `<th class="m c${"abcd"[i]}">${v}</th>`).join("")}${cols.map(c => `<th class="m${c.main ? " main" : ""}">${esc(c.text)}</th>`).join("")}</tr></thead><tbody>`;
-        rows.forEach(r => {
+        const free = vars.length && vars.every((v, i) => toolGripOn(st, "abcd"[i]));
+        rows.forEach((r, k) => {
           const sel = !thumb && r.vals.every((v, i) => v === cur[i]);
-          h += `<tr${sel ? ' class="sel"' : ""}>${r.vals.map(v => `<td class="m">${B(v)}</td>`).join("")}${r.out.map((v, i) => `<td class="m${cols[i].main ? (v ? " yes" : " no") : ""}">${B(v)}</td>`).join("")}</tr>`;
+          h += `<tr class="${sel ? "sel" : ""}${free ? " go" : ""}"${free ? ` data-row="${k}"` : ""}>${r.vals.map(v => `<td class="m">${B(v)}</td>`).join("")}${r.out.map((v, i) => `<td class="m${cols[i].main ? (v ? " yes" : " no") : ""}">${B(v)}</td>`).join("")}</tr>`;
         });
         return h + "</tbody></table></div>";
+      },
+      /* a click on a row sets the truth values it stands for */
+      bind(el, st){
+        el.addEventListener("click", e => {
+          const t = e.target.closest("[data-row]");
+          if(!t) return;
+          rows[Number(t.dataset.row)].vals.forEach((v, i) => { st.P["abcd"[i]] = v; });
+          toolCtlSync(st); toolUpdate(st);
+        });
       },
       out(P, h, st){
         const cur = vars.map((v, i) => !!P["abcd"[i]]), row = rows.find(r => r.vals.every((v, i) => v === cur[i]));

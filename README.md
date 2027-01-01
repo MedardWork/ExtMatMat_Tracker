@@ -303,8 +303,9 @@ theory a tool is pre-filled for that one point and only the values that matter t
 *Odomknúť všetko* frees the rest, *Otvoriť v Nástrojoch* opens it on its own page with the same values.
 Each subtopic ends with its level buttons, so you can rate it right after reading.
 
-**Nástroje** in the top bar lists the same tools for free experimenting. Every value can be dragged or
-typed: the number beside a slider is a field (it takes `2,5`, `-1/3`, `sqrt(2)`; on a tool's own page
+**Nástroje** in the top bar lists the same tools for free experimenting, by area, with a search that also finds
+the prepared examples (*derivácia*, *kváder*, *úrok*). Pull the coloured points in the picture, step with − and +,
+or let ▶ run a value through its range. Every value can also be typed: the number beside a slider is a field (it takes `2,5`, `-1/3`, `sqrt(2)`; on a tool's own page
 the slider's range grows to fit), draggable points have coordinate fields, and the statistics tool
 has a field for the whole data set.
 
@@ -405,6 +406,7 @@ js/main.js                         theme, global keys, startup
 
 dev/release-notes.js               the release page text: a version's section of CHANGELOG.md + download notes
 dev/check.js                       opens theory and tool pages in a browser and reports errors
+dev/tool-check.js [tool …]         pulls every draggable value of every tool, tries − + ▶, typed formulas, clicks and touch (about 25 s)
 dev/eccheck.js                     checks js/data/ec.js against the subtopics and prints the scopes (`list`: every subtopic)
 dev/plan-check.js plan.json [b.json]  checks a plan file without the app: errors, fingerprint, topics per block per day;
                                    with a second plan or a patch, what changes and which days' blocks moved

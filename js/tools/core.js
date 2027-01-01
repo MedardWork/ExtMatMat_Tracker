@@ -15,8 +15,11 @@
      out(P, h, st)                  the text beside the picture
      picks    [{name, opts:["priamka", "parabola"], v:0, set(k, st) → cfg}]   on the tool's own page: a choice that
                                     rebuilds the tool from another config (a model, a kind of scene) and keeps the data
+                                    a grip on the picture (SV.grip / g.pt(…, {grip:"k"})) is pulled instead of moving the slider: see GRIPS
+                                    play:"once" on a slider: ▶ runs it to the end and stays there (steps of a construction)
      inputs / actions               text fields and buttons (full page, or once unlocked);
-                                    an input may list keys:["∩", "∪"]: buttons that type the symbol
+                                    an input may list keys:["∩", "∪"]: buttons that type the symbol;
+                                    math:true = a formula: keys for √, ², | |…, "y =" in front is ignored, shown as 2x² and not 2*x^2
    Any element <figure class="tw" data-tool="…"> that appears inside #view is mounted automatically
    and cleaned up when it leaves the page.
    ============================================================ */
@@ -69,6 +72,7 @@ function exprTokens(s, names){
       out.push({t:"v", v:m[0]});
       i += m[0].length; continue;
     }
+    if(c === "√"){ out.push({t:"f", v:"sqrt", bare:true}); i++; continue; }   /* √2 and √x need no bracket */
     if("+-−*·×/:^()|".includes(c)){
       out.push({t:"o", v:c === "−" ? "-" : c === "·" || c === "×" ? "*" : c === ":" ? "/" : c});
       i++; continue;
@@ -115,6 +119,7 @@ function exprParse(src, names){
     if(t.t === "n") return {num:t.v};
     if(t.t === "v") return {v:t.v};
     if(t.t === "f"){
+      if(t.bare && !(tk[p] && tk[p].v === "(")) return {fn:t.v, a:atom()};
       if(!eat("(")) throw new Error(`Za ${t.v} patrí zátvorka`);
       const a = sum();
       if(!eat(")")) throw new Error("Chýba zátvorka )");
@@ -269,6 +274,18 @@ function exprShow(src, P, colors = {}, names = []){
   return e.ok && e.ast ? exprTex(exprTidy(exprFill(e.ast, P, colors))) : "";
 }
 
+/* a formula as people write it, for a text field: "a*(x-m)^2+n" → "a(x − m)² + n"; left alone if that would read differently */
+function exprPretty(src){
+  const t = String(src).trim();
+  const p = t.replace(/\s+/g, "").replace(/\^2(?![\d.,])/g, "²").replace(/\^3(?![\d.,])/g, "³").replace(/\bsqrt\(/g, "√(")
+    .replace(/\bpi\b/g, "π")
+    .replace(/([\da-zπ)²³])\*(?=[a-zπ(√])(?!(?:sin|cos|tg|tan|cotg|ln|log|exp|abs)\()/gi, /\/[^+-]*\*/.test(t) ? "$1·" : "$1").replace(/\*/g, "·").replace(/([^(^/·|])([+-])/g, (_, a, o) => `${a} ${o === "-" ? "−" : o} `);
+  const a = mathExpr(t), b = mathExpr(p);
+  return a.ok && b.ok && JSON.stringify(a.ast) === JSON.stringify(b.ast) ? p : t;
+}
+const exprTyped = s => String(s).trim().replace(/^(?:y′?|y'|[a-z]\(x\)|[a-z])\s*=\s*/i, "");   /* "y = 2x", "f(x) = 2x" → "2x" */
+const MATH_KEYS = [["x", "x"], ["x²", "²"], ["xⁿ", "^"], ["√", "√("], ["| |", "|"], ["sin", "sin("], ["cos", "cos("], ["ln", "ln("], ["π", "π"], ["÷", "/"], ["(", "("], [")", ")"]];
+
 /* "[0; {q}]" → "[0; 2,5]" — {expr} or {expr|decimals} */
 function toolTpl(s, scope, names){
   return String(s).replace(/\{([^{}|]+)(?:\|(\d))?\}/g, (_, ex, d) => fmtN(mathExpr(ex, names).f(scope), d ? Number(d) : 2));
@@ -376,9 +393,9 @@ function toolG(b, C, st){
   const col = c => C[c] || c || C.ink;
   const when = o => o && o.if != null ? V(o.if) : null;
   /* what is left of a feature's options once our own keys are taken out is passed on to JSXGraph */
-  const strip = o => { const r = Object.assign({}, o); ["if", "label", "at", "pt", "color", "labelColor", "w", "open"].forEach(k => delete r[k]); return r; };
+  const strip = o => { const r = Object.assign({}, o); ["if", "label", "at", "pt", "color", "labelColor", "w", "open", "grip"].forEach(k => delete r[k]); return r; };
   const g = {
-    b, C, V, col,
+    b, C, V, col, st,
     fn(f, color, o, dom){
       const F = typeof f === "function" ? x => f(x, st.P) : (e => x => { st.scope.x = x; return e.f(st.scope); })(mathExpr(f, st.names));
       /* a "curve" with x = t, not a "functiongraph": that one hands the text "x" to JSXGraph's own compiler, which needs eval,
@@ -393,9 +410,12 @@ function toolG(b, C, st){
     pt(x, y, color, o = {}){
       const c = when(o), fx = V(x), fy = V(y);
       const X = c ? () => c() ? fx() : NaN : fx;
+      const grip = o.grip && toolGripOn(st, o.grip);
+      if(grip) o = Object.assign({}, o, {size:7});
       const p = b.create("point", [X, fy], Object.assign({}, base,
         {withLabel:false, size:4.5, fillColor:col(color), strokeColor:C.panel, strokeWidth:2, showInfobox:false},
         o.open ? {fillColor:C.panel, strokeColor:col(color), strokeWidth:2.2} : null, strip(o)));   /* open: a point that is left out */
+      if(grip){ st.grips.push({ids:o.grip, x:X, y:fy}); p.rendNode.classList.add("tw-grip"); }
       if(o.label != null) g.txt(X, fy, o.label, o.labelColor || color, {at:o.at || "tr"});
       return p;
     },
@@ -441,6 +461,7 @@ function toolG(b, C, st){
    ============================================================ */
 const TW_LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
 const TW_HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>';
+const TW_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M5 3.2v9.6L13 8z"/><path class="s" d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg>';
 const TW_TAG = {skus:"Vyskúšaj", uloha:"Úloha", obr:"Obrázok"};
 
 /* helpers handed to out(): h.p("text with $math$"), h.big(tex), h.calc(tex), h.pill("rastie", "up") */
@@ -516,6 +537,7 @@ function toolBoard(st){
     st.board = null;
   }
   st.boardEl.innerHTML = "";
+  st.grips = [];
   const full = st.env.full, thumb = st.env.thumb;
   const tk = Array.isArray(bd.tick) ? bd.tick : [bd.tick || 1, bd.tick || 1];   /* [x, y] when the axes are scaled apart */
   const axis = (name, vert) => { const t = tk[vert ? 1 : 0]; return {
@@ -569,7 +591,16 @@ function toolSync(st){
 function toolOut(st){
   st.shown = toolSig(st);
   toolSync(st);
-  if(st.outEl) st.outEl.innerHTML = st.w.out ? st.w.out(st.P, st.h, st) : "";
+  if(st.outEl){
+    st.outEl.innerHTML = st.w.out ? st.w.out(st.P, st.h, st) : "";
+    /* on a phone the result stands above the controls: it may grow, but not shrink, or they would jump under the finger */
+    if(st.env.full && isPhone()){
+      const now = st.outEl.scrollHeight;
+      if(!st.outMin){ st.outMin = now; st.outEl.parentNode.classList.toggle("long", now > 210); }
+      else if(now > st.outMin) st.outMin = now;
+      st.outEl.style.minHeight = st.outMin + "px";
+    }
+  }
   const goal = st.blk.goal;
   if(goal){
     const done = !!(typeof goal === "function" ? goal(st.P, st) : mathExpr(goal, st.names).f(st.P));
@@ -589,11 +620,14 @@ const TW_COLOR = {a:"va", b:"vb", c:"vc", d:"vd"};
 function toolCtl(st){
   const w = st.w;
   let h = "";
-  if(w.hint) h += `<div class="tw-drag">${TW_HAND}<span>${inline(w.hint)}</span></div>`;
+  /* what can be pulled: the tool's own words, or a general line when the picture has grips */
+  const hint = w.hint || (st.env.full && toolHasGrips(st) ? "Farebné body v obrázku sa dajú **ťahať**." : null);
+  if(hint) h += `<div class="tw-drag">${TW_HAND}<span>${inline(hint)}</span></div>`;
   if(st.env.full && w.picks) w.picks.forEach((pk, i) => {
     h += `<div class="tw-pm pick" role="group" aria-label="${esc(pk.name || "")}">${pk.name ? `<span class="tw-pn plain">${esc(pk.name)}</span>` : ""}<div class="tw-seg${pk.opts.length > 5 ? " many" : ""}">${pk.opts.map((o, k) =>
       `<button type="button" id="tw-${st.n}-cp${i}-${k}" data-cp="${i}" data-v="${k}" aria-pressed="${pk.v === k}"${pk.v === k ? ' class="on"' : ""}>${esc(o)}</button>`).join("")}</div></div>`;
   });
+  st.playable = false;
   const rows = st.env.full || st.root.classList.contains("tw-note"), ids = Object.keys(w.params);
   const numField = (id, p, fid) => `<input type="text" inputmode="decimal" class="tw-num" id="${fid}-n" data-pn="${id}" value="${fmtN(st.P[id], 4)}" autocomplete="off" aria-label="Hodnota ${esc(p.name || id)}, môžeš ju prepísať" title="Klikni a napíš vlastnú hodnotu; šípky ↑ ↓ ju menia po krokoch">`;
   for(let i = 0; i < ids.length; i++){
@@ -620,17 +654,19 @@ function toolCtl(st){
       h += `<div class="tw-pm lock${cls}" title="V tejto ukážke zamknuté">${name}${TW_LOCK}<output>${fmtN(st.P[id])}</output></div>`;
     } else {
       const lim = st.lim[id] || p;
-      h += `<div class="tw-pm${cls}"><label class="tw-pl" for="${fid}">${name}</label>
-        ${numField(id, p, fid)}
-        <input type="range" id="${fid}" data-p="${id}" min="${lim.min}" max="${lim.max}" step="${p.step || 1}" value="${st.P[id]}"></div>`;
+      const steps = ((lim.max - lim.min) / (p.step || 1)), play = !st.blk.goal && p.play !== false && steps >= 3;
+      const by = (d, t) => `<button type="button" class="tw-by" tabindex="-1" data-by="${d}" data-bp="${id}" aria-label="${esc(p.name || id)}: ${d < 0 ? "o krok menej" : "o krok viac"}">${t}</button>`;
+      h += `<div class="tw-pm tw-sl${cls}"><label class="tw-pl" for="${fid}">${name}</label>
+        <span class="tw-step">${by(-1, "−")}${numField(id, p, fid)}${by(1, "+")}</span>
+        ${play ? `<button type="button" class="tw-play" id="${fid}-go" data-play="${id}" aria-label="Prehrať: ${esc(p.name || id)}" title="Prehrať: hodnota sa mení sama">${TW_PLAY}</button>` : ""}<input type="range" id="${fid}" data-p="${id}" min="${lim.min}" max="${lim.max}" step="${p.step || 1}" value="${st.P[id]}"></div>`;
     }
   }
   /* draggable points can be placed by typing their coordinates too */
   if(!st.env.thumb) for(const n in (w.points || {})){
     const o = w.points[n][2] || {};
     if(o.fixed && !st.open) continue;
-    const f = ax => `<label>${ax ? "y" : "x"}<input type="text" inputmode="decimal" class="tw-num" id="tw-${st.n}-${n}${ax}" data-px="${n}" data-ax="${ax}" value="${fmtN(st.P[n + (ax ? "y" : "x")], 4)}" autocomplete="off" aria-label="Bod ${esc(o.name || n)}, súradnica ${ax ? "y" : "x"}"></label>`;
-    h += `<div class="tw-pm xy"><span class="tw-pn plain"><b>${esc(o.name || n)}</b></span>${f(0)}${f(1)}</div>`;
+    const f = ax => `<label><input type="text" inputmode="decimal" class="tw-num" id="tw-${st.n}-${n}${ax}" data-px="${n}" data-ax="${ax}" value="${fmtN(st.P[n + (ax ? "y" : "x")], 4)}" autocomplete="off" aria-label="Bod ${esc(o.name || n)}, súradnica ${ax ? "y" : "x"}"></label>`;
+    h += `<div class="tw-pm xy"><span class="tw-pn plain"><b>${esc(o.name || n)}</b></span><i>[</i>${f(0)}<i>;</i>${f(1)}<i>]</i></div>`;
   }
   if(w.actions && (st.open || w.actionsAlways)) h += `<div class="tw-acts">${w.actions.map((a, i) => `<button type="button" class="btn ghost small" data-wa="${i}">${esc(a.label)}</button>`).join("")}</div>`;
   st.ctl.innerHTML = h;
@@ -648,8 +684,9 @@ const toolHasWhen = st => Object.values(st.w.params).some(p => p.when);
 function toolInputs(st){
   const ins = st.env.full && st.w.inputs || [];
   st.inputsEl.innerHTML = ins.map((x, i) =>
-    `<label class="tw-in${x.wide ? " wide" : ""}"><span>${inline(x.label)}</span><input type="text" data-wi="${i}" id="tw-${st.n}-in${i}" value="${esc(x.read ? x.read(st) : x.value)}" spellcheck="false" autocomplete="off" autocapitalize="off"></label>`
-    + (x.keys ? `<div class="tw-keys" role="group" aria-label="Vložiť znak">${x.keys.map(k => `<button type="button" data-wk="${i}" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : "")
+    `<label class="tw-in${x.wide ? " wide" : ""}"><span>${inline(x.label)}</span><input type="text" data-wi="${i}" id="tw-${st.n}-in${i}" value="${esc(x.read ? x.read(st) : x.math ? exprPretty(x.value) : x.value)}"${x.ph ? ` placeholder="${esc(x.ph)}"` : ""} spellcheck="false" autocomplete="off" autocapitalize="off"></label>`
+    + (x.keys || x.math ? `<div class="tw-keys${x.math ? " soft" : ""}" role="group" aria-label="Vložiť znak">${(x.keys || MATH_KEYS).map(k => Array.isArray(k) ? k : [k, k]).map(k =>
+      `<button type="button" tabindex="${x.math ? -1 : 0}" data-wk="${i}" data-k="${esc(k[1])}">${esc(k[0])}</button>`).join("")}</div>` : "")
     + `<div class="tw-err" data-we="${i}">${x.error ? esc(x.error) : ""}</div>`).join("");
 }
 
@@ -675,6 +712,7 @@ async function toolStart(st){
     catch(e){ st.boardEl.innerHTML = `<div class="tw-fail">Graf sa nepodarilo načítať.</div>`; return; }
     if(!st.root.isConnected || st.dead) return;
     toolBoard(st);
+    if(st.env.full && !w.hint && st.grips.length) toolCtlRedraw(st);
   } else {
     st.ready = true;
     toolSvg(st);
@@ -685,7 +723,10 @@ async function toolStart(st){
 
 /* build the widget again from a changed config (a new function typed in, another preset) */
 function toolRemake(st, cfg, keepValues){
+  playStop(st);
   st.cfg = cfg;
+  st.outMin = 0;
+  if(st.outEl) st.outEl.style.minHeight = "";
   st.w = st.tool.make(cfg, st.env);
   st.keep = !!keepValues;
   st.view = cfg.view && !keepValues ? null : st.view;
@@ -726,7 +767,7 @@ function mountTool(el){
     const applyInput = debounce(inp => {
       if(!inp.isConnected) return;   /* the fields were written anew meanwhile (reset) */
       const x = st.w.inputs[Number(inp.dataset.wi)];
-      const r = x.apply(inp.value, st);
+      const r = x.apply(x.math ? exprTyped(inp.value) : inp.value, st);
       const err = $(`[data-we="${inp.dataset.wi}"]`, st.inputsEl);
       if(r && r.error){ err.textContent = r.error; return; }
       err.textContent = "";
@@ -737,6 +778,7 @@ function mountTool(el){
       if(t.dataset.wi != null){ applyInput(t); return; }
       const id = t.dataset.p;
       if(!id) return;
+      playStop(st);
       st.P[id] = t.type === "checkbox" ? t.checked : round2(Number(t.value));
       const o = document.getElementById(t.id + "-n");
       if(o) o.value = fmtN(st.P[id], 4);
@@ -777,7 +819,27 @@ function mountTool(el){
         toolOut(st);
       }
     };
-    body.addEventListener("change", e => { if(e.target.classList.contains("tw-num")) commit(e.target); });
+    body.addEventListener("change", e => { if(e.target.classList.contains("tw-num")){ playStop(st); commit(e.target); } });
+    /* − and +: one step, and on and on while held */
+    let hold = null;
+    const byStep = b => {
+      const id = b.dataset.bp, p = st.w.params[id], lim = st.lim[id] || p, s = p.step || 1;
+      const v = Math.max(lim.min, Math.min(lim.max, Math.round((st.P[id] + s * Number(b.dataset.by)) * 1e4) / 1e4));
+      if(v === st.P[id]) return;
+      st.P[id] = v;
+      toolCtlSync(st); toolUpdate(st);
+    };
+    const letGo = () => { clearTimeout(hold); hold = null; };
+    body.addEventListener("pointerdown", e => {
+      const b = e.target.closest("[data-by]");
+      if(!e.target.closest("[data-play]")) playStop(st);
+      el.classList.remove("tw-fresh");
+      if(!b || e.button) return;
+      const again = ms => { hold = setTimeout(() => { if(!b.isConnected) return; b.dataset.held = "1"; byStep(b); again(70); }, ms); };
+      again(380);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(n => body.addEventListener(n, letGo));
+    body.addEventListener("contextmenu", e => { if(e.target.closest("[data-by]")) e.preventDefault(); });   /* a long press must not open a menu */
     body.addEventListener("keydown", e => {
       const t = e.target;
       if(!t.classList.contains("tw-num")) return;
@@ -795,6 +857,10 @@ function mountTool(el){
     body.addEventListener("focusin", e => { if(e.target.classList.contains("tw-num")) e.target.select(); });
     body.addEventListener("mousedown", e => { if(e.target.closest("[data-wk]")) e.preventDefault(); });   /* a symbol key must not take the focus from its field */
     body.addEventListener("click", e => {
+      const by = e.target.closest("[data-by]");
+      if(by){ letGo(); if(by.dataset.held) delete by.dataset.held; else byStep(by); return; }
+      const pl = e.target.closest("[data-play]");
+      if(pl){ const on = st.play && st.play.id === pl.dataset.play; playStop(st); if(!on) playStart(st, pl.dataset.play); return; }
       const act = e.target.closest("[data-wa]");
       if(act){ st.w.actions[Number(act.dataset.wa)].run(st); if(toolHasWhen(st)) toolCtlRedraw(st); toolUpdate(st); return; }
       const cp = e.target.closest("[data-cp]");
@@ -822,6 +888,7 @@ function mountTool(el){
         go(`#/nastroje/${tool.id}`);
         return;
       }
+      playStop(st);
       if(btn.dataset.wf === "open") st.open = !st.open;
       st.view = null;
       /* a typed-in function, equation or data, or another choice (picks) replaced the config: reset brings the first one back */
@@ -833,13 +900,174 @@ function mountTool(el){
     });
   }
   toolLive.add(st);
+  if(!env.thumb){ bindGrips(st); el.classList.add("tw-fresh"); }
   toolStart(st);
 }
 
 function toolDestroy(st){
   st.dead = true;
+  playStop(st);
   toolLive.delete(st);
   if(st.board && window.JXG){ try{ JXG.JSXGraph.freeBoard(st.board); }catch(e){} st.board = null; }
+}
+
+/* ============================================================
+   GRIPS — a value is changed by pulling the thing it belongs to, not only by its slider
+   A tool only says where the grip sits: SV.grip(st, "a", x, y, "ca") inside svg(), or g.pt(x, y, "a", {grip:"k"}) in draw().
+   Which value the pointer asks for is found by trying: the picture is computed for other values of that slider and the one whose
+   grip lands nearest to the pointer wins. So there is nothing to invert by hand, and it works along lines, arcs and curves alike.
+   "b,gama" = one grip for two values (a corner). A locked or hidden value has no grip.
+   A picture that rescales itself to fit must keep its scale while being pulled: let it go through toolHold(st, "u", u).
+   Pulling past the edge of such a picture lets it rescale and goes on growing step by step.
+   ============================================================ */
+const toolGripOn = (st, ids) => !st.env.thumb && ids.split(",").every(id => { const p = st.w.params[id]; return p && !(p.lock && !st.open) && !(p.when && !p.when(st.P, st)); });
+const toolHold = (st, key, v) => st.hold ? key in st.hold ? st.hold[key] : st.hold[key] = v : v;
+function toolHasGrips(st){
+  if(st.w.svg) try{ return /data-grip=/.test(st.w.svg(st.P, st)); }catch(e){ return false; }
+  return !!(st.grips && st.grips.length);   /* a board: known once it is drawn, toolStart lists the controls again then */
+}
+/* where a grip would be for the values now in st.P: [x, y] in the picture's units, or null */
+function gripAt(st, ids){
+  if(st.board){
+    const g = (st.grips || []).find(g => g.ids === ids), b = st.board;
+    if(!g) return null;
+    const x = b.origin.scrCoords[1] + g.x() * b.unitX, y = b.origin.scrCoords[2] - g.y() * b.unitY;
+    return isFinite(x) && isFinite(y) ? [x, y] : null;
+  }
+  const s = st.w.svg(st.P, st), i = s.indexOf(`data-grip="${ids}"`), m = i < 0 ? null : s.slice(i, i + 120).match(/data-at="(\S+) (\S+)"/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+/* the values (multiples of the step) whose grip is nearest to q */
+function gripSolve(st, ids, q){
+  const dims = ids.split(",").map(id => { const p = st.w.params[id], l = st.lim[id] || p, s = p.step || 1; return {id, min:l.min, max:l.max, s, n:Math.max(1, Math.round((l.max - l.min) / s))}; });
+  const keep = dims.map(d => st.P[d.id]), seen = new Map();
+  const val = (d, k) => Math.round(Math.min(d.max, d.min + k * d.s) * 1e4) / 1e4;
+  const dist = ks => {
+    const key = ks.join(",");
+    if(!seen.has(key)){
+      dims.forEach((d, i) => { st.P[d.id] = val(d, ks[i]); });
+      const p = gripAt(st, ids);
+      seen.set(key, p ? Math.hypot(p[0] - q[0], p[1] - q[1]) : Infinity);
+    }
+    return seen.get(key);
+  };
+  let cur = dims.map((d, i) => Math.max(0, Math.min(d.n, Math.round((keep[i] - d.min) / d.s)))), best = dist(cur);
+  const from = cur.slice(), take = ks => { if(ks.some((k, i) => k < 0 || k > dims[i].n)) return false; const v = dist(ks); if(v < best - 1e-6){ best = v; cur = ks; return true; } return false; };
+  if(dims.length === 1) for(let i = 0; i <= 12; i++) take([Math.round(dims[0].n * i / 12)]);   /* an arc comes back to where it began: look all round first */
+  const dirs = dims.length === 1 ? [[1], [-1]] : [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+  for(let f = 4; ; f *= 2){
+    const size = dims.map(d => Math.max(1, Math.round(d.n / f)));
+    for(let go = true, k = 0; go && k < 40; k++) go = dirs.some(v => take(cur.map((c, i) => c + v[i] * size[i])));
+    if(size.every(x => x === 1)) break;
+  }
+  dims.forEach((d, i) => { st.P[d.id] = keep[i]; });
+  return {dims, from, to:cur, val};
+}
+function bindGrips(st){
+  const box = st.boardEl.parentNode, touch = e => e.pointerType !== "mouse";
+  /* the pointer in the picture's units (a board: pixels from its corner) */
+  const where = e => { if(!st.board) return svgPoint(st.boardEl, e); const r = st.boardEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const find = e => {
+    if(!st.board){
+      const t = e.target.closest && e.target.closest("[data-grip], [data-drag]");
+      if(t) return t.dataset.grip || null;
+      /* a line or a label drawn over the grip does not hide it */
+      const q = st.w.svg && $("svg", st.boardEl) ? where(e) : null;
+      const near = q && $$("[data-grip]", st.boardEl).find(g => { const [x, y] = g.dataset.at.split(" ").map(Number); return Math.hypot(x - q[0], y - q[1]) < 18; });
+      return near ? near.dataset.grip : null;
+    }
+    if(e.target.closest && e.target.closest(".JXG_navigation")) return null;
+    const q = where(e), b = st.board;
+    let hit = null, near = touch(e) ? 26 : 15;
+    (st.grips || []).forEach(g => { const p = gripAt(st, g.ids); if(!p) return; const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if(d < near){ near = d; hit = g.ids; } });
+    /* a draggable point of the board that is nearer keeps its own drag */
+    if(hit) for(const n in st.jp){ const c = st.jp[n].coords.scrCoords; if(Math.hypot(c[1] - q[0], c[2] - q[1]) < near) return null; }
+    return hit;
+  };
+  let id = null, q = null, off = [0, 0], frame = 0, push = 0;
+  const inner = () => { const s = st.board ? null : $("svg", st.boardEl), v = s && s.viewBox.baseVal; return v ? [v.x + 12, v.y + 12, v.x + v.width - 12, v.y + v.height - 12] : null; };
+  const step = () => {
+    frame = 0;
+    if(id == null) return;
+    const scaled = Object.keys(st.hold || {}).length > 0, r = inner();
+    const out = scaled && r && (q[0] < r[0] || q[1] < r[1] || q[0] > r[2] || q[1] > r[3]);
+    if(out) st.hold = {};   /* pushing at the edge: fit the picture again, then one step further */
+    const s = gripSolve(st, id, [q[0] - off[0], q[1] - off[1]]);
+    let moved = false;
+    s.dims.forEach((d, i) => {
+      let k = s.to[i];
+      if(out){ const m = Math.max(1, Math.round(d.n / 40)); k = s.from[i] + Math.max(-m, Math.min(m, k - s.from[i])); }
+      if(k === s.from[i]) return;
+      st.P[d.id] = s.val(d, k); moved = true;
+    });
+    if(moved){ toolCtlSync(st); toolUpdate(st); }
+    clearTimeout(push);
+    if(out) push = setTimeout(step, 110);
+  };
+  box.addEventListener("pointerdown", e => {
+    if(e.button) return;
+    const hit = find(e);
+    if(!hit) return;
+    e.preventDefault(); e.stopPropagation();
+    playStop(st);
+    st.root.classList.remove("tw-fresh");
+    if(document.activeElement && document.activeElement.matches("input")) document.activeElement.blur();
+    id = hit; q = where(e); st.hold = {};
+    const p = gripAt(st, id);   /* computed first with the hold on: this is the scale that stays */
+    off = p ? [q[0] - p[0], q[1] - p[1]] : [0, 0];
+    try{ box.setPointerCapture(e.pointerId); }catch(err){}
+    box.classList.add("gripping");
+  }, true);
+  box.addEventListener("pointermove", e => {
+    if(id == null){ if(st.board && !touch(e)) box.classList.toggle("can-grip", !!find(e)); return; }
+    e.stopPropagation();
+    q = where(e) || q;
+    if(!frame) frame = requestAnimationFrame(step);
+  }, true);
+  const end = e => {
+    if(id == null) return;
+    e.stopPropagation();
+    if(frame){ cancelAnimationFrame(frame); step(); }
+    id = null; clearTimeout(push);
+    box.classList.remove("gripping");
+    st.hold = null;
+    toolUpdate(st);
+  };
+  box.addEventListener("pointerup", end, true);
+  box.addEventListener("pointercancel", end, true);
+  box.addEventListener("touchstart", e => { if(id != null && e.cancelable) e.preventDefault(); }, {passive:false, capture:true});
+}
+
+/* ============================================================
+   PLAY — ▶ at a slider: the value runs up, down and back to where it was, so both hands are free to watch
+   ============================================================ */
+function playStart(st, id){
+  const p = st.w.params[id], l = st.lim[id] || p, s = p.step || 1, n = Math.round((l.max - l.min) / s), once = p.play === "once";
+  const at = k => Math.round(Math.min(l.max, l.min + k * s) * 1e4) / 1e4, v0 = st.P[id], k0 = Math.round((v0 - l.min) / s);
+  /* few steps: slow enough to count them; many: the whole range in about four seconds */
+  const ms = once ? 1100 : Math.max(4200 / n, n <= 15 ? 420 : 0), t0 = performance.now(), from = once && k0 >= n ? 0 : k0;
+  const path = k => once ? Math.min(n, from + k) : k <= n - from ? from + k : k <= 2 * n - from ? 2 * n - from - k : Math.min(from, k - 2 * n + from);
+  const len = once ? n - from : 2 * n;
+  st.play = {id, raf:0};
+  st.root.classList.add("playing");
+  const b = document.getElementById(`tw-${st.n}-${id}-go`);
+  if(b) b.classList.add("on");
+  const tick = t => {
+    if(!st.play || st.dead) return;
+    const k = Math.min(len, Math.floor((t - t0) / ms)), v = k >= len && !once ? v0 : at(path(k));
+    if(v !== st.P[id]){ st.P[id] = v; toolCtlSync(st); toolUpdate(st); }
+    if(k >= len){ playStop(st); return; }
+    st.play.raf = requestAnimationFrame(tick);
+  };
+  if(once && from !== k0){ st.P[id] = at(0); toolCtlSync(st); toolUpdate(st); }
+  st.play.raf = requestAnimationFrame(tick);
+}
+function playStop(st){
+  if(!st.play) return;
+  cancelAnimationFrame(st.play.raf);
+  st.play = null;
+  st.root.classList.remove("playing");
+  if(st.ctl) $$(".tw-play.on", st.ctl).forEach(b => b.classList.remove("on"));
 }
 
 /* ============================================================
@@ -851,6 +1079,7 @@ function toolDestroy(st){
        cfg.on        {sum:true}  switches set from the start        cfg.toggles ["sum"]  switches the reader may flip
    SV.*                         short writers for SVG elements; classes: s (stroke) f (fill) bg (pale fill) t (text)
                                 plus a colour ca cb cc cd cok cno csoft cgrid — see "plain-SVG kit" in css/theory.css
+   SV.grip(st, "a", x, y, "ca") a handle that changes the slider a when pulled (see GRIPS above)
    svgPoint(el, e)              a click or pointer event → [x, y] in viewBox units
    svgDrag(el, st, move)        elements carrying data-drag="id" can be pulled: move(id, x, y, st) in viewBox units
    toolTextIn / toolTextOut     "key: value" lines of a note ↔ config, for tools whose state is their sliders
@@ -910,6 +1139,9 @@ const SV = {
     const l = Math.hypot(dx, dy) || 1, ux = dx / l * size, uy = dy / l * size;
     return SV.poly([[x, y], [x - ux - uy * .45, y - uy + ux * .45], [x - ux + uy * .45, y - uy - ux * .45]], c);
   },
+  /* something to pull: see GRIPS; drawn only while its value may be changed */
+  grip:(st, ids, x, y, c = "") => toolGripOn(st, ids) && isFinite(x) && isFinite(y)
+    ? `<g class="grip" data-grip="${ids}" data-at="${x.toFixed(3)} ${y.toFixed(3)}"><circle class="hit" cx="${SV.n(x)}" cy="${SV.n(y)}" r="24"/><circle class="ring ${c}" cx="${SV.n(x)}" cy="${SV.n(y)}" r="8"/><circle class="h ${c}" cx="${SV.n(x)}" cy="${SV.n(y)}" r="7.5"/></g>` : "",
   wrap:(W, H, body, cls = "") => `<svg viewBox="0 0 ${W} ${H}" class="sv ${cls}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
 };
 

@@ -64,7 +64,7 @@ defTool("derivacia", {
     return {
       params,
       board:{bbox:view, tick:cfg.tick || (apart && !cfg.view ? [1, 2] : 1), free:!!apart, aspect:cfg.aspect || "1/1"},
-      inputs:[{label:"f(x) =", value:src, apply(text){ const e = mathExpr(text, []); return e.ok && e.vars.every(v => ["x", "pi", "e"].includes(v)) ? Object.assign({}, cfg, {f:text}) : {error:e.err || T("Funkcia smie obsahovať len premennú x.", "Only the variable x may be used.")}; }}],
+      inputs:[{label:"f(x) =", math:true, value:src, apply(text){ const e = mathExpr(text, []); return e.ok && e.vars.every(v => ["x", "pi", "e"].includes(v)) ? Object.assign({}, cfg, {f:text}) : {error:e.err || T("Funkcia smie obsahovať len premennú x.", "Only the variable x may be used.")}; }}],
       draw(g, P){
         const fx = p => f(p.x0);
         g.fn(x => f(x), "ink");
@@ -76,14 +76,14 @@ defTool("derivacia", {
           g.seg([bx, fx], [bx, p => f(bx(p))], "c", {dash:2});
           g.txt(p => p.x0 + p.h / 2, fx, "Δx", "b", {at:"b", if:p => Math.abs(p.h) > .3});
           g.txt(bx, p => (f(p.x0) + f(bx(p))) / 2, "Δy", "c", {at:"r", if:p => Math.abs(p.h) > .3});
-          g.pt(bx, p => f(bx(p)), "d", {label:"B", at:"tl", if:p => p.h !== 0});
-          g.pt(p => p.x0, fx, "a", {label:"A", at:"br"});
+          g.pt(bx, p => f(bx(p)), "d", {label:"B", at:"tl", if:p => p.h !== 0, grip:"h"});
+          g.pt(p => p.x0, fx, "a", {label:"A", at:"br", grip:"x0"});
         } else if(typ === "dotycnica"){
           g.fn((x, p) => p.der ? d(x) : NaN, "c", {dash:2, strokeWidth:2});
           g.line([p => p.x0, fx], [p => p.x0 + 1, p => f(p.x0) + d(p.x0)], "a", {strokeWidth:2});
           g.seg([p => p.der ? p.x0 : NaN, fx], [p => p.x0, p => d(p.x0)], "soft", {dash:2, strokeWidth:1.2});
           g.pt(p => p.x0, p => d(p.x0), "c", {if:"der", label:"f′(x₀)", at:"r"});
-          g.pt(p => p.x0, fx, "a", {label:"T", at:"tl"});
+          g.pt(p => p.x0, fx, "a", {label:"T", at:"tl", grip:"x0"});
         } else if(typ === "priebeh"){
           g.fn((x, p) => p.der ? d(x) : NaN, "c", {dash:2, strokeWidth:2});
           const cuts = [view[0], ...stac.map(s => s.x), view[2]];
@@ -93,7 +93,7 @@ defTool("derivacia", {
           }
           stac.forEach(s => g.pt(s.x, s.y, s.kind === "sedlo" ? "soft" : "d", {label:s.kind === "sedlo" ? T("sedlo", "saddle") : s.kind, at:s.kind === "max" ? "t" : "b"}));
           g.seg([p => p.x0 - .8, p => f(p.x0) - .8 * d(p.x0)], [p => p.x0 + .8, p => f(p.x0) + .8 * d(p.x0)], "a", {strokeWidth:2.4});
-          g.pt(p => p.x0, fx, "a");
+          g.pt(p => p.x0, fx, "a", {grip:"x0"});
         } else if(typ === "newton"){
           for(let k = 0; k < 6; k++){
             const x = p => newton(p)[k], on = p => p.n > k;
@@ -101,14 +101,14 @@ defTool("derivacia", {
             g.seg([p => on(p) ? x(p) : NaN, p => f(x(p))], [p => newton(p)[k + 1], 0], "d", {strokeWidth:2});
             g.pt(x, p => f(x(p)), "d", {if:on, size:3});
           }
-          for(let k = 0; k <= 6; k++) g.pt(p => newton(p)[k], 0, k ? "b" : "a", {if:p => p.n >= k, label:"x" + sub(k), at:k % 2 ? "b" : "t", size:k ? 3.5 : 4.5});
+          for(let k = 0; k <= 6; k++) g.pt(p => newton(p)[k], 0, k ? "b" : "a", {if:p => p.n >= k, label:"x" + sub(k), at:k % 2 ? "b" : "t", size:k ? 3.5 : 4.5, grip:k ? null : "x0"});
         } else if(inf){
           g.line([0, p => limit()], [1, p => limit()], "d", {dash:2});
-          g.pt(p => p.x0, fx, "a", {label:p => `f(${fmtN(p.x0)}) = ${fmtN(f(p.x0), 4)}`, at:"t"});
+          g.pt(p => p.x0, fx, "a", {label:p => `f(${fmtN(p.x0)}) = ${fmtN(f(p.x0), 4)}`, at:"t", grip:"x0"});
         } else {
           g.line([p => p.x0, 0], [p => p.x0, 1], "soft", {dash:2, strokeWidth:1.2});
           g.pt(p => p.x0 - p.h, p => f(p.x0 - p.h), "b", {label:T("zľava", "from the left"), at:"tl"});
-          g.pt(p => p.x0 + p.h, p => f(p.x0 + p.h), "d", {label:T("sprava", "from the right"), at:"br"});
+          g.pt(p => p.x0 + p.h, p => f(p.x0 + p.h), "d", {label:T("sprava", "from the right"), at:"br", grip:"h"});
           g.pt(p => p.x0, p => limit(p.x0), "a", {open:true, if:p => !(Math.abs(f(p.x0) - limit(p.x0)) < 1e-6)});
           g.pt(p => p.x0, fx, "a", {if:p => isFinite(f(p.x0))});
         }

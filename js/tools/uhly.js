@@ -55,6 +55,7 @@ defTool("uhly", {
         h += SV.line(30, X1[1], W - 30, X1[1], "s") + SG.seg(far(Q, dq, -300), far(Q, dq, 300), "s") + SG.seg(far(X1, dt, -400), far(X1, dt, 400), "s csoft");
         h += SG.dot(X1, "f") + SG.dot(X2, "f");
         if(!thumb) h += SV.text(40, X1[1] - 9, "p", "it") + SV.text(40, far(Q, dq, -240)[1] - 9, "q", "it");
+        h += SV.grip(st, "alfa", X1[0] + dt[0] * 74, X1[1] + dt[1] * 74, "ca") + SV.grip(st, "sklon", Q[0] + dq[0] * 215, Q[1] + dq[1] * 215, "cink");
         return SV.wrap(W, H, h);
       },
       out(P, h, st){

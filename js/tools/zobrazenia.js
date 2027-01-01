@@ -85,6 +85,9 @@ defTool("zobrazenia", {
         const shape = (q, cls, dash) => { const pp = q.map(px), c = pp.reduce((m, p) => [m[0] + p[0] / pp.length, m[1] + p[1] / pp.length], [0, 0]);
           return SV.poly(pp, `bg ${cls}`) + SV.poly(pp, `s ${cls}`) + (thumb ? "" : pp.map((p, i) => SG.label(p, names[i] + (dash ? "′" : ""), `${cls} halo`, c, 13)).join("")); };
         h += shape(pts, "cink") + shape(img, "ca", true);
+        if(typ === "posunutie") h += SV.grip(st, "ux,uy", ...px(img[0]), "cd");
+        if(typ === "osova") h += SV.grip(st, "uhol", sp[0] + 110 * Math.cos(rad(P.uhol)), sp[1] - 110 * Math.sin(rad(P.uhol)), "cb");
+        if(typ === "otocenie" || typ === "rovnolahlost") h += SV.grip(st, typ === "otocenie" ? "uhol" : "k", ...px(img[pts.length > 1 ? 1 : 0]), "cb");
         if(typ !== "posunutie"){
           h += SG.dot(sp, "h cd", 6.5) + (thumb ? "" : SV.text(sp[0] + 10, sp[1] + 17, "S", "cd halo"));
           if(movable(st) && !thumb) h += SV.circle(sp[0], sp[1], 16, "hit", ' data-drag="S"');

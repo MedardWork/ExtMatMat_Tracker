@@ -89,9 +89,9 @@ defTool("telesa", {
       if(typ === "hranol") return {v:[...base.map(p => [p[0], p[1], 0]), ...base.map(p => [p[0], p[1], P.v])], f:[ix, ix.map(i => i + n), ...ix.map(i => [i, (i + 1) % n, (i + 1) % n + n, i + n])]};
       return {v:[...base.map(p => [p[0], p[1], 0]), [0, 0, P.v]], f:[ix, ...ix.map(i => [i, (i + 1) % n, n])]};
     };
-    const drawSolid = (P, T) => {
+    const drawSolid = (P, T, st) => {
       const s = solid(P), xs = s.v.map(p => p[0] + p[1] * K), ys = s.v.map(p => p[2] + p[1] * K);
-      const f = svFit(W, H, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 40), pr = p => f.p([p[0] + p[1] * K, p[2] + p[1] * K]);
+      const f = toolHold(st, "f", svFit(W, H, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 40)), pr = p => f.p([p[0] + p[1] * K, p[2] + p[1] * K]);
       const c = s.v.reduce((m, p) => [m[0] + p[0] / s.v.length, m[1] + p[1] / s.v.length, m[2] + p[2] / s.v.length], [0, 0, 0]), view = [K, -1, K];
       const seen = {};
       s.f.forEach(face => {
@@ -107,27 +107,31 @@ defTool("telesa", {
         const lab = (i, j, name, cls, dx, dy) => { const m = SG.mid(pr(s.v[i]), pr(s.v[j])); return SG.seg(pr(s.v[i]), pr(s.v[j]), `s ${cls} w3`) + T([m[0] + dx, m[1] + dy], name, cls); };
         h += lab(0, 1, `a = ${fmtN(P.a)}`, "ca", 0, 16) + (typ === "kvader" ? lab(1, 2, `b = ${fmtN(P.b)}`, "cb", 30, 6) + lab(1, 5, `c = ${fmtN(P.c)}`, "cd", 34, 0) : "");
         h += SG.seg(pr(s.v[0]), pr(s.v[6]), "s cok w1 dash");
+        const g = (id, i, c) => SV.grip(st, id, ...pr(s.v[i]), c);
+        h += g("a", 1, "ca") + (typ === "kvader" ? g("b", 2, "cb") + g("c", 4, "cd") : "");
       } else {
         const top = pr([0, 0, P.v]), o = pr([0, 0, 0]), m = SG.mid(pr(s.v[0]), pr(s.v[1]));
         h += SG.seg(pr(s.v[0]), pr(s.v[1]), "s ca w3") + T([m[0], m[1] + 16], `a = ${fmtN(P.a)}`, "ca") + SG.seg(o, top, "s cb dash") + T([o[0] + 12, (o[1] + top[1]) / 2], "v", "it cb");
+        h += SV.grip(st, "v", top[0], top[1], "cb") + SV.grip(st, "a", ...pr(s.v[1]), "ca");
         if(typ === "ihlan") h += SG.seg(top, m, "s cd w1") + SG.seg(o, m, "s cok w1 dash") + T([(top[0] + m[0]) / 2 - 12, (top[1] + m[1]) / 2], "w", "it cd");
       }
       return h;
     };
-    const drawRound = (P, T) => {
+    const drawRound = (P, T, st) => {
       const r = P.r, v = typ === "gula" ? 2 * r : P.v, ry0 = typ === "gula" ? r * .32 : r * K;
-      const f = svFit(W, H, [-r, -ry0, r, v + (typ === "valec" ? ry0 : 0)], 40), cx = f.X(0), R = r * f.u, ry = ry0 * f.u, y0 = f.Y(0), y1 = f.Y(v);
+      const f = toolHold(st, "f", svFit(W, H, [-r, -ry0, r, v + (typ === "valec" ? ry0 : 0)], 40)), cx = f.X(0), R = r * f.u, ry = ry0 * f.u, y0 = f.Y(0), y1 = f.Y(v);
       const half = (y, front, cls) => SV.path(`M${SV.n(cx - R)} ${SV.n(y)}A${SV.n(R)} ${SV.n(ry)} 0 0 ${front ? 0 : 1} ${SV.n(cx + R)} ${SV.n(y)}`, cls);
       let h = "";
       if(typ === "gula"){
         const cy = f.Y(r);
-        h += SV.circle(cx, cy, R, "s") + half(cy, false, "s csoft w1 dash") + half(cy, true, "s w1") + SV.line(cx, cy, cx + R, cy, "s ca w3") + SV.circle(cx, cy, 3, "f") + T([cx + R / 2, cy - 10], `r = ${fmtN(r)}`, "ca");
+        h += SV.circle(cx, cy, R, "s") + half(cy, false, "s csoft w1 dash") + half(cy, true, "s w1") + SV.line(cx, cy, cx + R, cy, "s ca w3") + SV.circle(cx, cy, 3, "f") + T([cx + R / 2, cy - 10], `r = ${fmtN(r)}`, "ca") + SV.grip(st, "r", cx + R, cy, "ca");
         return h;
       }
       h += half(y0, false, "s csoft w1 dash") + half(y0, true, "s");
       if(typ === "valec") h += SV.path(`M${SV.n(cx - R)} ${SV.n(y1)}A${SV.n(R)} ${SV.n(ry)} 0 1 0 ${SV.n(cx + R)} ${SV.n(y1)}A${SV.n(R)} ${SV.n(ry)} 0 1 0 ${SV.n(cx - R)} ${SV.n(y1)}`, "s") + SV.line(cx - R, y0, cx - R, y1, "s") + SV.line(cx + R, y0, cx + R, y1, "s");
       else h += SV.line(cx - R, y0, cx, y1, "s") + SV.line(cx + R, y0, cx, y1, "s cd w3") + T([cx + R / 2 + 16, (y0 + y1) / 2], "s", "it cd");
-      h += SV.line(cx, y0, cx + R, y0, "s ca w3") + SV.line(cx, y0, cx, y1, "s cb dash") + SV.circle(cx, y0, 3, "f") + T([cx + R / 2, y0 + 14], `r = ${fmtN(r)}`, "ca") + T([cx - 14, (y0 + y1) / 2], "v", "it cb");
+      h += SV.line(cx, y0, cx + R, y0, "s ca w3") + SV.line(cx, y0, cx, y1, "s cb dash") + SV.circle(cx, y0, 3, "f") + T([cx + R / 2, y0 + 14], `r = ${fmtN(r)}`, "ca") + T([cx - 14, (y0 + y1) / 2], "v", "it cb")
+        + SV.grip(st, "r", cx + R, y0, "ca") + SV.grip(st, "v", cx, y1, "cb");
       return h;
     };
     /* the net: a list of flat pieces in one plane */
@@ -167,7 +171,7 @@ defTool("telesa", {
       params, aspect:`${W}/${H}`,
       svg(P, st){
         const thumb = st.env.thumb, T = (p, s, c) => thumb ? "" : SV.text(p[0], p[1] + 5, s, `mid halo ${c}`);
-        const body = P.siet && typ !== "gula" ? drawNet(P, calc(P), T) : ["valec", "kuzel", "gula"].includes(typ) ? drawRound(P, T) : drawSolid(P, T);
+        const body = P.siet && typ !== "gula" ? drawNet(P, calc(P), T) : ["valec", "kuzel", "gula"].includes(typ) ? drawRound(P, T, st) : drawSolid(P, T, st);
         return SV.wrap(W, H, body);
       },
       out(P, h, st){

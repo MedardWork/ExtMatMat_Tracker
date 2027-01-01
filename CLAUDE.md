@@ -42,6 +42,7 @@ Keep this file short: it is read at the start of every session. Details go to th
 | `js/phone/`, `css/phone.css`, `css/mobile.css` | + `node dev/phone-check.js` (`cards`: every theory card) | 25 s (1 min) |
 | `js/transfer.js`, `relay/`, the CSP in `server/app.js` | + `node dev/transfer-check.js` | 15 s |
 | theory or a tool | `node dev/check.js <topic or tool>` (+ `node dev/mathcheck.js <topic>`) | seconds each |
+| how a tool is operated (grips, controls), the Nástroje list | + `node dev/tool-check.js [tool]` | 25 s |
 | the tool engine, `js/theory.js`, `css/theory.css` | `node dev/check.js` in parts of about 32 topics | 5 min in all |
 | subtopics (`SUBS`) or `js/data/ec.js` | `node dev/eccheck.js` | 1 s |
 | worked examples | `node dev/excheck.js` | 1 s |

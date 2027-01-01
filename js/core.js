@@ -11,7 +11,7 @@
             #/tema/<id>/t/<testId>     …scrolled to one of its tests
             #/tema/<id>/poznamky       the topic's notes and today's diary line
             #/tema/<id>/n/<noteId>     …scrolled to a note (a test's task: Precvičovanie)
-            #/nastroje[/<toolId>]      interactive tools, all of them or one
+            #/nastroje[/<toolId>[/<i>]]   interactive tools, all of them or one (with its i-th prepared example)
             #/dennik[/<entryId>]       old diary links → the diary week in the calendar
             #/nastavenia  backup, import, shortcuts, sources (old #/info links land here)
             #/kalendar[/m|t|g[/<iso>[/p]]]  the study plan as a month or week calendar; p = the diary (g = its grid of days)
@@ -30,6 +30,7 @@
    list {tab, filter, showOut, sortPph, area}  the topic list (area: the block open on a phone)
    pane {topicId: "teoria" | "precvic" | "poznamky"}  the tab a topic was left on (Podtémy: no entry)
    sub  {topicId: subtopic key}  the subtopic last read in the topic's theory; Teória opens there
+   tools ["kruh", …]  the tools opened last
    deck {topicId: "subtopic key:card", last: topicId}  the card last read in the full-screen theory (phones)
    The day the calendar showed is kept only while the app runs, and for 3 hours (calDay). */
 const NAV_KEY = "maturita-nav";
@@ -101,7 +102,7 @@ function parseRoute(){
                      : {view:"tema", id:p[1], note:null, test:null, tab:"teoria", sub:p[2] || null};
     case "cvic":   if(isPhone() && (p[1] === "mix" || hasTheory(p[1]))) return {view:"cvic", id:p[1]};
                    return BY_ID[p[1]] ? {view:"tema", id:p[1], note:null, test:null, tab:"teoria", sub:null} : {view:"prehlad"};
-    case "nastroje": return {view:"nastroje", tool:TOOLS[p[1]] ? p[1] : null};
+    case "nastroje": return {view:"nastroje", tool:TOOLS[p[1]] ? p[1] : null, preset:/^\d+$/.test(p[2] || "") ? Number(p[2]) : null};
     case "dennik": { const e = p[1] && p[1] !== "t" && state.log.find(x => x.id === p[1]);
                      return {view:"kalendar", mode:"t", d:e ? e.d : null, notes:true, entry:e ? e.id : null}; }
     case "info": case "nastavenia": return {view:"nastavenia"};

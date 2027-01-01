@@ -55,12 +55,13 @@ defTool("podobnost", {
           h += SV.poly([[x2, gy], [x2 + sw, gy], [x2, gy - h2 * su]], "bg cink") + SV.line(x2 + sw, gy, x2, gy - h2 * su, "s cd w1 dash")
             + SV.line(x2, gy, x2, gy - h2 * su, "s ca w3") + SV.line(x2, gy, x2 + sw, gy, "s cb w3") + SV.circle(x2, gy - h2 * su, Math.min(26, 8 + h2 * su * .12), "bg cok") ;
           h += T([x1 - 4, gy - P.h1 * u - 12], `h₁ = ${fmtN(P.h1)}`, "ca") + T([x1 + P.s1 * u / 2, gy + 16], `s₁ = ${fmtN(P.s1)}`, "cb")
+            + SV.grip(st, "s1", x1 + P.s1 * u, gy, "cb") + SV.grip(st, "h1", x1, gy - P.h1 * u, "ca") + SV.grip(st, "s2", x2 + sw, gy, "cb")
             + T([x2 + 46, gy - h2 * su - 4], `h₂ = ${fmtN(r.h2)}`, "ca") + T([x2 + sw / 2, gy + 16], `s₂ = ${fmtN(P.s2)}`, "cb");
         } else {
           /* both triangles in one fixed scale: C at the left, side a along the bottom */
           /* the scale follows the shape and the largest k the slider allows, not k itself */
           const kmax = (st.lim.k || params.k).max, cg = Math.cos(rad(P.gama)), w1 = Math.max(P.a, P.b * cg) - Math.min(0, P.b * cg);
-          const u = Math.min(250 / (kmax * P.b * Math.sin(rad(P.gama))), (W - 70) / ((1 + kmax) * w1));
+          const u = toolHold(st, "u", Math.min(250 / (kmax * P.b * Math.sin(rad(P.gama))), (W - 70) / ((1 + kmax) * w1)));
           const tri = (x0, k, cls, dash) => {
             const C = [x0, 270], B = [x0 + P.a * k * u, 270], A = [x0 + P.b * k * u * Math.cos(rad(P.gama)), 270 - P.b * k * u * Math.sin(rad(P.gama))];
             const min = Math.min(C[0], A[0]);
@@ -72,8 +73,10 @@ defTool("podobnost", {
             }};
           };
           const t1 = tri(0, 1, "cink"), t2 = tri(0, P.k, "cd", true);
-          const total = (t1.max - t1.min) + 40 + (t2.max - t2.min), x0 = Math.max(12, (W - total) / 2);
-          h += t1.draw(x0 - t1.min) + t2.draw(x0 + (t1.max - t1.min) + 40 - t2.min);
+          const total = (t1.max - t1.min) + 40 + (t2.max - t2.min), x0 = toolHold(st, "x0", Math.max(12, (W - total) / 2));
+          const d2 = x0 + (t1.max - t1.min) + 40 - t2.min;
+          h += t1.draw(x0 - t1.min) + t2.draw(d2);
+          h += SV.grip(st, "a", t1.B[0] + x0 - t1.min, t1.B[1], "ca") + SV.grip(st, toolGripOn(st, "gama") ? "b,gama" : "b", t1.A[0] + x0 - t1.min, t1.A[1], "cb") + SV.grip(st, "k", t2.B[0] + d2, t2.B[1], "cd");
         }
         return SV.wrap(W, H, h);
       },

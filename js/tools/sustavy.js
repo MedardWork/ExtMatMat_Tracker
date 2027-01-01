@@ -77,13 +77,13 @@ defTool("sustavy", {
         };
       },
       svg(P, st){
-        const r = calc(P), thumb = st.env.thumb, k = r.digits.length;
+        const r = calc(P), thumb = st.env.thumb, k = r.digits.length, free = toolGripOn(st, "n");
         const dg = d => BASE_DIGITS[d];
         let h = `<div class="tw-tab"><div class="tw-bignum"><span class="cb">${r.n}</span><sub>10</sub> = <span class="cd">${r.text}</span><sub>${r.b}</sub></div>`;
         if(P.rady && !thumb || thumb && !P.rim){
           h += `<table><tbody><tr><th class="l">rád</th>${r.digits.map((d, i) => `<td class="m"><span class="ca">${r.b}</span><sup>${k - 1 - i}</sup></td>`).join("")}</tr>`
             + `<tr><th class="l">hodnota rádu</th>${r.digits.map((d, i) => `<td class="m">${Math.pow(r.b, k - 1 - i)}</td>`).join("")}</tr>`
-            + `<tr class="sel"><th class="l">číslica</th>${r.digits.map(d => `<td class="m"><span class="cd">${dg(d)}</span>${d > 9 ? `<small> (${d})</small>` : ""}</td>`).join("")}</tr>`
+            + `<tr class="sel"><th class="l">číslica</th>${r.digits.map((d, i) => `<td class="m">${free ? `<button type="button" class="tw-cell cd" data-rad="${k - 1 - i}" title="Klikni: ďalšia číslica">${dg(d)}</button>` : `<span class="cd">${dg(d)}</span>`}${d > 9 ? `<small> (${d})</small>` : ""}</td>`).join("")}</tr>`
             + `<tr><th class="l">spolu</th>${r.digits.map((d, i) => `<td class="m">${d * Math.pow(r.b, k - 1 - i)}</td>`).join("")}</tr></tbody></table>`;
         }
         if(P.delenie && !thumb){
@@ -97,6 +97,20 @@ defTool("sustavy", {
             : `<p class="muted small">Rímskymi číslicami sa bežne píšu čísla od 1 do 3999.</p>`;
         }
         return h + "</div>";
+      },
+      /* a click on a digit puts the next one in its place (0 and 1 simply flip) */
+      bind(el, st){
+        el.addEventListener("click", e => {
+          const b = e.target.closest("[data-rad]");
+          if(!b) return;
+          const r = calc(st.P), i = Number(b.dataset.rad), d = r.digits[r.digits.length - 1 - i], v = r.n + (d === r.b - 1 ? -d : 1) * Math.pow(r.b, i);
+          const lim = st.lim.n || st.w.params.n;
+          if(v > lim.max) return;
+          st.P.n = v;
+          toolCtlSync(st); toolUpdate(st);
+          const again = $(`[data-rad="${i}"]`, el);
+          if(again) again.focus({preventScroll:true});
+        });
       },
       out(P, h, st){
         const r = calc(P), k = r.digits.length;
