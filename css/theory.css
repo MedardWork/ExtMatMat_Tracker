@@ -134,18 +134,10 @@
 .tw-body{display:grid;grid-template-columns:minmax(0,1fr)}
 .tw-board{padding:10px;min-width:0}
 .tw-board > div{width:100%;max-width:100%;margin:0 auto}
-/* something to take hold of (GRIPS in core.js): a ring around it, pulsing until the tool is first touched */
+/* something to take hold of (GRIPS in core.js) */
 .sv .grip{cursor:grab;touch-action:none}
-.sv .grip .ring{fill:var(--c);opacity:.2;transform-box:fill-box;transform-origin:center;transform:scale(1.55)}
-.sv .grip:hover .ring{opacity:.34}
 .gripping, .gripping *{cursor:grabbing!important}
 .can-grip, .can-grip *{cursor:grab!important}
-.jxgbox .tw-grip{paint-order:stroke;filter:drop-shadow(0 0 3px var(--ink-soft))}
-.tw-fresh .sv .grip .ring{animation:twpulse 1.5s ease-out 3}
-.tw-fresh .jxgbox .tw-grip{animation:twglow 1.5s ease-out 3}
-@keyframes twpulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(2.9);opacity:0}100%{transform:scale(1.55);opacity:.2}}
-@keyframes twglow{0%, 100%{filter:drop-shadow(0 0 3px var(--ink-soft))}45%{filter:drop-shadow(0 0 9px var(--dk))}}
-@media (prefers-reduced-motion:reduce){.tw-fresh .sv .grip .ring, .tw-fresh .jxgbox .tw-grip{animation:none}}
 .jxgbox{position:relative;overflow:hidden;aspect-ratio:1;border:0;border-radius:6px;background:var(--panel)}
 .tw-board > .jxgbox{max-width:min(100%,calc((100vh - 170px) * var(--ar,1)))}
 .tw-board > .tw-svg{max-width:min(100%,calc((100vh - 170px) * var(--ar,100)))}

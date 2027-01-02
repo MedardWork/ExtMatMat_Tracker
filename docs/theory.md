@@ -147,10 +147,19 @@ Each file starts with its options and its `presets`; `topics` in each says where
   1400px screens, paragraphs stay at 68ch. A board is capped to `(100vh - 170px) * --ar` so it fits on screen;
   `--ar` comes from the tool's `aspect` (core.js `toolStart`).
 
-### Pulling the picture itself (2027-01-01)
+### Pulling the picture itself (2027-01-01, phones only since 2027-01-02)
 
-The person found the tools "unintuitive and manual": everything was a row of sliders beside the picture. Now a value is changed
-where it is seen, and the controls are the second way. Every new tool should offer this; the engine does the work:
+The person found the tools "unintuitive and manual": everything was a row of sliders beside the picture. So values could be
+pulled in the picture everywhere, which was too much: on a computer the points were "the most eye striking thing on the screen" and
+"more in the way than helping" (Dvojice uhlov). The rule now:
+
+- **Computer**: no extra points. Only what always could be pulled (corners in `trojuholnik`, points in `analyticka`, …) and tools with
+  `grips:true`, whose own points are what the picture is about (`derivacia`).
+- **Phone** (`isPhone()`): grips, because the slider is out of sight below the picture. Only where the point has a meaning of its own (a corner, the end of a
+  segment, a vertex of a graph), one to three in a picture, never among other marked points; no halo, no pulsing. `uhly`, `postupnost`,
+  ratios, the rule of three and pictures with several graphs have none.
+
+How it works:
 
 - **Grip**: a coloured dot on the picture that is pulled to change one value or two (`"k"`, `"m,n"`). In `svg()` write
   `SV.grip(st, ids, x, y, colour)`; on a board `g.pt([x, y], {grip:"k"})`. There is no inverse to write: `gripSolve` tries the values

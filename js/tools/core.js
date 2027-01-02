@@ -411,11 +411,10 @@ function toolG(b, C, st){
       const c = when(o), fx = V(x), fy = V(y);
       const X = c ? () => c() ? fx() : NaN : fx;
       const grip = o.grip && toolGripOn(st, o.grip);
-      if(grip) o = Object.assign({}, o, {size:7});
       const p = b.create("point", [X, fy], Object.assign({}, base,
         {withLabel:false, size:4.5, fillColor:col(color), strokeColor:C.panel, strokeWidth:2, showInfobox:false},
         o.open ? {fillColor:C.panel, strokeColor:col(color), strokeWidth:2.2} : null, strip(o)));   /* open: a point that is left out */
-      if(grip){ st.grips.push({ids:o.grip, x:X, y:fy}); p.rendNode.classList.add("tw-grip"); }
+      if(grip) st.grips.push({ids:o.grip, x:X, y:fy});
       if(o.label != null) g.txt(X, fy, o.label, o.labelColor || color, {at:o.at || "tr"});
       return p;
     },
@@ -833,7 +832,6 @@ function mountTool(el){
     body.addEventListener("pointerdown", e => {
       const b = e.target.closest("[data-by]");
       if(!e.target.closest("[data-play]")) playStop(st);
-      el.classList.remove("tw-fresh");
       if(!b || e.button) return;
       const again = ms => { hold = setTimeout(() => { if(!b.isConnected) return; b.dataset.held = "1"; byStep(b); again(70); }, ms); };
       again(380);
@@ -900,7 +898,7 @@ function mountTool(el){
     });
   }
   toolLive.add(st);
-  if(!env.thumb){ bindGrips(st); el.classList.add("tw-fresh"); }
+  if(!env.thumb) bindGrips(st);
   toolStart(st);
 }
 
@@ -912,7 +910,10 @@ function toolDestroy(st){
 }
 
 /* ============================================================
-   GRIPS — a value is changed by pulling the thing it belongs to, not only by its slider
+   GRIPS — on a phone a value is changed by pulling the thing it belongs to, not only by its slider, which the picture hides there.
+   On a computer the slider is right beside the picture and extra points are only in the way (the person, 2027-01-02): none there,
+   unless the tool says grips:true, because the points are part of its picture anyway (the point of contact in derivacia).
+   They look like any other point: no halo, no pulsing. A picture where a point would sit at no particular place gets none (uhly).
    A tool only says where the grip sits: SV.grip(st, "a", x, y, "ca") inside svg(), or g.pt(x, y, "a", {grip:"k"}) in draw().
    Which value the pointer asks for is found by trying: the picture is computed for other values of that slider and the one whose
    grip lands nearest to the pointer wins. So there is nothing to invert by hand, and it works along lines, arcs and curves alike.
@@ -920,7 +921,9 @@ function toolDestroy(st){
    A picture that rescales itself to fit must keep its scale while being pulled: let it go through toolHold(st, "u", u).
    Pulling past the edge of such a picture lets it rescale and goes on growing step by step.
    ============================================================ */
-const toolGripOn = (st, ids) => !st.env.thumb && ids.split(",").every(id => { const p = st.w.params[id]; return p && !(p.lock && !st.open) && !(p.when && !p.when(st.P, st)); });
+const toolGripOn = (st, ids) => (isPhone() || !!st.tool.grips) && toolFree(st, ids);
+/* the values may be changed here: not locked, not hidden, not a miniature */
+const toolFree = (st, ids) => !st.env.thumb && ids.split(",").every(id => { const p = st.w.params[id]; return p && !(p.lock && !st.open) && !(p.when && !p.when(st.P, st)); });
 const toolHold = (st, key, v) => st.hold ? key in st.hold ? st.hold[key] : st.hold[key] = v : v;
 function toolHasGrips(st){
   if(st.w.svg) try{ return /data-grip=/.test(st.w.svg(st.P, st)); }catch(e){ return false; }
@@ -1010,7 +1013,6 @@ function bindGrips(st){
     if(!hit) return;
     e.preventDefault(); e.stopPropagation();
     playStop(st);
-    st.root.classList.remove("tw-fresh");
     if(document.activeElement && document.activeElement.matches("input")) document.activeElement.blur();
     id = hit; q = where(e); st.hold = {};
     const p = gripAt(st, id);   /* computed first with the hold on: this is the scale that stays */
@@ -1141,7 +1143,7 @@ const SV = {
   },
   /* something to pull: see GRIPS; drawn only while its value may be changed */
   grip:(st, ids, x, y, c = "") => toolGripOn(st, ids) && isFinite(x) && isFinite(y)
-    ? `<g class="grip" data-grip="${ids}" data-at="${x.toFixed(3)} ${y.toFixed(3)}"><circle class="hit" cx="${SV.n(x)}" cy="${SV.n(y)}" r="24"/><circle class="ring ${c}" cx="${SV.n(x)}" cy="${SV.n(y)}" r="8"/><circle class="h ${c}" cx="${SV.n(x)}" cy="${SV.n(y)}" r="7.5"/></g>` : "",
+    ? `<g class="grip" data-grip="${ids}" data-at="${x.toFixed(3)} ${y.toFixed(3)}"><circle class="hit" cx="${SV.n(x)}" cy="${SV.n(y)}" r="24"/><circle class="h ${c}" cx="${SV.n(x)}" cy="${SV.n(y)}" r="6"/></g>` : "",
   wrap:(W, H, body, cls = "") => `<svg viewBox="0 0 ${W} ${H}" class="sv ${cls}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
 };
 

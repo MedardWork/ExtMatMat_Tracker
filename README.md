@@ -304,7 +304,7 @@ theory a tool is pre-filled for that one point and only the values that matter t
 Each subtopic ends with its level buttons, so you can rate it right after reading.
 
 **Nástroje** in the top bar lists the same tools for free experimenting, by area, with a search that also finds
-the prepared examples (*derivácia*, *kváder*, *úrok*). Pull the coloured points in the picture, step with − and +,
+the prepared examples (*derivácia*, *kváder*, *úrok*). On a phone pull the coloured points in the picture; step with − and +,
 or let ▶ run a value through its range. Every value can also be typed: the number beside a slider is a field (it takes `2,5`, `-1/3`, `sqrt(2)`; on a tool's own page
 the slider's range grows to fit), draggable points have coordinate fields, and the statistics tool
 has a field for the whole data set.

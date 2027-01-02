@@ -1,4 +1,4 @@
-// Uses the tools the way a reader does: pulls every grip of every prepared example, presses − + ▶, types a formula,
+// Uses the tools the way a reader does: on a phone's width pulls every grip of every prepared example, presses − + ▶, types a formula,
 // clicks into tables and pictures, searches the Nástroje page, and pulls with a finger on a phone. About 40 s.
 //   node dev/tool-check.js               everything
 //   node dev/tool-check.js kruh graf     only the grips of these tools
@@ -39,6 +39,16 @@ async function open(browser, opt){
   return page;
 }
 const P = (page, id) => page.evaluate(id => tcSt().P[id], id);
+
+/* a computer: nothing extra on the picture, only tools whose own points are pulled have grips */
+async function quiet(page, list){
+  for(const [id, presets, own] of list) for(let i = 0; i < presets; i++){
+    await page.go(`#/nastroje/${id}/${i}`, 120);
+    const g = await page.evaluate(() => tcGrips());
+    ok(own ? g.length : !g.length, `${id} ${i}: on a computer ${own ? "its points are pulled" : "no grips: " + g}`, true);
+  }
+  return 0;
+}
 
 /* every grip: pulled 65 px some way it must change its value and stay within reach of the pointer */
 async function grips(page, list){
@@ -160,9 +170,10 @@ async function phone(browser){
 
 (async () => {
   const browser = await chromium.launch(), wide = { viewport: { width: 1280, height: 900 } };
-  const pages = await Promise.all([0, 1, 2, 3, 4].map(() => open(browser, wide)));
-  const list = (await pages[0].evaluate(() => Object.values(TOOLS).map(t => [t.id, (t.presets || []).length]))).filter(t => !only.length || only.includes(t[0]));
+  const pages = await Promise.all([0, 1, 2, 3, 4, 5].map(k => open(browser, k < 4 ? { viewport: { width: 390, height: 900 } } : wide)));
+  const list = (await pages[0].evaluate(() => Object.values(TOOLS).map(t => [t.id, (t.presets || []).length, !!t.grips]))).filter(t => !only.length || only.includes(t[0]));
   const work = pages.slice(0, 4).map((p, k) => grips(p, list.filter((t, i) => i % 4 === k)));
+  work.push(quiet(pages[5], list));
   if(!only.length) work.push(controls(pages[4]).then(() => 0), phone(browser).then(() => 0));
   const n = (await Promise.all(work)).reduce((a, b) => a + b, 0);
   console.log(`${n} grips pulled in ${list.length} tools`);

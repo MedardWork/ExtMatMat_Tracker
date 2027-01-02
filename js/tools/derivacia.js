@@ -16,6 +16,7 @@
      out(P, h, st)     h.der = {x0, y0, m (f′(x0)), q (tangent: y = m·x + q), sec (slope of the secant), stac:[{x, y, kind}], xs:[Newton iterates], L (limit), spojita}
    ============================================================ */
 defTool("derivacia", {
+  grips:true,   /* the point of contact is what the picture is about: pulled on a computer too */
   name:"Derivácia na grafe",
   area:"Matematická analýza",
   desc:"Sečnica prechádza do dotyčnice, rovnica dotyčnice, rast a klesanie, Newtonova metóda a limita.",

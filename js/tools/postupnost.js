@@ -148,7 +148,6 @@ Pri ukážke **Vlastný vzorec** napíš $n$-tý člen ako na kalkulačke: \`2n 
           const st0 = niceStep(hi - lo);
           lo = Math.floor(lo / st0 + 1e-9) * st0; hi = Math.ceil(hi / st0 - 1e-9) * st0;
         }
-        [lo, hi] = toolHold(st, "yr", [lo, hi]);
         const tick = cfg.tick || niceStep(hi - lo);
         const slot = (W - L - Rt) / N, bw = Math.min(slot * .62, 46);
         const X = k => L + (k + .5) * slot;
@@ -224,16 +223,14 @@ Pri ukážke **Vlastný vzorec** napíš $n$-tý člen ako na kalkulačke: \`2n 
             if(!isFinite(y) || (!P.vals && !sel)) return;
             let t = fit(y, sel ? slot + 4 : slot - 4);
             if(t.length * 7 > slot + 6 && !sel) return;
-            const up = y >= 0 || cfg.dots, off = (cfg.dots ? 11 : 6) + (typ !== "vzorec" && toolGripOn(st, k === 0 ? "a1" : k === 1 ? (typ === "ar" ? "d" : "q") : "-") ? 9 : 0);
+            const up = y >= 0 || cfg.dots, off = cfg.dots ? 11 : 6;
             const yy = pairOk && k <= k0 ? Y(y) + 14 : up ? Y(y) - off : Y(y) + 15;
             if(pairOk && k <= k0 && Y(0) - Y(y) < 18) return;
             h += `<text class="ps-val${sel ? " sel" : ""}${pairOk && k <= k0 ? " in" : ""}" x="${f1(x)}" y="${f1(yy)}">${t}</text>`;
           });
           v.forEach((y, k) => { h += `<rect class="ps-hit" data-i="${first + k}" x="${f1(X(k) - slot / 2)}" y="${T - 12}" width="${f1(slot)}" height="${H - T + 12}"/>`; });
-          /* the first bar sets a₁, the second one the difference or the quotient */
-          if(typ !== "vzorec") h += SV.grip(st, typ === "ar" ? "d" : "q", X(1), Y(v[1]), "ca") + SV.grip(st, "a1", X(0), Y(v[0]), "cb");
         }
-        return `<svg viewBox="0 0 ${W} ${H}" class="sv ps-svg${params.n.lock && !st.open ? "" : " pick"}" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
+        return `<svg viewBox="0 0 ${W} ${H}" class="ps-svg${params.n.lock && !st.open ? "" : " pick"}" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
       },
 
       bind(el, st){

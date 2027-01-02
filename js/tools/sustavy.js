@@ -77,7 +77,7 @@ defTool("sustavy", {
         };
       },
       svg(P, st){
-        const r = calc(P), thumb = st.env.thumb, k = r.digits.length, free = toolGripOn(st, "n");
+        const r = calc(P), thumb = st.env.thumb, k = r.digits.length, free = toolFree(st, "n");
         const dg = d => BASE_DIGITS[d];
         let h = `<div class="tw-tab"><div class="tw-bignum"><span class="cb">${r.n}</span><sub>10</sub> = <span class="cd">${r.text}</span><sub>${r.b}</sub></div>`;
         if(P.rady && !thumb || thumb && !P.rim){

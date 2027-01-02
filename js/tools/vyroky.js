@@ -107,7 +107,7 @@ defTool("vyroky", {
         const thumb = st.env.thumb;
         const cur = vars.map((v, i) => !!P["abcd"[i]]);
         let h = `<div class="tw-tab"><table><thead><tr>${vars.map((v, i) => `<th class="m c${"abcd"[i]}">${v}</th>`).join("")}${cols.map(c => `<th class="m${c.main ? " main" : ""}">${esc(c.text)}</th>`).join("")}</tr></thead><tbody>`;
-        const free = vars.length && vars.every((v, i) => toolGripOn(st, "abcd"[i]));
+        const free = vars.length && vars.every((v, i) => toolFree(st, "abcd"[i]));
         rows.forEach((r, k) => {
           const sel = !thumb && r.vals.every((v, i) => v === cur[i]);
           h += `<tr class="${sel ? "sel" : ""}${free ? " go" : ""}"${free ? ` data-row="${k}"` : ""}>${r.vals.map(v => `<td class="m">${B(v)}</td>`).join("")}${r.out.map((v, i) => `<td class="m${cols[i].main ? (v ? " yes" : " no") : ""}">${B(v)}</td>`).join("")}</tr>`;

@@ -18,7 +18,7 @@
                {roots:0}  {yint:0}  {turns:0}  {meet:[0, 1]}      found numerically, redrawn as you move
      auto    {roots, yint, turns, meet}   the same as switches (this is what the full page uses)
      grips   ["k"…]: [x, y] expressions of a grip that is pulled to change the value, e.g. {"m,n":["m", "n"]}; left out → found from the
-             shape of the formula (GRAF_GRIPS); false = none
+             shape of the formula (GRAF_GRIPS) when there is one graph; false = none. Phones only, see GRIPS in core.js
      draw(g, P, st), out(P, h, st)        escape hatches for theory; h.eq(i) is function i as TeX
    ============================================================ */
 /* where a letter of a formula can be taken hold of on its graph: [shape of the formula, f(letters) → {letter: [x, y]}]
@@ -288,7 +288,7 @@ defTool("graf", {
           g.pt(x, typeof y === "function" ? () => { const s = Object.create(st.P); s.x = x; return E[i].f(s); } : y, params[list[0]].color || "ink", {grip:key});
         };
         if(cfg.grips) for(const ids in cfg.grips) put(ids, cfg.grips[ids][0], cfg.grips[ids][1], 0);
-        else if(cfg.grips !== false) fns.forEach((fn, i) => {
+        else if(cfg.grips !== false && fns.filter(fn => !fn.ghost).length === 1) fns.forEach((fn, i) => {
           if(fn.ghost || typeof fn.f !== "string" || !E[i].ok) return;
           const gr = grafGrips(fn.f, params, bb);
           for(const ids in gr) put(ids, gr[ids][0], gr[ids][1], i);

@@ -114,7 +114,7 @@ defTool("percenta", {
           h += SV.line(X(r.z), 16, X(r.z), r.dr ? 182 : 122, "s cb w1 dots");
           h += (P.co !== 1 ? SV.grip(st, "z", X(r.z), 41, "cb") : "") + SV.grip(st, P.co ? "nv" : "p", X(r.novy), 101, P.co ? "cd" : "ca") + (r.dr ? SV.grip(st, "q", X(r.po), 161, "cd") : "");
         } else if(typ === "pomer"){
-          const n = r.sum, w = toolHold(st, "w", (R - L) / n), y = 40, bh = 46, col = ["ca", "cb", "cd"];
+          const n = r.sum, w = (R - L) / n, y = 40, bh = 46, col = ["ca", "cb", "cd"];
           let i = 0;
           r.parts.forEach((cnt, g) => {
             const x0 = L + i * w;
@@ -123,10 +123,9 @@ defTool("percenta", {
             h += SV.path(`M${SV.n(x0 + 3)} ${y + bh + 8}v6H${SV.n(L + i * w - 3)}v-6`, `s ${col[g]} w1`) + T(mx, y + bh + 30, money(r.casti[g]), `mid ${col[g]}`);
             h += T(mx, y - 9, `${cnt} ${cnt === 1 ? "diel" : cnt < 5 ? "diely" : "dielov"}`, `mid sm ${col[g]}`);
           });
-          r.parts.reduce((sum, cnt, g) => { h += SV.grip(st, "abk"[g], L + (sum + cnt) * w, y + bh / 2, col[g]); return sum + cnt; }, 0);
           if(w > 26) for(let j = 0; j < n; j++) h += T(L + (j + .5) * w, y + bh / 2 + 4, fmtN(r.diel), "mid sm thin");
         } else {
-          const xm = toolHold(st, "xm", Math.max(P.x1, P.x2)), ym = toolHold(st, "ym", Math.max(P.y1, r.y2)), bw = 190, bh = 30;
+          const xm = Math.max(P.x1, P.x2), ym = Math.max(P.y1, r.y2), bw = 190, bh = 30;
           const col = (x0, vals, top, cls, name) => vals.map((v, i) => {
             const y = 44 + i * 74, w = v / top * bw;
             return SV.rect(x0, y, w, bh, `bg ${cls}`) + SV.rect(x0, y, w, bh, `s ${cls} w1`) + T(x0 + w + 8, y + bh / 2 + 5, fmtN(v), cls)
@@ -136,7 +135,6 @@ defTool("percenta", {
           const arrow = (x, up, label, cls) => SV.line(x, 82, x, 110, `s ${cls} w1`) + SV.head(x, up ? 80 : 112, 0, up ? -1 : 1, `f ${cls}`, 7) + T(x + 8, 101, label, `sm ${cls}`);
           const kk = fmtN(r.k, 3);
           h += arrow(L + 46, false, `· ${kk}`, "cb") + arrow(346, !!P.nepriama, P.nepriama ? `: ${kk}` : `· ${kk}`, "ca");
-          h += SV.grip(st, "x1", L + P.x1 / xm * bw, 59, "cb") + SV.grip(st, "x2", L + P.x2 / xm * bw, 133, "cb") + SV.grip(st, "y1", 300 + P.y1 / ym * bw, 59, "ca");
         }
         return SV.wrap(W, H, h);
       },
